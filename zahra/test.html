@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#dfe9f3">
+  <meta name="robots" content="noindex, nofollow">
+  <title>For You, Zahra!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@400;500&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--frost:#eef3f9;--ice:#d6e4f1;--snow:#ffffff;--lav:#dcd6ee;--berry:#b8495c;--pine:#5f7d6e;--ink:#26314a;--soft:#62708a;--glass:rgba(255,255,255,.55)}
+    html,body{background:var(--frost);color:var(--ink);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+    body{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-optical-sizing:auto;overflow-x:hidden;min-height:100vh;
+      background:linear-gradient(180deg,#cfdcec 0%,#e3ebf5 30%,#f1f4fa 60%,#f7f3f5 100%) fixed}
+    .sans{font-family:Inter,-apple-system,system-ui,sans-serif}
+    .sig{font-family:"Dancing Script","Snell Roundhand","Brush Script MT",cursive}
+
+    /* winter sky glow */
+    .glow{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+    .glow i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(80px);opacity:.6;animation:none}
+    @keyframes drift{to{transform:translate(var(--x),var(--y)) scale(1.08)}}
+
+    /* snow canvases */
+    #snowBack,#snowFront{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+    #snowBack{z-index:-1}
+    #snowFront{z-index:20}
+
+    .eyebrow{font-family:Inter,-apple-system,system-ui,sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+        .wrap{position:relative;max-width:560px;margin:0 auto;padding:calc(6vh + env(safe-area-inset-top)) 20px 0}
+
+    /* hero */
+    .hero{display:flex;flex-direction:column;align-items:center;text-align:center}
+    .arch{position:relative;width:min(46vw,190px);aspect-ratio:3/4;border-radius:999px 999px 22px 22px;padding:6px;
+      background:linear-gradient(160deg,#ffffff,#dbe6f2);box-shadow:0 24px 50px rgba(60,80,120,.22),0 0 0 1px rgba(255,255,255,.8)}
+    .arch img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 17px 17px;display:block;background:var(--ice)}
+    .cap{position:absolute;left:-8px;right:-8px;top:-10px;height:44px;pointer-events:none}
+    .cap svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 4px rgba(60,80,120,.15))}
+    .arch .flake{position:absolute;right:-14px;bottom:18px;width:44px;height:44px;border-radius:50%;background:#fff;color:#7d9cc4;display:flex;align-items:center;justify-content:center;font-size:22px;
+      box-shadow:0 8px 18px rgba(60,80,120,.2)}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .hero .eyebrow{margin-top:26px}
+    h1{font-weight:300;font-size:clamp(50px,15vw,84px);line-height:.95;letter-spacing:-.02em;margin-top:10px}
+    h1 em{font-style:italic;color:var(--berry)}
+    .sub{margin-top:16px;max-width:360px;font-size:clamp(17px,4.8vw,20px);font-weight:300;line-height:1.5;color:var(--soft)}
+
+    /* fairy lights */
+    .lights{display:flex;justify-content:space-between;width:min(100%,420px);margin:30px auto 0;padding:0 6px;position:relative}
+    .lights::before{content:"";position:absolute;left:0;right:0;top:4px;height:16px;border-bottom:1.5px solid rgba(38,49,74,.25);border-radius:0 0 50% 50%}
+    .lights b{position:relative;top:14px;width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 12px 3px var(--c)}
+    .lights b:nth-child(odd){top:18px}
+    @keyframes twinkle{50%{opacity:.35;box-shadow:0 0 4px 1px var(--c)}}
+
+    /* placeholder note */
+    .note-soon{display:flex;align-items:center;gap:14px;margin-top:5vh;padding:16px 18px;border-radius:24px;color:var(--ink);
+      background:rgba(255,255,255,.35);border:1.5px dashed rgba(98,112,138,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    .note-soon .ic{flex:0 0 46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.8);color:var(--soft);font-size:18px}
+    .note-soon .t{flex:1}
+    .note-soon b{display:block;font-weight:400;font-size:clamp(20px,5.6vw,23px);line-height:1.15}
+    .note-soon span.s{display:block;margin-top:4px;font-family:Inter,system-ui,sans-serif;font-size:11.5px;color:var(--soft)}
+    .note-soon .pill{flex:0 0 auto;padding:5px 10px;border-radius:999px;background:rgba(98,112,138,.12);font-family:Inter,system-ui,sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+    .note-soon + .note-link{margin-top:14px}
+
+    /* letter link */
+    .note-link{display:flex;align-items:center;gap:14px;margin-top:5vh;padding:16px 18px;border-radius:24px;text-decoration:none;color:var(--ink);
+      background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 16px 34px rgba(60,80,120,.16),inset 0 0 0 1px rgba(255,255,255,.8)}
+    
+    .note-link .ic{flex:0 0 46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--berry);color:#fff;font-size:18px}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(184,73,92,.45)}70%{box-shadow:0 0 0 12px rgba(184,73,92,0)}100%{box-shadow:0 0 0 0 rgba(184,73,92,0)}}
+    .note-link .t{flex:1}
+    .note-link b{display:block;font-weight:400;font-size:clamp(20px,5.6vw,23px);line-height:1.15}
+    .note-link span.s{display:block;margin-top:4px;font-family:Inter,system-ui,sans-serif;font-size:11.5px;color:var(--soft)}
+    .note-link .go{flex:0 0 auto;font-size:20px;color:var(--berry)}
+
+    .label{display:flex;align-items:center;gap:12px;margin:7vh 4px 16px}
+    .label::before,.label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(98,112,138,.4),transparent)}
+
+    /* frosted cards */
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:220px;padding:18px 16px;border-radius:999px 999px 24px 24px;overflow:visible;
+      text-decoration:none;color:var(--ink);background:var(--bg);box-shadow:0 14px 30px rgba(60,80,120,.15),inset 0 0 0 1px rgba(255,255,255,.75)}
+    
+    
+    .card::before{content:"";position:absolute;left:14%;right:14%;top:-6px;height:16px;border-radius:999px;background:#fff;box-shadow:0 2px 3px rgba(60,80,120,.12);opacity:.95}
+    .card.wide{grid-column:1/-1;min-height:150px;border-radius:28px;flex-direction:row;align-items:center;gap:16px}
+    .card.wide::before{left:8%;right:8%}
+    .card .ic{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;margin:30px auto auto;flex:0 0 46px}
+    .card.wide .ic{margin:0}
+    .card .ic svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+    .card .t{text-align:center}
+    .card.wide .t{text-align:left}
+    .card h2{font-weight:400;font-size:clamp(20px,5.6vw,24px);line-height:1.1}
+    .card p{margin-top:6px;font-family:Inter,system-ui,sans-serif;font-size:11.5px;line-height:1.45;color:var(--soft)}
+    .card .n{position:absolute;top:22px;left:0;right:0;text-align:center;font-family:Inter,system-ui,sans-serif;font-size:10px;letter-spacing:.25em;color:rgba(38,49,74,.4)}
+
+    /* footer + snowy hills */
+    footer{position:relative;text-align:center;margin-top:9vh;padding-bottom:4vh}
+    footer p{font-weight:300;font-style:italic;font-size:clamp(22px,6.4vw,28px);line-height:1.35}
+    footer .sig{margin-top:14px;font-size:clamp(34px,9.5vw,44px);color:var(--berry);line-height:1.15}
+    footer .heart{display:inline-block;margin-top:10px;color:var(--berry)}
+    @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+    .hills{position:relative;width:100%;height:150px;margin-top:2vh}
+    .hills svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+    @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.2s!important}}
+  </style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true">
+    <i style="background:#c9d8f0;left:-30vmax;top:-25vmax;--d:18s;--x:10vmax;--y:8vmax"></i>
+    <i style="background:#ddd3ee;right:-35vmax;top:25vh;--d:21s;--x:-8vmax;--y:10vmax"></i>
+    <i style="background:#f4dde3;left:-20vmax;bottom:-35vmax;--d:24s;--x:12vmax;--y:-8vmax"></i>
+  </div>
+  <canvas id="snowBack" aria-hidden="true"></canvas>
+  <canvas id="snowFront" aria-hidden="true"></canvas>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="arch reveal">
+        <div class="cap"><svg viewBox="0 0 200 44" preserveAspectRatio="none"><path d="M8 40 C 10 18, 40 6, 70 8 C 90 2, 112 2, 130 8 C 160 6, 190 18, 192 40 C 180 34, 172 42, 160 36 C 150 44, 138 36, 126 40 C 112 46, 98 36, 86 42 C 72 46, 62 36, 50 40 C 38 46, 26 34, 8 40 Z" fill="#ffffff"/></svg></div>
+        <img src="profile.jpg" alt="" onerror="this.style.visibility='hidden'">
+        <div class="flake">&#10052;</div>
+      </div>
+      <div class="eyebrow reveal">A little winter place that&rsquo;s only yours</div>
+      <h1 class="reveal">For you,<br><em>Zahra</em></h1>
+      <p class="sub reveal">Open whichever one you need today. They&rsquo;ll always be here, even on the coldest days.</p>
+      <div class="lights reveal" aria-hidden="true">
+        <b style="--c:#f2b84b;--dl:0s"></b><b style="--c:#e57a8a;--dl:.4s"></b><b style="--c:#8fc0e8;--dl:.8s"></b><b style="--c:#a7d39b;--dl:1.2s"></b>
+        <b style="--c:#f2b84b;--dl:1.6s"></b><b style="--c:#e57a8a;--dl:.2s"></b><b style="--c:#8fc0e8;--dl:.6s"></b><b style="--c:#a7d39b;--dl:1s"></b>
+        <b style="--c:#f2b84b;--dl:1.4s"></b><b style="--c:#e57a8a;--dl:1.8s"></b><b style="--c:#8fc0e8;--dl:.3s"></b>
+      </div>
+    </header>
+
+    <div class="note-soon reveal" aria-label="New Oman note, coming soon">
+      <span class="ic">&#9993;</span>
+      <span class="t"><b>New Oman note</b><span class="s">Draft v1.5 in local dir</span></span>
+      <span class="pill">Soon</span>
+    </div>
+
+    <a class="note-link reveal" href="ilr-neg.html">
+      <span class="ic">&#9825;</span>
+      <span class="t"><b>A letter for you</b><span class="s">I wrote this for you this week. Open it whenever you&rsquo;re ready.</span></span>
+      <span class="go">&rsaquo;</span>
+    </a>
+
+    <div class="label eyebrow reveal">Always yours</div>
+
+    <nav class="grid">
+      <a class="card wide reveal" href="zahra-slideshow.html" style="--bg:linear-gradient(120deg,rgba(255,255,255,.75),rgba(214,228,241,.9))">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg></span>
+        <span class="t"><h2>Your moments</h2><p>The photos and videos that make you, you</p></span>
+      </a>
+      <a class="card reveal" href="zahra-kite.html" style="--bg:linear-gradient(180deg,#e4edf7,#d3e2f0)">
+        <span class="n">I</span>
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2 19 9l-7 9-7-9z"/><path d="M12 2v16M5 9h14"/><path d="M12 18c-1 2 1 2 0 4"/></svg></span>
+        <span class="t"><h2>The kite</h2><p>Your birthday by the sea</p></span>
+      </a>
+      <a class="card reveal" href="zahra-nightsky.html" style="--bg:linear-gradient(180deg,#d9d8ee,#c9cfe8)">
+        <span class="n">II</span>
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M19 15v4M17 17h4M5 17v2M4 18h2"/></svg></span>
+        <span class="t"><h2>The night you were born</h2><p>Lahore, 15 August 2001</p></span>
+      </a>
+      <a class="card reveal" href="zahra-song.html" style="--bg:linear-gradient(180deg,#f2e3ea,#e8d3df)">
+        <span class="n">III</span>
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span>
+        <span class="t"><h2>Your song</h2><p>Your name, turned into music</p></span>
+      </a>
+      <a class="card reveal" href="zahra-lantern.html" style="--bg:linear-gradient(180deg,#e2dcf0,#efe2dc)">
+        <span class="n">IV</span>
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M6 4h12l-2 13H8z"/><path d="M10 4l-.5 13M14 4l.5 13"/><path d="M12 19v2"/></svg></span>
+        <span class="t"><h2>Our lantern</h2><p>The one we never got to light</p></span>
+      </a>
+      <a class="card wide reveal" href="zahra-garden.html" style="--bg:linear-gradient(120deg,#e1ebe2,#d5e3dc)">
+        <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="2"/><path d="M12 6c0-3 3-3 3 0M12 6c0-3-3-3-3 0M14 8c3 0 3 3 0 3M10 8c-3 0-3 3 0 3M12 10c0 3 3 3 3 0M12 10c0 3-3 3-3 0"/><path d="M12 12v10M12 18c-2-2-4-2-5-1M12 16c2-2 4-2 5-1"/></svg></span>
+        <span class="t"><h2>Your garden</h2><p>Everything I love about you, in bloom</p></span>
+      </a>
+    </nav>
+
+    <footer class="reveal">
+      <p>You will always be my baby girl</p>
+      <div class="sig">I love you,<br>Adam</div>
+      <span class="heart">&#9829;</span>
+    </footer>
+  </div>
+
+  <div class="hills" aria-hidden="true">
+    <svg viewBox="0 0 400 150" preserveAspectRatio="none">
+      <path d="M0 80 C 60 40, 120 60, 180 70 S 300 30, 400 60 V150 H0Z" fill="#e6eef7"/>
+      <g fill="#5f7d6e" opacity=".85">
+        <path d="M62 70 l10 -28 l10 28z M66 56 l6 -18 l6 18z"/>
+        <path d="M300 52 l12 -34 l12 34z M305 36 l7 -22 l7 22z"/>
+        <path d="M330 60 l8 -22 l8 22z"/>
+      </g>
+      <path d="M0 110 C 80 80, 160 100, 220 98 S 340 82, 400 96 V150 H0Z" fill="#ffffff"/>
+    </svg>
+  </div>
+
+  <script>
+    (function () {
+
+      // falling snow: a soft back layer and a few bigger flakes in front
+      function snow(id, count, minR, maxR, speed, alpha) {
+        var cv = document.getElementById(id), cx = cv.getContext("2d"), W, H, dpr, flakes = [];
+        function size() {
+          dpr = Math.min(2, window.devicePixelRatio || 1); W = window.innerWidth; H = window.innerHeight;
+          cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          cx.shadowColor = "rgba(80,110,160,.45)"; cx.shadowBlur = 4;
+        }
+        function make(top) {
+          return { x: Math.random() * W, y: top ? -10 : Math.random() * H, r: minR + Math.random() * (maxR - minR),
+                   v: speed * (0.6 + Math.random() * 0.8), s: Math.random() * 6.28, a: alpha * (0.6 + Math.random() * 0.4) };
+        }
+        size(); window.addEventListener("resize", size);
+        for (var i = 0; i !== count; i++) flakes.push(make(false));
+        function frame(t) {
+          cx.clearRect(0, 0, W, H);
+          flakes.forEach(function (f, i) {
+            f.y += f.v; f.x += Math.sin(t / 1600 + f.s) * 0.35;
+            if (f.y - f.r > H) flakes[i] = make(true);
+            cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283);
+            cx.fillStyle = "rgba(255,255,255," + f.a + ")"; cx.fill();
+          });
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+      snow("snowBack", 260, 0.8, 2.6, 0.55, 0.95);
+      snow("snowFront", 70, 2.4, 4.8, 1.2, 0.85);
+    })();
+  </script>
+  <!-- Visit tracking (skips devices flagged from the dashboard) -->
+    <script>
+    
+(function () {
+  var API = "https://visit-tracker.d6q7jc33vp.workers.dev/api/hit";
+
+  if (localStorage.getItem("ownerExclude") === "1") return;
+  if (navigator.doNotTrack === "1") return;
+
+  var ip4 = "";
+
+  var gps = {
+    gps_lat: null,
+    gps_lon: null,
+    gps_accuracy: null
+  };
+
+  var sid = (
+    crypto.randomUUID
+      ? crypto.randomUUID()
+      : String(Date.now()) + Math.random()
+  ).slice(0, 36);
+
+  var visible = 0;
+  var shownAt = document.visibilityState === "visible"
+    ? Date.now()
+    : 0;
+
+  function seconds() {
+    return Math.round(
+      (visible + (shownAt ? Date.now() - shownAt : 0)) / 1000
+    );
+  }
+
+  function send() {
+    var body = JSON.stringify({
+      sid: sid,
+      page: location.pathname,
+      duration: seconds(),
+      ip4: ip4,
+      gps_lat: gps.gps_lat,
+      gps_lon: gps.gps_lon,
+      gps_accuracy: gps.gps_accuracy
+    });
+
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(
+        API,
+        new Blob([body], { type: "text/plain" })
+      );
+    } else {
+      fetch(API, {
+        method: "POST",
+        body: body,
+        keepalive: true
+      }).catch(function () {});
+    }
+  }
+
+  async function checkGPSPermission() {
+    if (!navigator.permissions || !navigator.geolocation) return;
+
+    try {
+      var permission = await navigator.permissions.query({
+        name: "geolocation"
+      });
+
+      // Never request GPS unless permission is already granted.
+      if (permission.state !== "granted") return;
+
+      navigator.geolocation.getCurrentPosition(
+        function (position) {
+          gps.gps_lat = position.coords.latitude;
+          gps.gps_lon = position.coords.longitude;
+          gps.gps_accuracy = position.coords.accuracy;
+
+          send();
+        },
+        function () {},
+        {
+          enableHighAccuracy: true,
+          timeout: 10000,
+          maximumAge: 300000
+        }
+      );
+    } catch (e) {}
+  }
+
+  fetch("https://api4.ipify.org?format=json")
+    .then(function (r) {
+      return r.json();
+    })
+    .then(function (d) {
+      ip4 = d.ip || "";
+    })
+    .catch(function () {})
+    .then(send);
+
+  checkGPSPermission();
+
+  setInterval(function () {
+    if (shownAt) send();
+  }, 15000);
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") {
+      if (shownAt) {
+        visible += Date.now() - shownAt;
+        shownAt = 0;
+      }
+      send();
+    } else {
+      shownAt = Date.now();
+    }
+  });
+})();
+    </script>
+</body>
+</html>
