@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,100 +12,368 @@
   h1{font-weight:500;margin-bottom:16px;color:#ffe6d6}
   .row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
   input,button{background:#24151a;color:#f5e9df;border:1px solid #4a2a2e;border-radius:8px;padding:9px 12px;font:inherit}
-  button{cursor:pointer}button:hover{background:#4a2a2e}
+  button{cursor:pointer}
+  button:hover{background:#4a2a2e}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
   .stat{background:#1a1012;border:1px solid #3a2226;border-radius:12px;padding:14px}
   .stat b{display:block;font-size:24px;color:#ffdccb;font-weight:500}
   .stat span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
   .scroll{overflow-x:auto;border:1px solid #3a2226;border-radius:12px}
   table{width:100%;border-collapse:collapse;min-width:900px}
-  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #2a1a1c;white-space:nowrap}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #2a1a1c;white-space:nowrap;vertical-align:top}
   th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7;background:#1a1012}
   #msg{margin-bottom:12px;color:#e9a38c}
-  .gps-details{font-size:11px;color:#8fd6a9;margin-top:2px}
-  .gps-link{color:#8fd6a9}
+  .gps-detail{font-size:11px;color:#8fd6a9;margin-top:3px}
+  .device-detail{white-space:normal;min-width:220px}
 </style>
 </head>
 <body>
+
 <h1>Visitor dashboard</h1>
+
 <div class="row">
   <input id="tok" type="password" placeholder="Dashboard token">
   <button id="load">Load</button>
   <button id="excl">Exclude this device</button>
   <button id="incl">Include this device</button>
 </div>
+
 <div id="msg"></div>
 <div class="stats" id="stats"></div>
+
 <div class="scroll">
 <table>
-  <thead><tr><th>When</th><th>IP</th><th>Location</th><th>GPS location</th><th>Network</th><th>Page</th><th>Time on page</th><th>Device</th></tr></thead>
+  <thead>
+    <tr>
+      <th>When</th>
+      <th>IP</th>
+      <th>Location</th>
+      <th>GPS location</th>
+      <th>Network</th>
+      <th>Page</th>
+      <th>Time on page</th>
+      <th>Device details</th>
+    </tr>
+  </thead>
   <tbody id="body"></tbody>
 </table>
 </div>
+
 <script>
 var API = "https://visit-tracker.d6q7jc33vp.workers.dev";
-var $ = function (id) { return document.getElementById(id); };
-function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; }
-function fmt(s) { s = s || 0; return s < 60 ? s + "s" : Math.floor(s / 60) + "m " + (s % 60) + "s"; }
+var $ = function (id) {
+  return document.getElementById(id);
+};
+
+function esc(s) {
+  var d = document.createElement("div");
+  d.textContent = s == null ? "" : s;
+  return d.innerHTML;
+}
+
+function fmt(s) {
+  s = s || 0;
+  return s < 60 ? s + "s" :
+    Math.floor(s / 60) + "m " + (s % 60) + "s";
+}
+
+// DEVICE, OPERATING SYSTEM AND BROWSER DETAILS
 function device(ua) {
   ua = ua || "";
-  var os = /iPhone|iPad/.test(ua) ? "iOS" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Mac/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : "Other";
-  var br = /Edg\//.test(ua) ? "Edge" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : /Firefox\//.test(ua) ? "Firefox" : "Browser";
-  return os + " / " + br;
+
+  var deviceName = "Unknown device";
+  var os = "Unknown OS";
+  var osVersion = "";
+  var browser = "Unknown browser";
+  var browserVersion = "";
+  var match;
+
+  // iPhone
+  if (/iPhone/.test(ua)) {
+    deviceName = "iPhone";
+    os = "iOS";
+    match = ua.match(/OS ([\d_]+)/);
+    if (match) osVersion = match[1].replace(/_/g, ".");
+  }
+
+  // iPad
+  else if (/iPad/.test(ua)) {
+    deviceName = "iPad";
+    os = "iPadOS";
+    match = ua.match(/OS ([\d_]+)/);
+    if (match) osVersion = match[1].replace(/_/g, ".");
+  }
+
+  // Android
+  else if (/Android/.test(ua)) {
+    os = "Android";
+    match = ua.match(/Android ([\d.]+)/);
+    if (match) osVersion = match[1];
+
+    match = ua.match(/Android[^;)]*;\s*([^;)]+?)(?:\s+Build\/|[;)])/);
+
+    if (match) {
+      deviceName = match[1].trim();
+    } else {
+      deviceName = "Android device";
+    }
+  }
+
+  // Windows
+  else if (/Windows NT/.test(ua)) {
+    deviceName = "PC";
+    os = "Windows";
+
+    match = ua.match(/Windows NT ([\d.]+)/);
+
+    if (match) {
+      var win = {
+        "10.0": "10/11",
+        "6.3": "8.1",
+        "6.2": "8",
+        "6.1": "7",
+        "6.0": "Vista",
+        "5.1": "XP"
+      };
+
+      osVersion = win[match[1]] || match[1];
+    }
+  }
+
+  // macOS
+  else if (/Mac OS X/.test(ua)) {
+    deviceName = "Mac";
+    os = "macOS";
+
+    match = ua.match(/Mac OS X ([\d_]+)/);
+
+    if (match) {
+      osVersion = match[1].replace(/_/g, ".");
+    }
+  }
+
+  // Linux
+  else if (/Linux/.test(ua)) {
+    deviceName = "Linux device";
+    os = "Linux";
+  }
+
+  // BROWSER DETAILS
+  if ((match = ua.match(/EdgiOS\/([\d.]+)/))) {
+    browser = "Edge iOS";
+    browserVersion = match[1];
+  }
+
+  else if ((match = ua.match(/EdgA?\/([\d.]+)/))) {
+    browser = "Edge";
+    browserVersion = match[1];
+  }
+
+  else if ((match = ua.match(/OPR\/([\d.]+)/))) {
+    browser = "Opera";
+    browserVersion = match[1];
+  }
+
+  else if ((match = ua.match(/CriOS\/([\d.]+)/))) {
+    browser = "Chrome iOS";
+    browserVersion = match[1];
+  }
+
+  else if ((match = ua.match(/FxiOS\/([\d.]+)/))) {
+    browser = "Firefox iOS";
+    browserVersion = match[1];
+  }
+
+  else if ((match = ua.match(/Chrome\/([\d.]+)/))) {
+    browser = "Chrome";
+    browserVersion = match[1];
+  }
+
+  else if ((match = ua.match(/Firefox\/([\d.]+)/))) {
+    browser = "Firefox";
+    browserVersion = match[1];
+  }
+
+  else if ((match = ua.match(/Version\/([\d.]+).*Safari/))) {
+    browser = "Safari";
+    browserVersion = match[1];
+  }
+
+  var details = deviceName + " · " + os;
+
+  if (osVersion) {
+    details += " " + osVersion;
+  }
+
+  details += " · " + browser;
+
+  if (browserVersion) {
+    details += " " + browserVersion;
+  }
+
+  return details;
 }
+
+// LOAD VISITS
 function load() {
   var t = $("tok").value || sessionStorage.getItem("dt");
-  if (!t) { $("msg").textContent = "Enter your dashboard token first."; return; }
+
+  if (!t) {
+    $("msg").textContent = "Enter your dashboard token first.";
+    return;
+  }
+
   sessionStorage.setItem("dt", t);
   $("msg").textContent = "Loading...";
-  fetch(API + "/api/visits", { headers: { Authorization: "Bearer " + t } })
-    .then(function (r) {
-      if (r.status === 401) { sessionStorage.removeItem("dt"); throw new Error("Wrong token"); }
-      if (!r.ok) throw new Error("Server error (" + r.status + ")");
-      return r.json();
-    })
-    .then(function (rows) {
-      $("msg").textContent = rows.length ? "" : "No visits recorded yet.";
-      var ips = {}, tot = 0;
-      rows.forEach(function (r) { ips[r.ip] = 1; tot += r.duration || 0; });
-      var last = rows[0] ? new Date(rows[0].ts).toLocaleString("en-GB") : "none";
-      $("stats").innerHTML = [
-        ["Visits", rows.length], ["Unique IPs", Object.keys(ips).length],
-        ["Avg time", fmt(rows.length ? Math.round(tot / rows.length) : 0)], ["Last visit", last]
-      ].map(function (s) { return '<div class="stat"><b>' + esc(s[1]) + "</b><span>" + s[0] + "</span></div>"; }).join("");
-      $("body").innerHTML = rows.map(function (r) {
-        var loc = [r.city, r.region, r.country].filter(Boolean).join(", ") || "Unknown";
-        var map = r.lat != null && r.lon != null && Number.isFinite(Number(r.lat)) && Number.isFinite(Number(r.lon))
-          ? ' <a style="color:#e9a38c" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=' + encodeURIComponent(r.lat) + "&mlon=" + encodeURIComponent(r.lon) + '#map=10/' + encodeURIComponent(r.lat) + "/" + encodeURIComponent(r.lon) + '">map</a>'
-          : "";
 
-        var gpsMap = "";
-        var gpsLat = Number(r.gps_lat);
-        var gpsLon = Number(r.gps_lon);
-        var hasGps = r.gps_lat != null && r.gps_lon != null && r.gps_lat !== "" && r.gps_lon !== "" &&
-          Number.isFinite(gpsLat) && Number.isFinite(gpsLon) && gpsLat >= -90 && gpsLat <= 90 && gpsLon >= -180 && gpsLon <= 180;
-        if (hasGps) {
-          var gpsUrl = "https://www.openstreetmap.org/?mlat=" + encodeURIComponent(gpsLat) +
-            "&mlon=" + encodeURIComponent(gpsLon) + "#map=18/" + encodeURIComponent(gpsLat) + "/" + encodeURIComponent(gpsLon);
-          var accuracy = r.gps_accuracy != null && r.gps_accuracy !== "" && Number.isFinite(Number(r.gps_accuracy))
-            ? "Accuracy: ±" + Math.round(Number(r.gps_accuracy)) + "m" : "";
-          gpsMap = '<a class="gps-link" target="_blank" rel="noopener" href="' + gpsUrl + '">GPS map</a>' +
-            '<div class="gps-details">' + gpsLat.toFixed(6) + ", " + gpsLon.toFixed(6) + "</div>" +
-            (accuracy ? '<div class="gps-details">' + esc(accuracy) + "</div>" : "");
-        } else {
-          gpsMap = '<span style="opacity:.5">Not available</span>';
+  fetch(API + "/api/visits", {
+    headers: {
+      Authorization: "Bearer " + t
+    }
+  })
+
+  .then(function (r) {
+    if (r.status === 401) {
+      sessionStorage.removeItem("dt");
+      throw new Error("Wrong token");
+    }
+
+    if (!r.ok) {
+      throw new Error("Server error (" + r.status + ")");
+    }
+
+    return r.json();
+  })
+
+  .then(function (rows) {
+    $("msg").textContent = rows.length ?
+      "" : "No visits recorded yet.";
+
+    var ips = {};
+    var tot = 0;
+
+    rows.forEach(function (r) {
+      ips[r.ip] = 1;
+      tot += r.duration || 0;
+    });
+
+    var last = rows[0] ?
+      new Date(rows[0].ts).toLocaleString("en-GB") :
+      "none";
+
+    $("stats").innerHTML = [
+      ["Visits", rows.length],
+      ["Unique IPs", Object.keys(ips).length],
+      ["Avg time", fmt(rows.length ?
+        Math.round(tot / rows.length) : 0)],
+      ["Last visit", last]
+    ].map(function (s) {
+      return '<div class="stat"><b>' +
+        esc(s[1]) + "</b><span>" +
+        s[0] + "</span></div>";
+    }).join("");
+
+    $("body").innerHTML = rows.map(function (r) {
+
+      // IP LOCATION
+      var loc = [
+        r.city,
+        r.region,
+        r.country
+      ].filter(Boolean).join(", ") || "Unknown";
+
+      var map = "";
+
+      if (
+        r.lat != null &&
+        r.lon != null &&
+        Number.isFinite(Number(r.lat)) &&
+        Number.isFinite(Number(r.lon))
+      ) {
+        var lat = Number(r.lat);
+        var lon = Number(r.lon);
+
+        map = ' <a style="color:#e9a38c" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=' +
+          encodeURIComponent(lat) +
+          '&mlon=' + encodeURIComponent(lon) +
+          '#map=10/' + encodeURIComponent(lat) +
+          '/' + encodeURIComponent(lon) +
+          '">IP map</a>';
+      }
+
+      // GPS LOCATION
+      var gps = '<span style="opacity:.5">Not available</span>';
+
+      if (
+        r.gps_lat != null &&
+        r.gps_lon != null &&
+        Number.isFinite(Number(r.gps_lat)) &&
+        Number.isFinite(Number(r.gps_lon))
+      ) {
+        var glat = Number(r.gps_lat);
+        var glon = Number(r.gps_lon);
+
+        var accuracy = "";
+
+        if (
+          r.gps_accuracy != null &&
+          Number.isFinite(Number(r.gps_accuracy))
+        ) {
+          accuracy = "±" +
+            Math.round(Number(r.gps_accuracy)) +
+            "m accuracy";
         }
 
-        return "<tr><td>" + esc(new Date(r.ts).toLocaleString("en-GB")) + "</td><td>" + esc(r.ip) + "</td><td>" + esc(loc) + map +
-          "</td><td>" + gpsMap + "</td><td>" + esc(r.isp) + "</td><td>" + esc(r.page) + "</td><td>" + fmt(r.duration) + "</td><td>" + esc(device(r.ua)) + "</td></tr>";
-      }).join("");
-    })
-    .catch(function (e) { $("msg").textContent = e.message; });
+        gps = '<a style="color:#8fd6a9" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=' +
+          encodeURIComponent(glat) +
+          '&mlon=' + encodeURIComponent(glon) +
+          '#map=18/' + encodeURIComponent(glat) +
+          '/' + encodeURIComponent(glon) +
+          '">GPS map</a>' +
+          '<div class="gps-detail">' +
+          glat.toFixed(6) + ', ' + glon.toFixed(6) +
+          (accuracy ? '<br>' + esc(accuracy) : '') +
+          '</div>';
+      }
+
+      // VISITOR ROW
+      return "<tr>" +
+        "<td>" + esc(new Date(r.ts).toLocaleString("en-GB")) + "</td>" +
+        "<td>" + esc(r.ip) + "</td>" +
+        "<td>" + esc(loc) + map + "</td>" +
+        "<td>" + gps + "</td>" +
+        "<td>" + esc(r.isp) + "</td>" +
+        "<td>" + esc(r.page) + "</td>" +
+        "<td>" + fmt(r.duration) + "</td>" +
+        '<td class="device-detail">' + esc(device(r.ua)) + "</td>" +
+        "</tr>";
+
+    }).join("");
+  })
+
+  .catch(function (e) {
+    $("msg").textContent = e.message;
+  });
 }
+
+// BUTTONS
 $("load").onclick = load;
-$("excl").onclick = function () { localStorage.setItem("ownerExclude", "1"); $("msg").textContent = "This device is now excluded from tracking."; };
-$("incl").onclick = function () { localStorage.removeItem("ownerExclude"); $("msg").textContent = "This device will be tracked again."; };
-if (sessionStorage.getItem("dt")) load();
+
+$("excl").onclick = function () {
+  localStorage.setItem("ownerExclude", "1");
+  $("msg").textContent =
+    "This device is now excluded from tracking.";
+};
+
+$("incl").onclick = function () {
+  localStorage.removeItem("ownerExclude");
+  $("msg").textContent =
+    "This device will be tracked again.";
+};
+
+if (sessionStorage.getItem("dt")) {
+  load();
+}
 </script>
 </body>
 </html>
