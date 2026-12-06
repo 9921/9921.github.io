@@ -3,83 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>For Amaya</title>
+<title>Hey Amaya</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: tender, playful, sweet
-   IDEA: a little love letter in an envelope you tap open
-   PICTURE: a pink envelope with a heart seal, hearts floating up behind it
-   COLOUR and TYPE: blush pink, deep rose, warm white; Fredoka + Caveat handwriting
-   LAYOUT: one centred object on one screen */
-:root{color-scheme:light dark;--bg:light-dark(#ffe3ec,#2a1320);--bg2:light-dark(#ffc7d9,#3d1a2d);--ink:light-dark(#5a1a33,#ffe3ec);--rose:#e8437a;--paper:light-dark(#fffaf5,#fff4f0);--env:light-dark(#ff9ab8,#e86a93);--env2:light-dark(#ff7fa5,#d4557f)}
+/* VOICE: friendly, a little cute, proper London
+   IDEA: a postcard from London
+   PICTURE: skyline (Big Ben, the Eye, the Shard, Tower Bridge) with a red double-decker driving past reading AMAYA
+   COLOUR and TYPE: bus red, navy, soft sky blue, white card; Baloo 2 + Nunito
+   LAYOUT: one postcard, scene on top, note underneath */
+:root{color-scheme:light dark;--bg:light-dark(#dbe9f6,#131a2e);--bg2:light-dark(#f6d6dc,#24183a);--card:light-dark(#ffffff,#1e2742);--ink:light-dark(#1d2b53,#eef2ff);--soft:light-dark(#5b6683,#aab4d4);--red:#d8263a;--navy:#1d2b53;--sky:light-dark(#bfe0f5,#2b3a66);--sky2:light-dark(#fde6ea,#4a3566);--city:light-dark(#8fa3c4,#0f1630);--city2:light-dark(#6f84aa,#0a1024);--river:light-dark(#9cc3e2,#22305a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:radial-gradient(circle at 50% 40%,var(--bg) 0%,var(--bg2) 100%);color:var(--ink);font:17px/1.55 Fredoka,system-ui,sans-serif;overflow:hidden;display:grid;place-items:center;min-height:100dvh}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding:28px 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.h{position:absolute;bottom:-40px;color:var(--rose);opacity:.55;animation:up linear forwards}
-@keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
-.wrap{position:relative;text-align:center;padding:20px;width:min(440px,92vw)}
-h1{font:600 clamp(30px,7vw,44px)/1.05 Fredoka,sans-serif;margin:0 0 22px;text-wrap:balance}
-.env{position:relative;width:100%;aspect-ratio:4/3;margin:0 auto;cursor:pointer;border:0;background:none;padding:0;border-radius:14px}
-.env:focus-visible{outline:3px solid var(--rose);outline-offset:6px}
-.back{position:absolute;inset:0;background:var(--env2);border-radius:14px;box-shadow:0 18px 40px rgba(170,30,80,.25)}
-.letter{position:absolute;left:7%;right:7%;top:8%;bottom:6%;background:var(--paper);border-radius:10px;padding:18px 16px;color:#5a1a33;transition:transform .7s cubic-bezier(.3,1.4,.5,1) .25s;display:flex;flex-direction:column;justify-content:center;gap:6px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
-.letter p{margin:0;font:600 clamp(20px,5vw,26px)/1.2 Caveat,cursive}
-.letter .big{font-size:clamp(28px,7vw,36px);color:var(--rose)}
-.front{position:absolute;inset:0;border-radius:14px;overflow:hidden;pointer-events:none}
-.front svg{width:100%;height:100%;display:block}
-.flap{position:absolute;inset:0;transform-origin:top;transition:transform .5s ease;z-index:3}
-.flap svg{width:100%;height:100%;display:block}
-.seal{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;z-index:4;transition:opacity .3s}
-.open .flap{transform:rotateX(180deg);z-index:0}
-.open .seal{opacity:0}
-.open .letter{transform:translateY(-58%)}
-.hint{margin-top:22px;font-size:15px;opacity:.75}
-.more{margin-top:18px;font:600 16px Fredoka,sans-serif;background:var(--rose);color:#fff;border:0;border-radius:999px;padding:12px 24px;min-height:44px;cursor:pointer;opacity:0;transform:translateY(8px);transition:.4s .9s;box-shadow:0 6px 16px rgba(232,67,122,.35)}
-.more:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.more:active{transform:scale(.96)}
-.shown .more{opacity:1;transform:none}
-.reason{min-height:2.4em;margin:14px 0 0;font:600 clamp(22px,5.5vw,28px)/1.2 Caveat,cursive}
+#fx{position:fixed;inset:0;pointer-events:none;width:100%;height:100%}
+.card{position:relative;width:min(540px,100%);background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 24px 50px rgba(29,43,83,.25);transform:rotate(-1deg);animation:pop .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:rotate(-1deg) scale(.88);opacity:0}}
+.scene{display:block;width:100%;height:auto;aspect-ratio:540/250}
+.bus{animation:drive 9s linear infinite}
+@keyframes drive{from{transform:translateX(-170px)}to{transform:translateX(560px)}}
+.wheel{animation:spin .6s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cloud{animation:float 30s linear infinite}
+@keyframes float{from{transform:translateX(-80px)}to{transform:translateX(600px)}}
+.body{padding:24px clamp(20px,5vw,36px) 28px;position:relative}
+.stamp{position:absolute;top:-34px;right:22px;width:72px;transform:rotate(8deg);filter:drop-shadow(0 3px 5px rgba(0,0,0,.18))}
+.from{margin:0;font:700 13px Nunito,sans-serif;color:var(--red);letter-spacing:.02em}
+h1{margin:2px 0 0;font:800 clamp(38px,9vw,52px)/1.02 "Baloo 2",sans-serif;color:var(--ink)}
+h1 span{color:var(--red)}
+.msg{margin:12px 0 0;font-size:clamp(17px,4.3vw,20px);line-height:1.45}
+.msg b{color:var(--red)}
+.line{height:2px;background:repeating-linear-gradient(90deg,var(--soft) 0 8px,transparent 8px 14px);opacity:.35;margin:22px 0 16px}
+.reason{min-height:3em;margin:0;font:600 clamp(19px,4.6vw,22px)/1.3 "Baloo 2",sans-serif;transition:opacity .25s}
+.reason.fade{opacity:0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:14px}
+button{font:700 16px Nunito,sans-serif;background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 22px;min-height:44px;cursor:pointer;box-shadow:0 4px 0 #9e1626;transition:transform .1s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #9e1626}
+button:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.sign{font:600 18px "Baloo 2",sans-serif;color:var(--soft)}
 </style>
-<div id="hearts" aria-hidden="true"></div>
-<main class="wrap" id="wrap">
-  <h1>A little note for Amaya</h1>
-  <button class="env" id="env" aria-label="Open the letter">
-    <div class="back"></div>
-    <div class="letter">
-      <p>Dear Amaya,</p>
-      <p class="big">you are amazing</p>
-      <p>and the cutest person ever ♡</p>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main class="card">
+  <svg class="scene" viewBox="0 0 540 250" role="img" aria-label="London skyline with a red bus that says Amaya">
+    <defs>
+      <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+    </defs>
+    <rect width="540" height="250" fill="url(#sk)"/>
+    <g class="cloud" fill="#fff" opacity=".85"><ellipse cx="60" cy="40" rx="26" ry="10"/><ellipse cx="78" cy="34" rx="16" ry="10"/></g>
+    <g class="cloud" fill="#fff" opacity=".7" style="animation-delay:-14s"><ellipse cx="40" cy="70" rx="20" ry="8"/><ellipse cx="54" cy="65" rx="12" ry="8"/></g>
+    <!-- back buildings -->
+    <g fill="var(--city)">
+      <rect x="0" y="150" width="40" height="60"/><rect x="36" y="132" width="26" height="78"/><rect x="200" y="140" width="30" height="70"/><rect x="226" y="152" width="34" height="58"/><rect x="470" y="142" width="30" height="68"/><rect x="496" y="156" width="44" height="54"/>
+      <!-- Shard -->
+      <path d="M402 210 L420 70 L438 210Z"/>
+      <!-- Gherkin -->
+      <path d="M352 210 C346 170 352 130 364 118 C376 130 382 170 376 210Z"/>
+    </g>
+    <!-- Eye -->
+    <g stroke="var(--city2)" fill="none">
+      <circle cx="150" cy="128" r="56" stroke-width="4"/>
+      <g stroke-width="1.2" opacity=".8"><path d="M150 72V184M94 128H206M110 88L190 168M190 88L110 168"/></g>
+      <path d="M150 128 L132 210 M150 128 L168 210" stroke-width="4"/>
+    </g>
+    <g fill="var(--city2)">
+      <!-- Big Ben -->
+      <rect x="70" y="92" width="26" height="118"/>
+      <rect x="66" y="88" width="34" height="8"/>
+      <path d="M68 88 L83 52 L98 88Z"/>
+      <rect x="81" y="40" width="4" height="14"/>
+      <!-- Tower Bridge -->
+      <rect x="262" y="118" width="20" height="92"/><path d="M260 118 L272 98 L284 118Z"/>
+      <rect x="322" y="118" width="20" height="92"/><path d="M320 118 L332 98 L344 118Z"/>
+      <rect x="282" y="128" width="40" height="5"/>
+      <path d="M232 180 Q257 150 262 150 L262 156 Q252 160 236 182Z"/><path d="M372 180 Q347 150 342 150 L342 156 Q352 160 368 182Z"/>
+    </g>
+    <circle cx="83" cy="104" r="7" fill="#fff6d0"/><path d="M83 104V99M83 104l4 2" stroke="var(--city2)" stroke-width="1.4"/>
+    <!-- river & road -->
+    <rect y="210" width="540" height="40" fill="var(--river)"/>
+    <rect y="200" width="540" height="12" fill="var(--city2)"/>
+    <path d="M30 228h40M150 236h30M300 226h50M440 234h40" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+    <!-- bus -->
+    <g class="bus">
+      <g transform="translate(0,142)">
+        <rect x="0" y="0" width="130" height="58" rx="10" fill="#d8263a"/>
+        <rect x="0" y="27" width="130" height="3" fill="#a81c2d"/>
+        <g fill="#cfe6f7"><rect x="10" y="7" width="20" height="15" rx="3"/><rect x="34" y="7" width="20" height="15" rx="3"/><rect x="58" y="7" width="20" height="15" rx="3"/><rect x="10" y="34" width="20" height="14" rx="3"/><rect x="34" y="34" width="20" height="14" rx="3"/><rect x="58" y="34" width="20" height="14" rx="3"/><rect x="112" y="34" width="14" height="14" rx="3"/></g>
+        <rect x="83" y="6" width="42" height="16" rx="3" fill="#111"/>
+        <text x="104" y="18" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="10" fill="#ffd34d">AMAYA</text>
+        <rect x="84" y="34" width="22" height="22" rx="2" fill="#a81c2d"/>
+        <circle cx="127" cy="50" r="2.5" fill="#ffe07a"/>
+        <circle class="wheel" cx="28" cy="58" r="10" fill="#222"/><circle cx="28" cy="58" r="4" fill="#bbb"/>
+        <circle class="wheel" cx="104" cy="58" r="10" fill="#222"/><circle cx="104" cy="58" r="4" fill="#bbb"/>
+      </g>
+    </g>
+  </svg>
+
+  <div class="body">
+    <svg class="stamp" viewBox="0 0 72 86" aria-hidden="true">
+      <rect x="2" y="2" width="68" height="82" rx="4" fill="#fff" stroke="#e5e7ef" stroke-width="2" stroke-dasharray="4 3"/>
+      <rect x="8" y="8" width="56" height="70" rx="2" fill="#d8263a"/>
+      <!-- phone box -->
+      <rect x="24" y="22" width="24" height="46" rx="3" fill="#fff"/>
+      <rect x="22" y="18" width="28" height="7" rx="3" fill="#fff"/>
+      <g fill="#d8263a"><rect x="28" y="30" width="7" height="8"/><rect x="37" y="30" width="7" height="8"/><rect x="28" y="40" width="7" height="8"/><rect x="37" y="40" width="7" height="8"/><rect x="28" y="50" width="7" height="8"/><rect x="37" y="50" width="7" height="8"/></g>
+      <path d="M36 14c-4-3-6-1-5 1l5 4 5-4c1-2-1-4-5-1z" fill="#fff"/>
+    </svg>
+    <p class="from">Greetings from London</p>
+    <h1>Hiya, <span>Amaya!</span></h1>
+    <p class="msg">Just a little reminder from your favourite city that you're <b>proper amazing</b>, a bit adorable, and one of the best people around.</p>
+    <div class="line"></div>
+    <p class="reason" id="reason" aria-live="polite">You're more reliable than the Central line on a Monday.</p>
+    <div class="row">
+      <button id="more">Mind the gap, another one</button>
+      <span class="sign">Adak</span>
     </div>
-    <div class="front">
-      <svg viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M0 300 L0 120 L200 220 L400 120 L400 300Z" fill="var(--env)"/><path d="M0 120 L200 220 L400 120" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/></svg>
-    </div>
-    <div class="flap">
-      <svg viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M0 0 L400 0 L200 165Z" fill="var(--env)"/><path d="M0 0 L200 165 L400 0" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/></svg>
-    </div>
-    <svg class="seal" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#c9265e"/><circle cx="28" cy="28" r="21" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><path d="M28 39 C16 30 15 21 21 18 C25 16 28 19 28 22 C28 19 31 16 35 18 C41 21 40 30 28 39Z" fill="#fff"/></svg>
-  </button>
-  <p class="hint" id="hint">Tap the envelope ♡</p>
-  <p class="reason" id="reason" aria-live="polite"></p>
-  <button class="more" id="more">Another reason why</button>
+  </div>
 </main>
 <script>
 {
-const reasons=["Your smile could light up a whole city","You make every day better just by being in it","You're kind in all the little ways that matter","Your laugh is my favourite sound","You're clever, funny and impossibly cute","Being around you feels like home","You make ordinary moments feel special","You're even more amazing than you know","The world is lucky to have you in it","You're simply the best, Amaya"];
-const env=document.getElementById('env'),wrap=document.getElementById('wrap'),hint=document.getElementById('hint'),reason=document.getElementById('reason'),more=document.getElementById('more'),box=document.getElementById('hearts');
-let i=-1;
-const burst=n=>{for(let k=0;k<n;k++)setTimeout(spawn,k*90)};
-function spawn(){const h=document.createElement('span');h.className='h';h.textContent='♥';const s=14+Math.random()*26;h.style.left=Math.random()*100+'vw';h.style.fontSize=s+'px';h.style.animationDuration=(5+Math.random()*5)+'s';box.appendChild(h);h.addEventListener('animationend',()=>h.remove())}
-setInterval(spawn,700);
-env.addEventListener('click',()=>{if(env.classList.contains('open'))return;env.classList.add('open');wrap.classList.add('shown');hint.textContent='';env.setAttribute('aria-label','Letter opened');burst(24)});
-more.addEventListener('click',()=>{i=(i+1)%reasons.length;reason.textContent=reasons[i]+' ♡';burst(8)});
+const reasons=["You're more reliable than the Central line on a Monday.","You're better than finding a seat on the Tube at rush hour.","You brighten things up more than a sunny day on the South Bank.","You're the good kind of London: warm, fun and full of character.","Hanging out with you beats any rooftop in Shoreditch.","You're worth queuing for, and that's saying something round here.","You make even a rainy day feel like a nice one.","You're proper lovely, honestly.","If you were a bus, you'd actually turn up on time.","Big Ben's iconic, but so are you."];
+const r=document.getElementById('reason'),btn=document.getElementById('more'),cv=document.getElementById('fx'),ctx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let i=0,bits=[],running=false;
+const size=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)};
+size();addEventListener('resize',size);
+const cols=['#d8263a','#1d2b53','#ffffff','#ff9eb5','#ffc21a'];
+function burst(n,x,y){if(reduce)return;for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,s=4+Math.random()*7;bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,r:Math.random()*6,w:6+Math.random()*6,h:4+Math.random()*5,c:cols[k%cols.length],heart:Math.random()<.25,life:90+Math.random()*40})}if(!running){running=true;requestAnimationFrame(tick)}}
+function tick(){ctx.clearRect(0,0,innerWidth,innerHeight);bits=bits.filter(b=>b.life>0);for(const b of bits){b.vy+=.22;b.vx*=.99;b.x+=b.vx;b.y+=b.vy;b.r+=.15;b.life--;ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.r);ctx.globalAlpha=Math.min(1,b.life/30);ctx.fillStyle=b.c;ctx.strokeStyle='rgba(29,43,83,.2)';if(b.heart){ctx.font=(b.w*2)+'px sans-serif';ctx.textAlign='center';ctx.fillText('♥',0,b.w/2)}else{ctx.fillRect(-b.w/2,-b.h/2,b.w,b.h);ctx.strokeRect(-b.w/2,-b.h/2,b.w,b.h)}ctx.restore()}if(bits.length)requestAnimationFrame(tick);else{running=false;ctx.clearRect(0,0,innerWidth,innerHeight)}}
+setTimeout(()=>burst(70,innerWidth/2,innerHeight*.3),400);
+btn.addEventListener('click',()=>{i=(i+1)%reasons.length;r.classList.add('fade');setTimeout(()=>{r.textContent=reasons[i];r.classList.remove('fade')},200);const b=btn.getBoundingClientRect();burst(30,b.left+b.width/2,b.top)});
 }
 </script>
 </body>
