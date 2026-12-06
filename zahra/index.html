@@ -1,235 +1,294 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#dfe9f3">
-  <meta name="robots" content="noindex, nofollow">
-  <title>For You, Zahra!</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@400;500&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
-  <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :root{--frost:#eef3f9;--ice:#d6e4f1;--snow:#ffffff;--lav:#dcd6ee;--berry:#b8495c;--pine:#5f7d6e;--ink:#26314a;--soft:#62708a;--glass:rgba(255,255,255,.55)}
-    html,body{background:var(--frost);color:var(--ink);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-    body{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-optical-sizing:auto;overflow-x:hidden;min-height:100vh;
-      background:linear-gradient(180deg,#cfdcec 0%,#e3ebf5 30%,#f1f4fa 60%,#f7f3f5 100%) fixed}
-    .sans{font-family:Inter,-apple-system,system-ui,sans-serif}
-    .sig{font-family:"Dancing Script","Snell Roundhand","Brush Script MT",cursive}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ff9a76">
+    <meta name="robots" content="noindex, nofollow">
+    <title>For You, Zahra!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+    :root { --vh: 100vh; --peach: #ffd2b8; --gold: #ffc46b; --coral: #ff7a6b; --pink: #ff6fa5; --ink: #2a1838; --white: #fff7f2 }
+    @supports (height: 100svh) { :root { --vh: 100svh } }
+    html { background: #1b2350 }
+    body { font-family: "Fraunces", Georgia, "Times New Roman", serif; font-optical-sizing: auto; color: var(--white); overflow-x: hidden;
+        -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
+        background: linear-gradient(180deg, #ff9a76 0%, #1d3a6e 22%, #222a5c 55%, #1b2350 100%) }
+    .eyebrow { font-family: Inter, -apple-system, system-ui, sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase }
 
-    /* winter sky glow */
-    .glow{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
-    .glow i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(80px);opacity:.6;animation:none}
-    @keyframes drift{to{transform:translate(var(--x),var(--y)) scale(1.08)}}
+    /* ---------- golden hour hero ---------- */
+    .hero { position: relative; min-height: var(--vh); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; overflow: hidden;
+        padding: calc(7vh + env(safe-area-inset-top)) 22px 0;
+        background: linear-gradient(180deg, #ff8a6a 0%, #ffa877 22%, #ffc48a 40%, #ff9fa0 56%, #e47aa8 66%, #8f5fb0 76%) }
+    .scene { position: relative; margin: auto -22px 0; width: calc(100% + 44px); max-width: none; padding-top: 4vh; pointer-events: none }
+    .scene svg { width: 100%; height: auto; aspect-ratio: 4 / 3; display: block }
+    .arch { position: relative; z-index: 2; width: min(44vw, 180px); aspect-ratio: 3/4; border-radius: 999px 999px 22px 22px; padding: 6px;
+        background: rgba(255, 247, 242, .9); box-shadow: 0 26px 60px rgba(120, 40, 70, .35), 0 0 0 8px rgba(255, 247, 242, .18) }
+    .arch img { width: 100%; height: 100%; object-fit: cover; border-radius: 999px 999px 17px 17px; display: block; background: var(--peach) }
+    .hero .eyebrow { position: relative; z-index: 2; margin-top: 24px; color: rgba(255, 247, 242, .9) }
+    .hero h1 { position: relative; z-index: 2; font-weight: 300; font-size: clamp(54px, 16vw, 90px); line-height: .92; letter-spacing: -.02em; margin-top: 10px; color: #fffaf6;
+        text-shadow: 0 4px 30px rgba(150, 50, 90, .35) }
+    .hero h1 em { font-style: italic; font-weight: 400; color: #fff1c9 }
+    .hero .sub { position: relative; z-index: 2; margin-top: 14px; max-width: 340px; font-weight: 300; font-size: clamp(17px, 4.8vw, 20px); line-height: 1.5; color: rgba(255, 250, 246, .95);
+        text-shadow: 0 2px 14px rgba(150, 50, 90, .3) }
 
-    /* snow canvases */
-    #snowBack,#snowFront{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-    #snowBack{z-index:-1}
-    #snowFront{z-index:20}
+    /* ---------- twilight ocean section ---------- */
+    .ocean { position: relative; background: linear-gradient(180deg, #1d3a6e 0%, #23306a 40%, #262a5e 100%); padding: 6vh 20px 2vh }
+    .wrap { max-width: 560px; margin: 0 auto }
+    /* featured letter */
+    .feature { position: relative; display: block; margin: -4vh 0 22px; padding: 3px; border-radius: 30px; text-decoration: none; color: #fff;
+        background: linear-gradient(135deg, #ffd38a, #ff8fa8 45%, #c9a6ff); box-shadow: 0 0 0 6px rgba(255, 196, 160, .14), 0 26px 60px rgba(255, 120, 140, .35) }
+    .feature .in { position: relative; overflow: hidden; border-radius: 27px; padding: 26px 22px 22px; text-align: center;
+        background: linear-gradient(180deg, #f6a98a 0%, #c97a9e 38%, #4a3f84 75%, #1d2455 100%) }
+    .feature .in::before { content: ""; position: absolute; inset: 0; opacity: .8; pointer-events: none;
+        background: radial-gradient(circle at 18% 70%, #fff 0 1px, transparent 1.5px), radial-gradient(circle at 78% 62%, #fff 0 1.2px, transparent 1.7px),
+                    radial-gradient(circle at 60% 85%, #fff 0 .9px, transparent 1.4px), radial-gradient(circle at 34% 90%, #fff 0 1px, transparent 1.5px),
+                    radial-gradient(circle at 88% 82%, #fff 0 .8px, transparent 1.3px), radial-gradient(circle at 10% 52%, #fff 0 .8px, transparent 1.3px) }
+    .feature .tag { position: relative; display: inline-block; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .22); border: 1px solid rgba(255, 255, 255, .4);
+        font-family: Inter, system-ui, sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase }
+    .feature .moon { position: relative; width: 54px; height: 54px; margin: 18px auto 0; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #fffbf0, #f2e3c4 70%);
+        box-shadow: 0 0 40px 12px rgba(255, 240, 210, .35) }
+    .feature h3 { position: relative; margin-top: 16px; font-weight: 300; font-size: clamp(30px, 8.6vw, 40px); line-height: 1.05; letter-spacing: -.01em }
+    .feature h3 em { display: block; font-style: italic; color: #fff1d6 }
+    .feature p { position: relative; margin: 12px auto 0; max-width: 300px; font-family: Inter, system-ui, sans-serif; font-size: 12.5px; line-height: 1.5; color: rgba(255, 248, 242, .9) }
+    .feature .btn { position: relative; display: inline-block; margin-top: 18px; padding: 13px 24px; border-radius: 999px; background: #fff7f2; color: #b8506e;
+        font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; box-shadow: 0 10px 24px rgba(0, 0, 0, .25) }
 
-    .eyebrow{font-family:Inter,-apple-system,system-ui,sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
-        .wrap{position:relative;max-width:560px;margin:0 auto;padding:calc(6vh + env(safe-area-inset-top)) 20px 0}
+    .hug-link, .note-link, .note-soon { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 24px; text-decoration: none; color: var(--white);
+        background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .16); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 18px 40px rgba(5, 10, 40, .35) }
+    .note-link, .note-soon { margin-top: 14px }
+    .note-soon { background: rgba(255, 255, 255, .04); border: 1.5px dashed rgba(255, 210, 184, .45); box-shadow: none }
+    .hug-link .ic, .note-link .ic, .note-soon .ic { flex: 0 0 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 20px }
+    .hug-link .ic { background: linear-gradient(135deg, #ff9ac4, #ff5f97); box-shadow: 0 0 24px rgba(255, 111, 165, .55) }
+    .note-link .ic { background: linear-gradient(135deg, #ffc46b, #ff7a6b); box-shadow: 0 0 24px rgba(255, 150, 100, .5) }
+    .note-soon .ic { background: rgba(255, 255, 255, .12); color: var(--peach); font-size: 18px }
+    .hug-link .t, .note-link .t, .note-soon .t { flex: 1 }
+    .hug-link b, .note-link b, .note-soon b { display: block; font-weight: 400; font-size: clamp(20px, 5.6vw, 23px); line-height: 1.15 }
+    .hug-link span.s, .note-link span.s, .note-soon span.s { display: block; margin-top: 4px; font-family: Inter, system-ui, sans-serif; font-size: 11.5px; color: rgba(255, 247, 242, .72) }
+    .hug-link .go, .note-link .go { flex: 0 0 auto; font-size: 22px; color: var(--peach) }
+    .note-soon .pill { flex: 0 0 auto; padding: 5px 10px; border-radius: 999px; background: rgba(255, 210, 184, .14); font-family: Inter, system-ui, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--peach) }
 
-    /* hero */
-    .hero{display:flex;flex-direction:column;align-items:center;text-align:center}
-    .arch{position:relative;width:min(46vw,190px);aspect-ratio:3/4;border-radius:999px 999px 22px 22px;padding:6px;
-      background:linear-gradient(160deg,#ffffff,#dbe6f2);box-shadow:0 24px 50px rgba(60,80,120,.22),0 0 0 1px rgba(255,255,255,.8)}
-    .arch img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 17px 17px;display:block;background:var(--ice)}
-    .cap{position:absolute;left:-8px;right:-8px;top:-10px;height:44px;pointer-events:none}
-    .cap svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 4px rgba(60,80,120,.15))}
-    .arch .flake{position:absolute;right:-14px;bottom:18px;width:44px;height:44px;border-radius:50%;background:#fff;color:#7d9cc4;display:flex;align-items:center;justify-content:center;font-size:22px;
-      box-shadow:0 8px 18px rgba(60,80,120,.2)}
-    @keyframes spin{to{transform:rotate(360deg)}}
-    .hero .eyebrow{margin-top:26px}
-    h1{font-weight:300;font-size:clamp(50px,15vw,84px);line-height:.95;letter-spacing:-.02em;margin-top:10px}
-    h1 em{font-style:italic;color:var(--berry)}
-    .sub{margin-top:16px;max-width:360px;font-size:clamp(17px,4.8vw,20px);font-weight:300;line-height:1.5;color:var(--soft)}
+    .label { display: flex; align-items: center; gap: 12px; margin: 8vh 4px 18px; color: rgba(255, 247, 242, .75) }
+    .label::before, .label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 210, 184, .5), transparent) }
 
-    /* fairy lights */
-    .lights{display:flex;justify-content:space-between;width:min(100%,420px);margin:30px auto 0;padding:0 6px;position:relative}
-    .lights::before{content:"";position:absolute;left:0;right:0;top:4px;height:16px;border-bottom:1.5px solid rgba(38,49,74,.25);border-radius:0 0 50% 50%}
-    .lights b{position:relative;top:14px;width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 12px 3px var(--c)}
-    .lights b:nth-child(odd){top:18px}
-    @keyframes twinkle{50%{opacity:.35;box-shadow:0 0 4px 1px var(--c)}}
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+    .card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 224px; padding: 18px 16px; border-radius: 999px 999px 24px 24px; overflow: hidden;
+        text-decoration: none; color: #fff; background: var(--bg); box-shadow: 0 18px 40px rgba(5, 10, 40, .4), inset 0 0 0 1px rgba(255, 255, 255, .22) }
+    .card::before { content: ""; position: absolute; left: 50%; top: 34%; width: 150%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 255, 255, .28), transparent 60%); pointer-events: none }
+    .card::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -26px; height: 70px; border-radius: 50%; background: rgba(255, 255, 255, .12) }
+    .card.wide { grid-column: 1/-1; min-height: 150px; border-radius: 28px; flex-direction: row; align-items: center; gap: 16px }
+    .card .ic { position: relative; z-index: 1; width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 255, 255, .25); border: 1px solid rgba(255, 255, 255, .35); display: flex; align-items: center; justify-content: center; margin: 30px auto auto; flex: 0 0 46px }
+    .card.wide .ic { margin: 0 }
+    .card .ic svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+    .card .t { position: relative; z-index: 1; text-align: center }
+    .card.wide .t { text-align: left }
+    .card h2 { font-weight: 400; font-size: clamp(20px, 5.6vw, 24px); line-height: 1.1; text-shadow: 0 2px 10px rgba(40, 10, 50, .25) }
+    .card p { margin-top: 6px; font-family: Inter, system-ui, sans-serif; font-size: 11.5px; line-height: 1.45; color: rgba(255, 255, 255, .86) }
+    .card .n { position: absolute; top: 22px; left: 0; right: 0; text-align: center; font-family: Inter, system-ui, sans-serif; font-size: 10px; letter-spacing: .25em; color: rgba(255, 255, 255, .6) }
 
-    /* placeholder note */
-    .note-soon{display:flex;align-items:center;gap:14px;margin-top:5vh;padding:16px 18px;border-radius:24px;color:var(--ink);
-      background:rgba(255,255,255,.35);border:1.5px dashed rgba(98,112,138,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-    .note-soon .ic{flex:0 0 46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.8);color:var(--soft);font-size:18px}
-    .note-soon .t{flex:1}
-    .note-soon b{display:block;font-weight:400;font-size:clamp(20px,5.6vw,23px);line-height:1.15}
-    .note-soon span.s{display:block;margin-top:4px;font-family:Inter,system-ui,sans-serif;font-size:11.5px;color:var(--soft)}
-    .note-soon .pill{flex:0 0 auto;padding:5px 10px;border-radius:999px;background:rgba(98,112,138,.12);font-family:Inter,system-ui,sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-    .note-soon + .note-link{margin-top:14px}
-
-    /* letter link */
-    .note-link{display:flex;align-items:center;gap:14px;margin-top:5vh;padding:16px 18px;border-radius:24px;text-decoration:none;color:var(--ink);
-      background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 16px 34px rgba(60,80,120,.16),inset 0 0 0 1px rgba(255,255,255,.8)}
-    
-    .note-link .ic{flex:0 0 46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--berry);color:#fff;font-size:18px}
-    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(184,73,92,.45)}70%{box-shadow:0 0 0 12px rgba(184,73,92,0)}100%{box-shadow:0 0 0 0 rgba(184,73,92,0)}}
-    .note-link .t{flex:1}
-    .note-link b{display:block;font-weight:400;font-size:clamp(20px,5.6vw,23px);line-height:1.15}
-    .note-link span.s{display:block;margin-top:4px;font-family:Inter,system-ui,sans-serif;font-size:11.5px;color:var(--soft)}
-    .note-link .go{flex:0 0 auto;font-size:20px;color:var(--berry)}
-
-    .label{display:flex;align-items:center;gap:12px;margin:7vh 4px 16px}
-    .label::before,.label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(98,112,138,.4),transparent)}
-
-    /* frosted cards */
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    .card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:220px;padding:18px 16px;border-radius:999px 999px 24px 24px;overflow:visible;
-      text-decoration:none;color:var(--ink);background:var(--bg);box-shadow:0 14px 30px rgba(60,80,120,.15),inset 0 0 0 1px rgba(255,255,255,.75)}
-    
-    
-    .card::before{content:"";position:absolute;left:14%;right:14%;top:-6px;height:16px;border-radius:999px;background:#fff;box-shadow:0 2px 3px rgba(60,80,120,.12);opacity:.95}
-    .card.wide{grid-column:1/-1;min-height:150px;border-radius:28px;flex-direction:row;align-items:center;gap:16px}
-    .card.wide::before{left:8%;right:8%}
-    .card .ic{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;margin:30px auto auto;flex:0 0 46px}
-    .card.wide .ic{margin:0}
-    .card .ic svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-    .card .t{text-align:center}
-    .card.wide .t{text-align:left}
-    .card h2{font-weight:400;font-size:clamp(20px,5.6vw,24px);line-height:1.1}
-    .card p{margin-top:6px;font-family:Inter,system-ui,sans-serif;font-size:11.5px;line-height:1.45;color:var(--soft)}
-    .card .n{position:absolute;top:22px;left:0;right:0;text-align:center;font-family:Inter,system-ui,sans-serif;font-size:10px;letter-spacing:.25em;color:rgba(38,49,74,.4)}
-
-    /* footer + snowy hills */
-    footer{position:relative;text-align:center;margin-top:9vh;padding-bottom:4vh}
-    footer p{font-weight:300;font-style:italic;font-size:clamp(22px,6.4vw,28px);line-height:1.35}
-    footer .sig{margin-top:14px;font-size:clamp(34px,9.5vw,44px);color:var(--berry);line-height:1.15}
-    footer .heart{display:inline-block;margin-top:10px;color:var(--berry)}
-    @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
-    .hills{position:relative;width:100%;height:150px;margin-top:2vh}
-    .hills svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
-    @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.2s!important}}
-  </style>
+    /* ---------- moonlit ending ---------- */
+    .night { position: relative; text-align: center; padding: 12vh 22px 0; background: linear-gradient(180deg, #262a5e 0%, #1b2350 60%, #141a3d 100%); overflow: hidden }
+    .night .sky { position: absolute; left: 0; right: 0; top: 0; height: 60%; pointer-events: none }
+    .night .sky svg { width: 100%; height: 100% }
+    .moon { position: relative; width: 70px; height: 70px; margin: 0 auto 5vh; border-radius: 50%; background: radial-gradient(circle at 38% 38%, #fffaf0, #f5e6c8 70%); box-shadow: 0 0 60px 16px rgba(255, 240, 210, .25) }
+    .night p { position: relative; font-weight: 300; font-style: italic; font-size: clamp(22px, 6.4vw, 28px); line-height: 1.35 }
+    .night .sig { position: relative; font-family: "Dancing Script", "Snell Roundhand", "Brush Script MT", cursive; margin-top: 14px; font-size: clamp(38px, 10.5vw, 48px); color: var(--peach); line-height: 1.15 }
+    .night .heart { position: relative; display: inline-block; margin-top: 10px; color: var(--pink); text-shadow: 0 0 14px rgba(255, 111, 165, .7) }
+    .shore { position: relative; height: 170px; margin: 4vh -22px 0 }
+    .shore svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 100% }
+    </style>
 </head>
 <body>
-  <div class="glow" aria-hidden="true">
-    <i style="background:#c9d8f0;left:-30vmax;top:-25vmax;--d:18s;--x:10vmax;--y:8vmax"></i>
-    <i style="background:#ddd3ee;right:-35vmax;top:25vh;--d:21s;--x:-8vmax;--y:10vmax"></i>
-    <i style="background:#f4dde3;left:-20vmax;bottom:-35vmax;--d:24s;--x:12vmax;--y:-8vmax"></i>
-  </div>
-  <canvas id="snowBack" aria-hidden="true"></canvas>
-  <canvas id="snowFront" aria-hidden="true"></canvas>
+    <section class="hero">
+        <div class="arch"><img src="profile.jpg" alt="" onerror="this.style.visibility='hidden'"></div>
+        <div class="eyebrow">A little place that&rsquo;s only yours</div>
+        <h1>For you,<br><em>Zahra</em></h1>
+        <p class="sub">Open whichever one you need today. They&rsquo;ll always be here, like the sun coming up again.</p>
+        <div class="scene" aria-hidden="true">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet">
+                <defs>
+                    <linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset=".5" stop-color="#ffc06b"/><stop offset="1" stop-color="#ff7a7a"/></linearGradient>
+                    <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a5bb5"/><stop offset=".45" stop-color="#36549a"/><stop offset="1" stop-color="#1d3a6e"/></linearGradient>
+                    <clipPath id="aboveSea"><rect x="0" y="0" width="400" height="168"/></clipPath>
+                </defs>
+                <g clip-path="url(#aboveSea)">
+                    <circle cx="200" cy="168" r="92" fill="url(#sunG)"/>
+                    <g fill="#e47aa8" opacity=".55"><rect x="90" y="132" width="220" height="5"/><rect x="90" y="146" width="220" height="7"/><rect x="90" y="158" width="220" height="9"/></g>
+                </g>
+                <rect x="0" y="168" width="400" height="132" fill="url(#seaG)"/>
+                <g fill="#ffd38a" opacity=".85">
+                    <rect x="150" y="176" width="100" height="3" rx="1.5"/><rect x="164" y="186" width="72" height="3" rx="1.5" opacity=".8"/>
+                    <rect x="176" y="197" width="48" height="3" rx="1.5" opacity=".7"/><rect x="186" y="209" width="28" height="2.5" rx="1.2" opacity=".6"/>
+                    <rect x="193" y="221" width="14" height="2" rx="1" opacity=".5"/>
+                </g>
+                <g fill="#2a1838">
+                    <g transform="translate(64 40)"><path d="M0 300 V120 C 6 160, 10 210, 16 300 Z"/>
+                    <path d="M14 126 C -6 110, -30 112, -44 124 C -30 118, -14 122, 14 126 Z M14 126 C 0 100, -18 90, -36 92 C -18 98, 0 108, 14 126 Z M14 126 C 26 104, 44 98, 62 104 C 44 106, 30 114, 14 126 Z M14 126 C 34 118, 54 124, 66 138 C 50 130, 34 128, 14 126 Z M14 126 C 12 104, 6 90, -2 80 C 8 92, 14 106, 14 126 Z"/></g>
+                    <g transform="translate(-64 50)">                    <path d="M400 300 V100 C 394 150, 388 210, 382 300 Z"/>
+                    <path d="M386 104 C 406 86, 432 88, 446 102 C 430 96, 412 100, 386 104 Z M386 104 C 398 78, 418 68, 436 70 C 418 76, 400 86, 386 104 Z M386 104 C 372 82, 352 76, 334 82 C 352 84, 368 92, 386 104 Z M386 104 C 364 96, 344 104, 332 118 C 348 110, 364 106, 386 104 Z M386 104 C 388 82, 394 68, 402 58 C 392 70, 386 84, 386 104 Z"/></g>
+                </g>
+                <path d="M0 268 C 70 254, 150 276, 230 264 S 350 252, 400 262 V300 H0Z" fill="#1d3a6e"/>
+            </svg>
+        </div>
+    </section>
 
-  <div class="wrap">
-    <header class="hero">
-      <div class="arch reveal">
-        <div class="cap"><svg viewBox="0 0 200 44" preserveAspectRatio="none"><path d="M8 40 C 10 18, 40 6, 70 8 C 90 2, 112 2, 130 8 C 160 6, 190 18, 192 40 C 180 34, 172 42, 160 36 C 150 44, 138 36, 126 40 C 112 46, 98 36, 86 42 C 72 46, 62 36, 50 40 C 38 46, 26 34, 8 40 Z" fill="#ffffff"/></svg></div>
-        <img src="profile.jpg" alt="" onerror="this.style.visibility='hidden'">
-        <div class="flake">&#10052;</div>
-      </div>
-      <div class="eyebrow reveal">A little winter place that&rsquo;s only yours</div>
-      <h1 class="reveal">For you,<br><em>Zahra</em></h1>
-      <p class="sub reveal">Open whichever one you need today. They&rsquo;ll always be here, even on the coldest days.</p>
-      <div class="lights reveal" aria-hidden="true">
-        <b style="--c:#f2b84b;--dl:0s"></b><b style="--c:#e57a8a;--dl:.4s"></b><b style="--c:#8fc0e8;--dl:.8s"></b><b style="--c:#a7d39b;--dl:1.2s"></b>
-        <b style="--c:#f2b84b;--dl:1.6s"></b><b style="--c:#e57a8a;--dl:.2s"></b><b style="--c:#8fc0e8;--dl:.6s"></b><b style="--c:#a7d39b;--dl:1s"></b>
-        <b style="--c:#f2b84b;--dl:1.4s"></b><b style="--c:#e57a8a;--dl:1.8s"></b><b style="--c:#8fc0e8;--dl:.3s"></b>
-      </div>
-    </header>
+    <section class="ocean">
+        <div class="wrap">
+            <a class="feature" href="missyou.html">
+                <div class="in">
+                    <span class="tag">New &middot; just for you, Zahra!</span>
+                    <div class="moon" aria-hidden="true"></div>
+                    <h3>I couldn&rsquo;t sleep,<em>so I wrote to you</em></h3>
+                    <p>A long message, written for you through one whole night. About 35 minutes to read.</p>
+                    <span class="btn">Open your Message &rsaquo;</span>
+                </div>
+            </a>
 
-   <a class="note-link reveal" href="hug.html">
-      <span class="ic">&#9825;</span>
-      <span class="t"><b>Just want to give you a hug!</b><span class="s">Im missing you too much, thinking about you everyday</span></span>
-      <span class="go">&rsaquo;</span>
-    </a>
+            <a class="hug-link reveal" href="hug.html">
+            <span class="ic">&#129303;</span>
+            <span class="t">
+                <b>A hug for you</b>
+                <span class="s">For the moments when words aren&rsquo;t enough. Tap it whenever you need one.</span>
+            </span>
+            <span class="go">&rsaquo;</span>
+        </a>
 
-    <a class="note-link reveal" href="ilr-neg.html">
-      <span class="ic">&#9825;</span>
-      <span class="t"><b>A letter for you</b><span class="s">I wrote this for you this week. Open it whenever you&rsquo;re ready.</span></span>
-      <span class="go">&rsaquo;</span>
-    </a>
+        <a class="note-link reveal" href="ilr-neg.html">
+            <span class="ic">&#9825;</span>
+            <span class="t">
+                <b>A letter for you</b>
+                <span class="s">I wrote this for you this week. Open it whenever you&rsquo;re ready.</span>
+            </span>
+            <span class="go">&rsaquo;</span>
+        </a>
 
-    <div class="label eyebrow reveal">Always yours</div>
+        <div class="note-soon reveal" aria-label="Middle East and America holiday, coming soon">
+            <span class="ic">&#9992;&#65039;</span>
+            <span class="t">
+                <b>Middle East/America Holiday Dec</b>
+                <span class="s">Draft v3.2 in local dir</span>
+            </span>
+            <span class="pill">Soon</span>
+        </div>
 
-    <nav class="grid">
-      <a class="card wide reveal" href="zahra-slideshow.html" style="--bg:linear-gradient(120deg,rgba(255,255,255,.75),rgba(214,228,241,.9))">
-        <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg></span>
-        <span class="t"><h2>Your moments</h2><p>The photos and videos that make you, you</p></span>
-      </a>
-      <a class="card reveal" href="zahra-kite.html" style="--bg:linear-gradient(180deg,#e4edf7,#d3e2f0)">
-        <span class="n">I</span>
-        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2 19 9l-7 9-7-9z"/><path d="M12 2v16M5 9h14"/><path d="M12 18c-1 2 1 2 0 4"/></svg></span>
-        <span class="t"><h2>The kite</h2><p>Your birthday by the sea</p></span>
-      </a>
-      <a class="card reveal" href="zahra-nightsky.html" style="--bg:linear-gradient(180deg,#d9d8ee,#c9cfe8)">
-        <span class="n">II</span>
-        <span class="ic"><svg viewBox="0 0 24 24"><path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M19 15v4M17 17h4M5 17v2M4 18h2"/></svg></span>
-        <span class="t"><h2>The night you were born</h2><p>Lahore, 15 August 2001</p></span>
-      </a>
-      <a class="card reveal" href="zahra-song.html" style="--bg:linear-gradient(180deg,#f2e3ea,#e8d3df)">
-        <span class="n">III</span>
-        <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span>
-        <span class="t"><h2>Your song</h2><p>Your name, turned into music</p></span>
-      </a>
-      <a class="card reveal" href="zahra-lantern.html" style="--bg:linear-gradient(180deg,#e2dcf0,#efe2dc)">
-        <span class="n">IV</span>
-        <span class="ic"><svg viewBox="0 0 24 24"><path d="M6 4h12l-2 13H8z"/><path d="M10 4l-.5 13M14 4l.5 13"/><path d="M12 19v2"/></svg></span>
-        <span class="t"><h2>Our lantern</h2><p>The one we never got to light</p></span>
-      </a>
-      <a class="card wide reveal" href="zahra-garden.html" style="--bg:linear-gradient(120deg,#e1ebe2,#d5e3dc)">
-        <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="2"/><path d="M12 6c0-3 3-3 3 0M12 6c0-3-3-3-3 0M14 8c3 0 3 3 0 3M10 8c-3 0-3 3 0 3M12 10c0 3 3 3 3 0M12 10c0 3-3 3-3 0"/><path d="M12 12v10M12 18c-2-2-4-2-5-1M12 16c2-2 4-2 5-1"/></svg></span>
-        <span class="t"><h2>Your garden</h2><p>Everything I love about you, in bloom</p></span>
-      </a>
-    </nav>
+        <div class="note-soon reveal" aria-label="Parcel being sent to you">
+            <span class="ic">&#128230;</span>
+            <span class="t">
+                <b>Parcel being sent to you</b>
+                <span class="s">Check here again for tracking</span>
+            </span>
+            <span class="pill">Soon</span>
+        </div>
 
-    <footer class="reveal">
-      <p>You will always be my baby girl</p>
-      <div class="sig">I love you,<br>Adam</div>
-      <span class="heart">&#9829;</span>
-    </footer>
-  </div>
+            <div class="label eyebrow">Always yours</div>
 
-  <div class="hills" aria-hidden="true">
-    <svg viewBox="0 0 400 150" preserveAspectRatio="none">
-      <path d="M0 80 C 60 40, 120 60, 180 70 S 300 30, 400 60 V150 H0Z" fill="#e6eef7"/>
-      <g fill="#5f7d6e" opacity=".85">
-        <path d="M62 70 l10 -28 l10 28z M66 56 l6 -18 l6 18z"/>
-        <path d="M300 52 l12 -34 l12 34z M305 36 l7 -22 l7 22z"/>
-        <path d="M330 60 l8 -22 l8 22z"/>
-      </g>
-      <path d="M0 110 C 80 80, 160 100, 220 98 S 340 82, 400 96 V150 H0Z" fill="#ffffff"/>
-    </svg>
-  </div>
+            <nav class="grid">
+            <a class="card wide reveal" href="zahra-slideshow.html" style="--bg:linear-gradient(120deg,#ff8a7a,#ff6fa5)">
+                <span class="ic">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="5" width="18" height="14" rx="2"/>
+                        <path d="m3 16 5-5 4 4 3-3 6 6"/>
+                        <circle cx="16" cy="9" r="1.5"/>
+                    </svg>
+                </span>
+                <span class="t">
+                    <h2>Your moments</h2>
+                    <p>The photos and videos that make you, you</p>
+                </span>
+            </a>
+            <a class="card reveal" href="zahra-kite.html" style="--bg:linear-gradient(180deg,#3fc1c9,#5b7fd6)">
+                <span class="n">I</span>
+                <span class="ic">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2 19 9l-7 9-7-9z"/>
+                        <path d="M12 2v16M5 9h14"/>
+                        <path d="M12 18c-1 2 1 2 0 4"/>
+                    </svg>
+                </span>
+                <span class="t">
+                    <h2>The kite</h2>
+                    <p>Your birthday by the sea</p>
+                </span>
+            </a>
+            <a class="card reveal" href="zahra-nightsky.html" style="--bg:linear-gradient(180deg,#5a4bb3,#c45aa6)">
+                <span class="n">II</span>
+                <span class="ic">
+                    <svg viewBox="0 0 24 24">
+                        <path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/>
+                        <path d="M19 15v4M17 17h4M5 17v2M4 18h2"/>
+                    </svg>
+                </span>
+                <span class="t">
+                    <h2>The night you were born</h2>
+                    <p>Lahore, 15 August 2001</p>
+                </span>
+            </a>
+            <a class="card reveal" href="zahra-song.html" style="--bg:linear-gradient(180deg,#ffb15c,#ff6f7d)">
+                <span class="n">III</span>
+                <span class="ic">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M9 18V6l11-2v12"/>
+                        <circle cx="6.5" cy="18" r="2.5"/>
+                        <circle cx="17.5" cy="16" r="2.5"/>
+                    </svg>
+                </span>
+                <span class="t">
+                    <h2>Your song</h2>
+                    <p>Your name, turned into music</p>
+                </span>
+            </a>
+            <a class="card reveal" href="zahra-lantern.html" style="--bg:linear-gradient(180deg,#ff7eb3,#ffb36b)">
+                <span class="n">IV</span>
+                <span class="ic">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M6 4h12l-2 13H8z"/>
+                        <path d="M10 4l-.5 13M14 4l.5 13"/>
+                        <path d="M12 19v2"/>
+                    </svg>
+                </span>
+                <span class="t">
+                    <h2>Our lantern</h2>
+                    <p>The one we never got to light</p>
+                </span>
+            </a>
+            <a class="card wide reveal" href="zahra-garden.html" style="--bg:linear-gradient(120deg,#2fb39b,#7fd1a0)">
+                <span class="ic">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="2"/>
+                        <path d="M12 6c0-3 3-3 3 0M12 6c0-3-3-3-3 0M14 8c3 0 3 3 0 3M10 8c-3 0-3 3 0 3M12 10c0 3 3 3 3 0M12 10c0 3-3 3-3 0"/>
+                        <path d="M12 12v10M12 18c-2-2-4-2-5-1M12 16c2-2 4-2 5-1"/>
+                    </svg>
+                </span>
+                <span class="t">
+                    <h2>Your garden</h2>
+                    <p>Everything I love about you, in bloom</p>
+                </span>
+            </a>
+        </nav>
+        </div>
+    </section>
 
-  <script>
-    (function () {
-
-      // falling snow: a soft back layer and a few bigger flakes in front
-      function snow(id, count, minR, maxR, speed, alpha) {
-        var cv = document.getElementById(id), cx = cv.getContext("2d"), W, H, dpr, flakes = [];
-        function size() {
-          dpr = Math.min(2, window.devicePixelRatio || 1); W = window.innerWidth; H = window.innerHeight;
-          cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          cx.shadowColor = "rgba(80,110,160,.45)"; cx.shadowBlur = 4;
-        }
-        function make(top) {
-          return { x: Math.random() * W, y: top ? -10 : Math.random() * H, r: minR + Math.random() * (maxR - minR),
-                   v: speed * (0.6 + Math.random() * 0.8), s: Math.random() * 6.28, a: alpha * (0.6 + Math.random() * 0.4) };
-        }
-        size(); window.addEventListener("resize", size);
-        for (var i = 0; i !== count; i++) flakes.push(make(false));
-        function frame(t) {
-          cx.clearRect(0, 0, W, H);
-          flakes.forEach(function (f, i) {
-            f.y += f.v; f.x += Math.sin(t / 1600 + f.s) * 0.35;
-            if (f.y - f.r > H) flakes[i] = make(true);
-            cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283);
-            cx.fillStyle = "rgba(255,255,255," + f.a + ")"; cx.fill();
-          });
-          requestAnimationFrame(frame);
-        }
-        requestAnimationFrame(frame);
-      }
-      snow("snowBack", 260, 0.8, 2.6, 0.55, 0.95);
-      snow("snowFront", 70, 2.4, 4.8, 1.2, 0.85);
-    })();
-  </script>
-  <!-- Visit tracking (skips devices flagged from the dashboard) -->
+    <section class="night">
+        <div class="sky" aria-hidden="true"><svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice"><circle cx="165" cy="38" r="1.3" fill="#fff" opacity="0.74"/><circle cx="37" cy="137" r="0.6" fill="#fff" opacity="0.57"/><circle cx="29" cy="129" r="0.8" fill="#fff" opacity="0.37"/><circle cx="222" cy="107" r="0.6" fill="#fff" opacity="0.49"/><circle cx="282" cy="108" r="0.6" fill="#fff" opacity="0.85"/><circle cx="63" cy="57" r="0.6" fill="#fff" opacity="0.70"/><circle cx="203" cy="12" r="0.8" fill="#fff" opacity="0.38"/><circle cx="68" cy="74" r="1.3" fill="#fff" opacity="0.44"/><circle cx="60" cy="146" r="1.0" fill="#fff" opacity="0.69"/><circle cx="349" cy="46" r="0.6" fill="#fff" opacity="0.70"/><circle cx="327" cy="48" r="1.0" fill="#fff" opacity="0.41"/><circle cx="364" cy="16" r="0.6" fill="#fff" opacity="0.72"/><circle cx="254" cy="136" r="1.3" fill="#fff" opacity="0.82"/><circle cx="238" cy="149" r="1.3" fill="#fff" opacity="0.57"/><circle cx="127" cy="46" r="0.8" fill="#fff" opacity="0.40"/><circle cx="153" cy="134" r="1.3" fill="#fff" opacity="0.88"/><circle cx="373" cy="114" r="1.0" fill="#fff" opacity="0.72"/><circle cx="37" cy="30" r="1.3" fill="#fff" opacity="0.45"/><circle cx="175" cy="38" r="1.3" fill="#fff" opacity="0.60"/><circle cx="342" cy="19" r="1.0" fill="#fff" opacity="0.55"/><circle cx="179" cy="152" r="1.3" fill="#fff" opacity="0.70"/><circle cx="233" cy="17" r="0.6" fill="#fff" opacity="0.92"/><circle cx="242" cy="170" r="0.6" fill="#fff" opacity="0.39"/><circle cx="359" cy="79" r="1.3" fill="#fff" opacity="0.52"/><circle cx="197" cy="88" r="0.6" fill="#fff" opacity="0.91"/><circle cx="181" cy="43" r="0.6" fill="#fff" opacity="0.65"/><circle cx="111" cy="73" r="0.8" fill="#fff" opacity="0.79"/><circle cx="203" cy="100" r="1.3" fill="#fff" opacity="0.40"/><circle cx="229" cy="102" r="1.0" fill="#fff" opacity="0.88"/><circle cx="220" cy="140" r="1.0" fill="#fff" opacity="0.77"/><circle cx="183" cy="97" r="0.8" fill="#fff" opacity="0.44"/><circle cx="90" cy="38" r="0.8" fill="#fff" opacity="0.75"/><circle cx="6" cy="124" r="0.8" fill="#fff" opacity="0.51"/><circle cx="2" cy="37" r="1.3" fill="#fff" opacity="0.67"/><circle cx="312" cy="144" r="1.0" fill="#fff" opacity="0.92"/><circle cx="353" cy="131" r="0.6" fill="#fff" opacity="0.62"/><circle cx="399" cy="143" r="1.3" fill="#fff" opacity="0.59"/><circle cx="201" cy="26" r="1.3" fill="#fff" opacity="0.73"/><circle cx="31" cy="48" r="0.6" fill="#fff" opacity="0.94"/><circle cx="225" cy="41" r="0.6" fill="#fff" opacity="0.55"/><circle cx="26" cy="26" r="0.6" fill="#fff" opacity="0.69"/><circle cx="274" cy="25" r="1.0" fill="#fff" opacity="0.72"/><circle cx="36" cy="53" r="1.3" fill="#fff" opacity="0.44"/><circle cx="129" cy="88" r="1.0" fill="#fff" opacity="0.63"/><circle cx="59" cy="124" r="1.3" fill="#fff" opacity="0.64"/><circle cx="159" cy="21" r="0.8" fill="#fff" opacity="0.41"/><circle cx="175" cy="67" r="1.3" fill="#fff" opacity="0.85"/><circle cx="82" cy="132" r="0.6" fill="#fff" opacity="0.47"/><circle cx="270" cy="92" r="0.8" fill="#fff" opacity="0.76"/><circle cx="13" cy="135" r="1.0" fill="#fff" opacity="0.94"/><circle cx="46" cy="66" r="1.0" fill="#fff" opacity="0.89"/><circle cx="182" cy="57" r="1.0" fill="#fff" opacity="0.73"/><circle cx="313" cy="49" r="0.8" fill="#fff" opacity="0.84"/><circle cx="378" cy="58" r="0.8" fill="#fff" opacity="0.66"/><circle cx="182" cy="7" r="0.6" fill="#fff" opacity="0.82"/><circle cx="241" cy="66" r="0.8" fill="#fff" opacity="0.77"/><circle cx="176" cy="114" r="1.0" fill="#fff" opacity="0.92"/><circle cx="186" cy="20" r="0.8" fill="#fff" opacity="0.41"/><circle cx="240" cy="50" r="1.0" fill="#fff" opacity="0.47"/><circle cx="319" cy="156" r="0.6" fill="#fff" opacity="0.64"/><circle cx="334" cy="88" r="0.6" fill="#fff" opacity="0.85"/><circle cx="61" cy="99" r="0.8" fill="#fff" opacity="0.64"/><circle cx="91" cy="111" r="1.0" fill="#fff" opacity="0.40"/><circle cx="369" cy="101" r="1.3" fill="#fff" opacity="0.59"/><circle cx="43" cy="40" r="0.8" fill="#fff" opacity="0.95"/><circle cx="14" cy="38" r="1.3" fill="#fff" opacity="0.83"/><circle cx="74" cy="156" r="1.3" fill="#fff" opacity="0.74"/><circle cx="179" cy="39" r="0.8" fill="#fff" opacity="0.36"/><circle cx="371" cy="166" r="0.6" fill="#fff" opacity="0.67"/><circle cx="71" cy="111" r="0.8" fill="#fff" opacity="0.85"/></svg></div>
+        <div class="moon" aria-hidden="true"></div>
+        <p>You will always be my baby girl</p>
+        <div class="sig">I love you,<br>Adam</div>
+        <span class="heart">&#9829;</span>
+        <div class="shore" aria-hidden="true">
+            <svg viewBox="0 0 400 170" preserveAspectRatio="none">
+                <path d="M0 60 C 80 50, 160 70, 240 60 S 350 50, 400 58 V170 H0Z" fill="#22336a"/>
+                <path d="M120 66 h160" stroke="#f5e6c8" stroke-width="2" opacity=".35"/>
+                <path d="M150 78 h100" stroke="#f5e6c8" stroke-width="2" opacity=".25"/>
+                <path d="M0 96 C 70 86, 150 104, 230 96 S 350 88, 400 96" stroke="#ffffff" stroke-width="2.5" fill="none" opacity=".45"/>
+                <path d="M0 104 C 90 96, 180 114, 270 104 S 360 98, 400 106 V170 H0Z" fill="#3a3560"/>
+                <path d="M0 134 C 100 126, 220 142, 400 130 V170 H0Z" fill="#2c2850"/>
+            </svg>
+        </div>
+    </section>
     <script>
     (function () {
       var API = "https://visit-tracker.d6q7jc33vp.workers.dev/api/hit";
