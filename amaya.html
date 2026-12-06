@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Amaya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, playful, sweet
+   IDEA: a little love letter in an envelope you tap open
+   PICTURE: a pink envelope with a heart seal, hearts floating up behind it
+   COLOUR and TYPE: blush pink, deep rose, warm white; Fredoka + Caveat handwriting
+   LAYOUT: one centred object on one screen */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3ec,#2a1320);--bg2:light-dark(#ffc7d9,#3d1a2d);--ink:light-dark(#5a1a33,#ffe3ec);--rose:#e8437a;--paper:light-dark(#fffaf5,#fff4f0);--env:light-dark(#ff9ab8,#e86a93);--env2:light-dark(#ff7fa5,#d4557f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(circle at 50% 40%,var(--bg) 0%,var(--bg2) 100%);color:var(--ink);font:17px/1.55 Fredoka,system-ui,sans-serif;overflow:hidden;display:grid;place-items:center;min-height:100dvh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.h{position:absolute;bottom:-40px;color:var(--rose);opacity:.55;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.wrap{position:relative;text-align:center;padding:20px;width:min(440px,92vw)}
+h1{font:600 clamp(30px,7vw,44px)/1.05 Fredoka,sans-serif;margin:0 0 22px;text-wrap:balance}
+.env{position:relative;width:100%;aspect-ratio:4/3;margin:0 auto;cursor:pointer;border:0;background:none;padding:0;border-radius:14px}
+.env:focus-visible{outline:3px solid var(--rose);outline-offset:6px}
+.back{position:absolute;inset:0;background:var(--env2);border-radius:14px;box-shadow:0 18px 40px rgba(170,30,80,.25)}
+.letter{position:absolute;left:7%;right:7%;top:8%;bottom:6%;background:var(--paper);border-radius:10px;padding:18px 16px;color:#5a1a33;transition:transform .7s cubic-bezier(.3,1.4,.5,1) .25s;display:flex;flex-direction:column;justify-content:center;gap:6px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.letter p{margin:0;font:600 clamp(20px,5vw,26px)/1.2 Caveat,cursive}
+.letter .big{font-size:clamp(28px,7vw,36px);color:var(--rose)}
+.front{position:absolute;inset:0;border-radius:14px;overflow:hidden;pointer-events:none}
+.front svg{width:100%;height:100%;display:block}
+.flap{position:absolute;inset:0;transform-origin:top;transition:transform .5s ease;z-index:3}
+.flap svg{width:100%;height:100%;display:block}
+.seal{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;z-index:4;transition:opacity .3s}
+.open .flap{transform:rotateX(180deg);z-index:0}
+.open .seal{opacity:0}
+.open .letter{transform:translateY(-58%)}
+.hint{margin-top:22px;font-size:15px;opacity:.75}
+.more{margin-top:18px;font:600 16px Fredoka,sans-serif;background:var(--rose);color:#fff;border:0;border-radius:999px;padding:12px 24px;min-height:44px;cursor:pointer;opacity:0;transform:translateY(8px);transition:.4s .9s;box-shadow:0 6px 16px rgba(232,67,122,.35)}
+.more:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.more:active{transform:scale(.96)}
+.shown .more{opacity:1;transform:none}
+.reason{min-height:2.4em;margin:14px 0 0;font:600 clamp(22px,5.5vw,28px)/1.2 Caveat,cursive}
+</style>
+<div id="hearts" aria-hidden="true"></div>
+<main class="wrap" id="wrap">
+  <h1>A little note for Amaya</h1>
+  <button class="env" id="env" aria-label="Open the letter">
+    <div class="back"></div>
+    <div class="letter">
+      <p>Dear Amaya,</p>
+      <p class="big">you are amazing</p>
+      <p>and the cutest person ever ♡</p>
+    </div>
+    <div class="front">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M0 300 L0 120 L200 220 L400 120 L400 300Z" fill="var(--env)"/><path d="M0 120 L200 220 L400 120" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/></svg>
+    </div>
+    <div class="flap">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M0 0 L400 0 L200 165Z" fill="var(--env)"/><path d="M0 0 L200 165 L400 0" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/></svg>
+    </div>
+    <svg class="seal" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#c9265e"/><circle cx="28" cy="28" r="21" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><path d="M28 39 C16 30 15 21 21 18 C25 16 28 19 28 22 C28 19 31 16 35 18 C41 21 40 30 28 39Z" fill="#fff"/></svg>
+  </button>
+  <p class="hint" id="hint">Tap the envelope ♡</p>
+  <p class="reason" id="reason" aria-live="polite"></p>
+  <button class="more" id="more">Another reason why</button>
+</main>
+<script>
+{
+const reasons=["Your smile could light up a whole city","You make every day better just by being in it","You're kind in all the little ways that matter","Your laugh is my favourite sound","You're clever, funny and impossibly cute","Being around you feels like home","You make ordinary moments feel special","You're even more amazing than you know","The world is lucky to have you in it","You're simply the best, Amaya"];
+const env=document.getElementById('env'),wrap=document.getElementById('wrap'),hint=document.getElementById('hint'),reason=document.getElementById('reason'),more=document.getElementById('more'),box=document.getElementById('hearts');
+let i=-1;
+const burst=n=>{for(let k=0;k<n;k++)setTimeout(spawn,k*90)};
+function spawn(){const h=document.createElement('span');h.className='h';h.textContent='♥';const s=14+Math.random()*26;h.style.left=Math.random()*100+'vw';h.style.fontSize=s+'px';h.style.animationDuration=(5+Math.random()*5)+'s';box.appendChild(h);h.addEventListener('animationend',()=>h.remove())}
+setInterval(spawn,700);
+env.addEventListener('click',()=>{if(env.classList.contains('open'))return;env.classList.add('open');wrap.classList.add('shown');hint.textContent='';env.setAttribute('aria-label','Letter opened');burst(24)});
+more.addEventListener('click',()=>{i=(i+1)%reasons.length;reason.textContent=reasons[i]+' ♡';burst(8)});
+}
+</script>
+</body>
+</html>
