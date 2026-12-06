@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f4">
+<title>The Infinite Hug</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: Georgia, serif;
+    background: linear-gradient(
+        145deg,
+        #fff0f4,
+        #fce0e9,
+        #f8d5e5
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #88566b;
+}
+
+.container {
+    text-align: center;
+    padding: 25px;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #b47a91;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(36px, 8vw, 65px);
+    font-weight: normal;
+    margin-bottom: 12px;
+    color: #a65e7c;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #a8788c;
+    margin-bottom: 35px;
+    line-height: 1.7;
+}
+
+/* Animated Hug */
+
+.hug {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    margin: 0 auto 35px;
+    animation: breathe 3s ease-in-out infinite;
+}
+
+.person {
+    position: absolute;
+    width: 85px;
+    height: 120px;
+    bottom: 10px;
+    border-radius: 50px 50px 30px 30px;
+}
+
+.person.one {
+    left: 18px;
+    background: #d995aa;
+    transform: rotate(-13deg);
+}
+
+.person.two {
+    right: 18px;
+    background: #e9aebe;
+    transform: rotate(13deg);
+}
+
+.head {
+    position: absolute;
+    width: 57px;
+    height: 57px;
+    border-radius: 50%;
+    top: -28px;
+    background: #f1c5b7;
+}
+
+.one .head {
+    left: 15px;
+}
+
+.two .head {
+    right: 15px;
+}
+
+.arm {
+    position: absolute;
+    width: 115px;
+    height: 30px;
+    border-radius: 30px;
+    top: 45px;
+    background: #e7a5ba;
+    z-index: 3;
+}
+
+.one .arm {
+    left: 28px;
+    transform: rotate(35deg);
+}
+
+.two .arm {
+    right: 28px;
+    transform: rotate(-35deg);
+}
+
+.hug-heart {
+    position: absolute;
+    z-index: 4;
+    font-size: 36px;
+    top: 65px;
+    left: 78px;
+    animation: heartbeat 1.3s infinite;
+}
+
+@keyframes breathe {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.15); }
+}
+
+/* Button */
+
+.hug-button {
+    border: none;
+    padding: 17px 38px;
+    border-radius: 50px;
+    background: linear-gradient(
+        135deg,
+        #d68ba8,
+        #bc7192
+    );
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px #c77f9c55;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.hug-button:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 12px 30px #c77f9c77;
+}
+
+.hug-button:active {
+    transform: scale(.96);
+}
+
+/* Personal Message */
+
+.message {
+    margin: 28px auto 0;
+    max-width: 420px;
+    min-height: 65px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #a65e7c;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .8s, transform .8s;
+}
+
+.message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Floating Hearts */
+
+.heart {
+    position: fixed;
+    pointer-events: none;
+    z-index: 5;
+    animation: fly 3s ease-out forwards;
+    will-change: transform, opacity;
+}
+
+@keyframes fly {
+    0% {
+        transform: translate(0, 0) scale(.4) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translate(var(--x), var(--y))
+            scale(var(--scale))
+            rotate(var(--rotate));
+        opacity: 0;
+    }
+}
+
+/* Background Sparkles */
+
+.sparkle {
+    position: fixed;
+    color: #d99ab2;
+    opacity: .5;
+    pointer-events: none;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: .15;
+        transform: scale(.8);
+    }
+
+    50% {
+        opacity: .8;
+        transform: scale(1.3);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .hug-button {
+        padding: 16px 30px;
+    }
+
+    .message {
+        font-size: 15px;
+        max-width: 320px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="eyebrow">
+        06/12/2026
+    </div>
+
+    <h1>Come here, Zahra ♡</h1>
+
+    <p class="subtitle">
+        Sometimes words aren't enough.<br>
+        and for some reason, I'm missing you more than ever.
+    </p>
+
+    <!-- Hug Illustration -->
+
+    <div class="hug">
+
+        <div class="person one">
+            <div class="head"></div>
+            <div class="arm"></div>
+        </div>
+
+        <div class="person two">
+            <div class="head"></div>
+            <div class="arm"></div>
+        </div>
+
+        <div class="hug-heart">♥</div>
+
+    </div>
+
+    <!-- Hug Button -->
+
+    <button
+        class="hug-button"
+        id="hugButton"
+        onclick="sendHug()"
+    >
+        Sending you a hug ♡
+    </button>
+
+    <!-- Your Personal Message -->
+
+    <div class="message" id="message">
+        If I could teleport to you right now, anywhere in the world,
+        I'd choose giving you the biggest hug over a thousand words.
+        Missing you and Love you, Zahra. ♡
+    </div>
+
+</div>
+
+<script>
+
+// Background Sparkles
+
+for (let i = 0; i < 25; i++) {
+
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "sparkle";
+    sparkle.textContent = "✦";
+
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.top = Math.random() * 100 + "vh";
+
+    sparkle.style.fontSize =
+        (8 + Math.random() * 15) + "px";
+
+    sparkle.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    document.body.appendChild(sparkle);
+}
+
+
+// Create Floating Hearts
+
+function createHeart(x, y, spread = 1) {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const symbols = [
+        "♥",
+        "♡",
+        "💕",
+        "💗",
+        "💖",
+        "💘"
+    ];
+
+    heart.textContent =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = x + "px";
+    heart.style.top = y + "px";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 30) + "px";
+
+    heart.style.setProperty(
+        "--x",
+        ((Math.random() - .5) * 600 * spread) + "px"
+    );
+
+    heart.style.setProperty(
+        "--y",
+        ((Math.random() - .5) * 700 * spread) + "px"
+    );
+
+    heart.style.setProperty(
+        "--scale",
+        .7 + Math.random() * 2
+    );
+
+    heart.style.setProperty(
+        "--rotate",
+        (Math.random() * 100 - 50) + "deg"
+    );
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 3100);
+
+}
+
+
+// Send Infinite Hug
+
+let hugCount = 0;
+let activeWave = false;
+
+function sendHug() {
+
+    // Prevent overlapping animations
+    if (activeWave) return;
+
+    activeWave = true;
+    hugCount++;
+
+    const message =
+        document.getElementById("message");
+
+    const button =
+        document.getElementById("hugButton");
+
+    // Reveal your personal message
+
+    message.textContent =
+        "If I could teleport to you right now, anywhere in the world, I'd choose giving you the biggest hug over a thousand words. Missing you and Love you, Zahra. ♡";
+
+    message.classList.add("show");
+
+    button.textContent = "Sending you another hug ♡";
+
+    // Screen centre
+
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+
+    // Initial heart explosion
+
+    for (let i = 0; i < 45; i++) {
+
+        createHeart(
+            centerX + (Math.random() - .5) * 100,
+            centerY + (Math.random() - .5) * 100,
+            1.3
+        );
+
+    }
+
+    // Screen-filling waves of hearts
+
+    let count = 0;
+
+    const wave = setInterval(() => {
+
+        for (let i = 0; i < 12; i++) {
+
+            createHeart(
+                Math.random() * window.innerWidth,
+                Math.random() * window.innerHeight,
+                1.1
+            );
+
+        }
+
+        count++;
+
+        if (count >= 12) {
+
+            clearInterval(wave);
+
+            activeWave = false;
+
+            button.textContent = "Another hug ♡";
+
+        }
+
+    }, 140);
+
+}
+
+</script>
+
+</body>
+</html>
