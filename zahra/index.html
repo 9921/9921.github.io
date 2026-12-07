@@ -100,6 +100,12 @@
     .night .heart { position: relative; display: inline-block; margin-top: 10px; color: var(--pink); text-shadow: 0 0 14px rgba(255, 111, 165, .7) }
     .shore { position: relative; height: 170px; margin: 4vh -22px 0 }
     .shore svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 100% }
+
+    .pin { position: relative; z-index: 3; margin: 22px auto 0; max-width: 320px; padding: 22px 20px 18px; background: #fffaf2; color: #3b2a33; border-radius: 4px;
+      transform: rotate(-2deg); box-shadow: 0 18px 36px rgba(120, 40, 70, .3); text-align: left }
+    .pin::before { content: ""; position: absolute; left: 50%; top: -12px; width: 80px; height: 24px; margin-left: -40px; background: rgba(255, 220, 190, .85); transform: rotate(3deg) }
+    .pin p { font-weight: 300; font-size: 17px; line-height: 1.55 }
+    .pin b { display: block; margin-top: 8px; text-align: right; font-family: "Dancing Script", cursive; font-weight: 600; font-size: 26px; color: #c4607a }
     </style>
 </head>
 <body>
@@ -107,7 +113,7 @@
         <div class="arch"><img src="profile.jpg" alt="" onerror="this.style.visibility='hidden'"></div>
         <div class="eyebrow">A little place that&rsquo;s only yours</div>
         <h1>For you,<br><em>Zahra</em></h1>
-        <p class="sub">Open whichever one you need today. They&rsquo;ll always be here, like the sun coming up again.</p>
+        <p class="sub">Open whichever one you need today. They&rsquo;ll always be here, like the sun coming up again.</p><div class="pin"><p>I have no idea if you ever visit this page, and I&rsquo;ll never know. Maybe you read every word, maybe you&rsquo;ve never opened it. I&rsquo;m writing into the quiet and hoping, really hoping, that somehow it finds you.</p><b>Adam</b></div>
         <div class="scene" aria-hidden="true">
             <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet">
                 <defs>
@@ -143,7 +149,7 @@
                     <span class="tag">New &middot; just for you</span>
                     <div class="moon" aria-hidden="true"></div>
                     <h3>I couldn&rsquo;t sleep,<em>so I wrote to you</em></h3>
-                    <p>A long message, written for you through one whole night. About 35 minutes to read.</p>
+                    <p>A long letter, written for you through one whole night. About 35 minutes to read.</p>
                     <span class="btn">Open your letter &rsaquo;</span>
                 </div>
             </a>
@@ -343,4 +349,3 @@
     </script>
 </body>
 </html>
-
