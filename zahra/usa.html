@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6aa9e9">
+<title>Zahra's American adventure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{background:#fffaf3;color:#2b3550;font-family:Inter,-apple-system,system-ui,sans-serif;overflow-x:hidden}
+.hand{font-family:Caveat,'Bradley Hand',cursive}
+.wrap{max-width:560px;margin:0 auto}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(180deg,#5d9fe4 0%,#9fb7ee 30%,#f6b8c8 64%,#ffcf9a 100%);color:#fff;padding:calc(env(safe-area-inset-top) + 52px) 26px 0;overflow:hidden}
+.hero small{display:block;font:700 11px Inter,sans-serif;letter-spacing:.3em;opacity:.92}
+.hero h1{font:600 38px/1.05 Fraunces,Georgia,serif;margin-top:10px;text-shadow:0 2px 14px rgba(80,60,120,.18)}
+.hero p{font:500 15px/1.5 Inter,sans-serif;margin-top:14px;max-width:340px;opacity:.95}
+.route{display:block;width:100%;height:auto;margin-top:18px}
+.sun{position:absolute;right:-40px;top:70px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#fff3c4 0%,#ffd98a 45%,rgba(255,217,138,0) 70%);opacity:.85}
+
+.hint{display:flex;align-items:center;gap:8px;justify-content:center;font:600 12px Inter,sans-serif;color:#e07a5f;letter-spacing:.06em;padding:18px 0 4px}
+
+/* chapters */
+.ch{padding:26px 20px 8px}
+.ch-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px}
+.ch-head h2{font:600 28px Fraunces,Georgia,serif;color:#23395b}
+.ch-head span{font:700 11px Inter,sans-serif;letter-spacing:.22em;color:#e07a5f;white-space:nowrap}
+.ch-sub{font-size:24px;color:#5b6a8a;padding:4px 4px 0;line-height:1.1}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;margin-top:20px}
+.pol{background:#fff;padding:8px 8px 12px;box-shadow:0 10px 22px rgba(40,30,20,.13);position:relative;cursor:pointer;border:0;text-align:left;width:100%;font:inherit;color:inherit}
+.pol:nth-child(4n+1){transform:rotate(-2.4deg)}
+.pol:nth-child(4n+2){transform:rotate(2deg);margin-top:18px}
+.pol:nth-child(4n+3){transform:rotate(1.6deg)}
+.pol:nth-child(4n+4){transform:rotate(-1.8deg);margin-top:18px}
+.pol.wide{grid-column:1 / -1;transform:rotate(-1deg);margin-top:0}
+.pol .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#eee6da}
+.pol.wide .ph{aspect-ratio:16/10}
+.pol img,.pol video{width:100%;height:100%;object-fit:cover;display:block}
+.pol p{font-size:21px;line-height:1.02;margin-top:8px;color:#33415c;min-height:21px}
+.pol .tape{position:absolute;top:-10px;left:50%;width:60px;height:20px;margin-left:-30px;background:rgba(246,189,96,.55);transform:rotate(-5deg);z-index:2}
+.pol:nth-child(even) .tape{background:rgba(224,122,95,.35);transform:rotate(4deg)}
+.play{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.play:after{content:"";border-left:14px solid #e07a5f;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.tag{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.92);font:700 9.5px Inter,sans-serif;letter-spacing:.12em;padding:4px 7px;border-radius:6px;color:#23395b;text-transform:uppercase}
+
+.leg{display:flex;align-items:center;gap:12px;justify-content:center;margin:34px 0 0;font:700 11px Inter,sans-serif;letter-spacing:.24em;color:#9aa3b8}
+.leg:before,.leg:after{content:"";height:1px;width:60px;background:#e4d9c8}
+
+/* ending */
+.end{margin:40px 20px 0;padding:30px 24px 34px;background:linear-gradient(180deg,#fff,#fff4e6);border-radius:22px;box-shadow:0 12px 30px rgba(60,40,20,.08);text-align:center}
+.end h3{font:600 26px Fraunces,Georgia,serif;color:#23395b}
+.end p{font:400 15.5px/1.65 Inter,sans-serif;color:#4a5571;margin-top:14px}
+.end .sig{font-size:34px;color:#e07a5f;margin-top:16px}
+footer{text-align:center;font:600 11px Inter,sans-serif;letter-spacing:.2em;color:#b9b0a2;padding:30px 0 calc(env(safe-area-inset-bottom) + 34px)}
+footer a{color:inherit;text-decoration:none}
+
+/* story viewer */
+.sv{position:fixed;inset:0;z-index:50;background:#000;display:none;touch-action:none;user-select:none;-webkit-user-select:none}
+.sv.open{display:block}
+.sv .stage{position:absolute;inset:0;overflow:hidden}
+.sv .blur{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.55);transform:scale(1.1)}
+.sv .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sv .media.fit{object-fit:contain}
+.sv .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 20%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55));pointer-events:none}
+.sv .bars{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:10px;right:10px;display:flex;gap:3px;z-index:3}
+.sv .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.sv .bars i b{display:block;height:100%;width:0;background:#fff}
+.sv .who{position:absolute;top:calc(env(safe-area-inset-top) + 24px);left:14px;right:60px;display:flex;align-items:center;gap:10px;color:#fff;z-index:3}
+.sv .who .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ff9a8b,#ff6a88);display:flex;align-items:center;justify-content:center;font:700 14px Inter,sans-serif;flex:none}
+.sv .who b{display:block;font:600 14px Inter,sans-serif}
+.sv .who em{display:block;font:400 12px Inter,sans-serif;font-style:normal;opacity:.85}
+.sv .x{position:absolute;top:calc(env(safe-area-inset-top) + 22px);right:10px;width:40px;height:40px;border:0;background:transparent;color:#fff;font:300 32px/1 Inter,sans-serif;z-index:4;cursor:pointer}
+.sv .loc{position:absolute;top:calc(env(safe-area-inset-top) + 92px);right:18px;background:#fff;color:#111;font:800 12.5px Inter,sans-serif;padding:8px 12px;border-radius:10px;transform:rotate(4deg);box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:3;letter-spacing:.02em;text-transform:uppercase}
+.sv .loc:empty{display:none}
+.sv .note{position:absolute;left:22px;right:56px;bottom:calc(env(safe-area-inset-bottom) + 72px);background:#fff6a8;color:#3b2f16;font-size:25px;line-height:1.12;padding:16px 18px 18px;transform:rotate(-2.2deg);box-shadow:0 12px 26px rgba(0,0,0,.35);z-index:3;max-width:440px}
+.sv .note:before{content:"";position:absolute;top:-10px;left:40%;width:70px;height:20px;background:rgba(255,255,255,.6);transform:rotate(-4deg)}
+.sv .tip{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 24px);left:0;right:0;text-align:center;color:#fff;font:500 12px Inter,sans-serif;opacity:.8;z-index:3;pointer-events:none}
+.sv .snd{position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom) + 74px);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:17px;z-index:4;display:none;cursor:pointer}
+.sv .snd.show{display:block}
+.sv .zone{position:absolute;top:0;bottom:0;z-index:2}
+.sv .zl{left:0;width:33%}
+.sv .zr{right:0;width:67%}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="sun"></div>
+  <div class="wrap">
+    <small>USA &middot; 2026</small>
+    <h1>Zahra&rsquo;s American<br>adventure</h1>
+    <p>Texas, then Miami. Every picture you sent me, with a little note from me on each one.</p>
+    <svg class="route" viewBox="0 0 390 130" aria-hidden="true">
+      <path d="M40 92 C110 32 160 112 205 72 S320 20 352 72" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <g font-family="Inter,sans-serif" font-weight="700" font-size="11" fill="#fff" letter-spacing="1">
+        <circle cx="40" cy="92" r="7" fill="#e07a5f" stroke="#fff" stroke-width="3"/><text x="16" y="118">DALLAS</text>
+        <circle cx="205" cy="72" r="7" fill="#e07a5f" stroke="#fff" stroke-width="3"/><text x="176" y="98">HOUSTON</text>
+        <circle cx="352" cy="72" r="7" fill="#e07a5f" stroke="#fff" stroke-width="3"/><text x="330" y="98">MIAMI</text>
+        <text x="296" y="40" font-size="22">&#9992;</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hint">Tap any photo to see it full screen &#9825;</div>
+
+  <section class="ch">
+    <div class="ch-head"><h2>Texas</h2><span>STOP 1 &amp; 2</span></div>
+    <div class="ch-sub hand">Dallas, Houston, cowboy hats and big skies</div>
+    <div class="grid" id="g-texas"></div>
+  </section>
+
+  <div class="leg">&#9992; NEXT STOP</div>
+
+  <section class="ch">
+    <div class="ch-head"><h2>Miami</h2><span>STOP 3</span></div>
+    <div class="ch-sub hand">Palm trees, boats and finally some sunshine</div>
+    <div class="grid" id="g-miami"></div>
+  </section>
+
+  <div class="end">
+    <h3>Thank you for sharing this with me</h3>
+    <p>I&rsquo;m really glad you got to do all of this. Texas, the beach, Miami, all of it. Seeing you smiling in these pictures honestly made my day. I hope you remember this trip forever.</p>
+    <div class="sig hand">Adam &#9829;</div>
+  </div>
+
+  <footer><a href="./">&larr; BACK HOME</a></footer>
+</div>
+
+<div class="sv" id="sv" aria-hidden="true">
+  <div class="stage" id="stage"></div>
+  <div class="shade"></div>
+  <div class="bars" id="bars"></div>
+  <div class="who"><div class="av">Z</div><div><b>Zahra&rsquo;s USA trip</b><em id="svPlace">Texas</em></div></div>
+  <button class="x" id="svX" aria-label="Close">&times;</button>
+  <div class="loc" id="svLoc"></div>
+  <div class="note hand" id="svNote"></div>
+  <button class="snd" id="svSnd" aria-label="Sound">&#128263;</button>
+  <div class="tip">tap right for next &middot; tap left to go back &middot; hold to pause</div>
+  <div class="zone zl" id="zl"></div>
+  <div class="zone zr" id="zr"></div>
+</div>
+
+<script>
+/* ===== Edit photos, videos and notes here =====
+   f: file name (must match GitHub exactly, capitals included)
+   v: true for videos. Each video tries an .mp4 with the same name first, then the .MOV
+   ch: 'texas' or 'miami'
+   loc: sticker on the full screen view (leave '' for none)
+   wide: true for landscape pictures/videos
+   zoom: special crop (used on the boat photo to hide the For Sale sign) */
+var TRIP = [
+  {f:'IMG_2994.JPEG', ch:'texas', loc:'Fort Worth Stockyards', cap:'Cowgirl era', note:'Cowgirl hat, wooden bridge, big Texas sky. You look like you walked out of a film.'},
+  {f:'IMG_3325.JPEG', ch:'texas', loc:'Houston, TX', cap:'Fit check', note:'Hotel mirror fit check. That top with the little buttons? 10 out of 10, no notes.'},
+  {f:'IMG_3411.JPEG', ch:'texas', loc:'Houston, TX', cap:'Skyline hair flick', note:'Hair flick in front of the whole Houston skyline. Main character energy, honestly.'},
+  {f:'RenderedImage.JPEG', ch:'texas', loc:'Houston, TX', cap:'Big city, bigger smile', note:'Sunglasses on, skyline behind you, that smile. This one made me smile too.'},
+  {f:'IMG_3622.JPEG', ch:'texas', loc:'', cap:'Pink skies', note:'That blue jumper against the pink sunset. Colours just work when you&rsquo;re in them.'},
+  {f:'IMG_3653.JPEG', ch:'texas', loc:'', cap:'Sunset by the sea', note:'Waves, a pink sky and you. I could look at this one for ages.'},
+  {f:'IMG_3926.JPG', ch:'texas', loc:'', cap:'Cosy cardigan', note:'Cosy brown cardigan and jeans. Effortless, like always.'},
+  {f:'RenderedVideo', v:true, ch:'texas', loc:'Game night', cap:'Game night', note:'Game night! I hope it was loud and you had the best time.'},
+  {f:'IMG_3981', v:true, wide:true, ch:'texas', loc:'Range day', cap:'Range day', note:'Ear defenders on and fully focused. Remind me never to get on your bad side.'},
+
+  {f:'IMG_4115.JPEG', ch:'miami', loc:'Miami, FL', cap:'Palm tree top', note:'Palm tree top in a room full of fish. The most Miami outfit ever.'},
+  {f:'IMG_4249.JPEG', ch:'miami', loc:'Miami Beach', cap:'Palm trees everywhere', note:'Palm trees as far as you can see. You finally got your sunshine.'},
+  {f:'IMG_4373.JPEG', ch:'miami', loc:'Miami Beach', cap:'Golden hour', note:'Golden hour, wind in your hair, palm trees everywhere. Perfect.'},
+  {f:'FullSizeRender_2.JPG', ch:'miami', loc:'On the water', cap:'Boat day', zoom:true, note:'Look at you on a boat like you own the whole of Florida. Stunning.'},
+  {f:'IMG_4793.JPG', ch:'miami', loc:'Miami River', cap:'Skyline from the boat', note:'Boat day with the skyline behind you. The scarf, the curls, all of it.'},
+  {f:'IMG_4471.JPEG', ch:'miami', loc:'Miami, FL', cap:'Cutest caf&eacute; ever', note:'Cutest caf&eacute; ever, and somehow you still matched the decor.'},
+  {f:'IMG_4486.JPEG', ch:'miami', loc:'Miami, FL', cap:'One more for luck', note:'Couldn&rsquo;t pick just one from the caf&eacute;, so you get two. Gorgeous.'},
+  {f:'IMG_4933', v:true, ch:'miami', loc:'Design District', cap:'Miami nights', note:'Night out under the palm trees. Miami looks good on you.'},
+  {f:'IMG_4425.JPEG', wide:true, ch:'miami', loc:'Miami Beach', cap:'That smile', note:'That little smile is my favourite thing on this whole page.'}
+];
+var PHOTO_MS = 5500;
+
+/* ===== nothing below needs editing ===== */
+function el(tag, cls, parent){var e=document.createElement(tag); if(cls) e.className=cls; if(parent) parent.appendChild(e); return e;}
+function decode(s){var t=document.createElement('textarea'); t.innerHTML=s; return t.value;}
+function vidSources(video, name, poster){
+  var a=el('source','',video); a.src=name+'.mp4'+(poster?'#t=0.1':''); a.type='video/mp4';
+  var b=el('source','',video); b.src=name+'.MOV'+(poster?'#t=0.1':''); b.type='video/quicktime';
+}
+var ZOOM_GRID='object-position:50% 100%;transform:scale(1.9);transform-origin:63% 55%';
+var ZOOM_FULL='transform:scale(1.9);transform-origin:54% 100%';
+
+TRIP.forEach(function(it, i){
+  var g=document.getElementById('g-'+it.ch);
+  var card=el('button','pol'+(it.wide?' wide':''),g);
+  card.setAttribute('aria-label','Open '+decode(it.cap));
+  el('span','tape',card);
+  var ph=el('div','ph',card);
+  if(it.v){
+    var v=el('video','',ph); v.muted=true; v.loop=true; v.autoplay=true; v.playsInline=true;
+    v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('preload','metadata');
+    vidSources(v,it.f,true);
+    el('span','play',ph);
+  } else {
+    var im=el('img','',ph); im.loading='lazy'; im.decoding='async'; im.alt=decode(it.cap); im.src=it.f;
+    if(it.zoom) im.style.cssText=ZOOM_GRID;
+  }
+  if(it.loc){ var t=el('span','tag',ph); t.textContent=it.loc; }
+  var p=el('p','hand',card); p.innerHTML=it.cap;
+  card.addEventListener('click',function(){ openSV(i); });
+});
+
+/* pause grid videos when off screen */
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){var pr=e.target.play(); if(pr&&pr.catch)pr.catch(function(){});} else e.target.pause(); });},{threshold:.2});
+  document.querySelectorAll('.grid video').forEach(function(v){io.observe(v);});
+}
+
+/* story viewer */
+var sv=document.getElementById('sv'), stage=document.getElementById('stage'), bars=document.getElementById('bars');
+var svNote=document.getElementById('svNote'), svLoc=document.getElementById('svLoc'), svPlace=document.getElementById('svPlace'), snd=document.getElementById('svSnd');
+var cur=0, raf=0, start=0, elapsed=0, paused=false, curVid=null, soundOn=true;
+TRIP.forEach(function(){ var i=el('i','',bars); el('b','',i); });
+var fills=bars.querySelectorAll('b');
+
+function setFills(){ fills.forEach(function(b,k){ b.style.width = k >= cur ? '0%' : '100%'; }); }
+
+function show(i){
+  cancelAnimationFrame(raf);
+  if(curVid){ curVid.pause(); curVid=null; }
+  cur=i; elapsed=0; paused=false; setFills();
+  var it=TRIP[i]; stage.innerHTML='';
+  var blur=el('div','blur',stage);
+  svNote.innerHTML=it.note; svLoc.textContent=it.loc||''; svPlace.textContent= it.ch==='miami' ? 'Miami, Florida' : 'Texas';
+  if(it.v){
+    blur.style.background='#111';
+    var v=el('video','media'+(it.wide?' fit':''),stage); v.playsInline=true; v.setAttribute('playsinline',''); v.muted=!soundOn; v.preload='auto';
+    vidSources(v,it.f,false);
+    curVid=v; snd.classList.add('show'); snd.innerHTML= soundOn ? '&#128264;' : '&#128263;';
+    v.addEventListener('ended',next);
+    var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){ v.muted=true; soundOn=false; snd.innerHTML='&#128263;'; v.play().catch(function(){}); });
+    tickVideo();
+  } else {
+    snd.classList.remove('show');
+    blur.style.backgroundImage='url("'+it.f+'")';
+    var im=el('img','media'+(it.wide?' fit':''),stage); im.src=it.f; im.alt='';
+    if(it.zoom) im.style.cssText=ZOOM_FULL;
+    start=performance.now(); tickPhoto();
+  }
+  var nx=TRIP[i+1]; if(nx && !nx.v){ var pre=new Image(); pre.src=nx.f; }
+}
+function tickPhoto(){
+  raf=requestAnimationFrame(function(now){
+    if(!paused){ var t=elapsed+(now-start); fills[cur].style.width=Math.min(100,t/PHOTO_MS*100)+'%'; if(t >= PHOTO_MS){ next(); return; } }
+    tickPhoto();
+  });
+}
+function tickVideo(){
+  raf=requestAnimationFrame(function(){
+    if(curVid && curVid.duration){ fills[cur].style.width=(curVid.currentTime/curVid.duration*100)+'%'; }
+    tickVideo();
+  });
+}
+function pause(){ if(paused) return; paused=true; if(curVid) curVid.pause(); else elapsed+=performance.now()-start; }
+function resume(){ if(!paused) return; paused=false; if(curVid){ curVid.play().catch(function(){}); } else start=performance.now(); }
+function next(){ if(cur+1 >= TRIP.length) closeSV(); else show(cur+1); }
+function prev(){ show(cur ? cur-1 : 0); }
+function openSV(i){ sv.classList.add('open'); sv.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; show(i); }
+function closeSV(){ cancelAnimationFrame(raf); if(curVid){curVid.pause(); curVid=null;} stage.innerHTML=''; sv.classList.remove('open'); sv.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+
+function zone(node, fn){
+  var t0=0, y0=0;
+  node.addEventListener('pointerdown',function(e){ t0=performance.now(); y0=e.clientY; pause(); });
+  node.addEventListener('pointerup',function(e){
+    var dt=performance.now()-t0, dy=e.clientY-y0;
+    if(dy > 90){ closeSV(); return; }
+    if(260 > dt) fn(); else resume();
+  });
+  node.addEventListener('pointercancel',resume);
+}
+zone(document.getElementById('zl'),prev);
+zone(document.getElementById('zr'),next);
+document.getElementById('svX').addEventListener('click',closeSV);
+snd.addEventListener('click',function(){ soundOn=!soundOn; if(curVid) curVid.muted=!soundOn; snd.innerHTML= soundOn ? '&#128264;' : '&#128263;'; });
+document.addEventListener('keydown',function(e){ if(!sv.classList.contains('open')) return; if(e.key==='ArrowRight') next(); else if(e.key==='ArrowLeft') prev(); else if(e.key==='Escape') closeSV(); });
+document.addEventListener('visibilitychange',function(){ if(document.hidden && sv.classList.contains('open')) pause(); });
+</script>
+</body>
+</html>
