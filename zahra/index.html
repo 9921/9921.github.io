@@ -57,6 +57,28 @@
     .feature .btn { position: relative; display: inline-block; margin-top: 18px; padding: 13px 24px; border-radius: 999px; background: #fff7f2; color: #b8506e;
         font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; box-shadow: 0 10px 24px rgba(0, 0, 0, .25) }
 
+    /* extra featured cards */
+    .feature.more { margin: 0 0 22px }
+    .feature.usa { background: linear-gradient(135deg, #8ec5ff, #ffb3c7 50%, #ffd59a); box-shadow: 0 0 0 6px rgba(160, 200, 255, .14), 0 26px 60px rgba(120, 170, 255, .3) }
+    .feature.usa .in { background: linear-gradient(180deg, #5d9fe4 0%, #9fb7ee 32%, #f6b8c8 66%, #ffcf9a 100%) }
+    .feature.usa .in::before { opacity: .35 }
+    .feature .sun { position: relative; width: 54px; height: 54px; margin: 18px auto 0; border-radius: 50%; background: radial-gradient(circle at 40% 38%, #fffbe0, #ffd27a 70%);
+        box-shadow: 0 0 40px 14px rgba(255, 214, 130, .55); display: flex; align-items: center; justify-content: center; font-size: 24px }
+    .feature.usa h3 em { color: #fff8e6 }
+    .feature.usa p { color: #fff; font-weight: 500 }
+    .feature.usa h3, .feature.usa p, .feature.usa .tag { text-shadow: 0 1px 12px rgba(70, 60, 130, .45) }
+    .feature.usa .btn { color: #3d6fb8 }
+    .feature.luck { background: linear-gradient(135deg, #ffd1dc, #f3c6a5 50%, #b9c6ff); box-shadow: 0 0 0 6px rgba(255, 190, 210, .14), 0 26px 60px rgba(30, 40, 90, .45) }
+    .feature.luck .in { background: linear-gradient(180deg, #23395b 0%, #2b4370 55%, #35508a 100%) }
+    .feature.luck .in::before { opacity: .5 }
+    .feature .badge { position: relative; width: 58px; height: 70px; margin: 18px auto 0; border-radius: 10px; background: #fdf6ec; box-shadow: 0 10px 26px rgba(0, 0, 0, .3);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #23395b }
+    .feature .badge::before { content: ""; position: absolute; top: -16px; left: 50%; width: 14px; height: 18px; margin-left: -7px; background: #ff8fa8; border-radius: 3px }
+    .feature .badge i { width: 26px; height: 26px; border-radius: 50%; background: #f6b8c8 }
+    .feature .badge b { font: 700 7px Inter, system-ui, sans-serif; letter-spacing: .14em }
+    .feature.luck h3 em { color: #ffc9d6 }
+    .feature.luck .btn { color: #23395b }
+
     .hug-link, .note-link, .note-soon { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 24px; text-decoration: none; color: var(--white);
         background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .16); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 18px 40px rgba(5, 10, 40, .35) }
     .note-link, .note-soon { margin-top: 14px }
@@ -151,6 +173,26 @@
                     <h3>I couldn&rsquo;t sleep,<em>so I wrote to you</em></h3>
                     <p>A long letter, written for you through one whole night. About 35 minutes to read.</p>
                     <span class="btn">Open your letter &rsaquo;</span>
+                </div>
+            </a>
+
+            <a class="feature more usa" href="usa.html">
+                <div class="in">
+                    <span class="tag">New &middot; your trip</span>
+                    <div class="sun" aria-hidden="true">&#9992;&#65039;</div>
+                    <h3>Your American<em>adventure</em></h3>
+                    <p>Texas, Miami and all the food. Every photo and video you sent me, each with a little note.</p>
+                    <span class="btn">Watch your stories &rsaquo;</span>
+                </div>
+            </a>
+
+            <a class="feature more luck" href="interview.html">
+                <div class="in">
+                    <span class="tag">Monday &middot; 3:45pm</span>
+                    <div class="badge" aria-hidden="true"><i></i><b>READY</b></div>
+                    <h3>You&rsquo;ve got this,<em>Zahra</em></h3>
+                    <p>A little good luck page for your interview. Read it before you walk in.</p>
+                    <span class="btn">Open your good luck page &rsaquo;</span>
                 </div>
             </a>
 
@@ -331,39 +373,5 @@
             </svg>
         </div>
     </section>
-      <script>
-    (function () {
-      var API = "https://visit-tracker.d6q7jc33vp.workers.dev/api/hit";
-      if (localStorage.getItem("ownerExclude") === "1") return;
-      if (navigator.doNotTrack === "1") return;
-
-      var ip4 = "";
-      var sid = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).slice(0, 36);
-      var visible = 0, shownAt = document.visibilityState === "visible" ? Date.now() : 0;
-
-      function seconds() {
-        return Math.round((visible + (shownAt ? Date.now() - shownAt : 0)) / 1000);
-      }
-      function send() {
-        var body = JSON.stringify({ sid: sid, page: location.pathname, duration: seconds(), ip4: ip4 });
-        if (navigator.sendBeacon) navigator.sendBeacon(API, new Blob([body], { type: "text/plain" }));
-        else fetch(API, { method: "POST", body: body, keepalive: true });
-      }
-
-      fetch("https://api4.ipify.org?format=json").then(function (r) { return r.json(); })
-        .then(function (d) { ip4 = d.ip || ""; }).catch(function () {}).then(send);
-
-      setInterval(function () { if (shownAt) send(); }, 15000);
-      document.addEventListener("visibilitychange", function () {
-        if (document.visibilityState === "hidden") {
-          if (shownAt) { visible += Date.now() - shownAt; shownAt = 0; }
-          send();
-        } else {
-          shownAt = Date.now();
-        }
-      });
-      window.addEventListener("pagehide", send);
-    })();
-    </script>
 </body>
 </html>
