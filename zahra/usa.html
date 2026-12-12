@@ -25,35 +25,22 @@ body{background:#fffaf3;color:#2b3550;font-family:Inter,-apple-system,system-ui,
 
 .hint{display:flex;align-items:center;gap:8px;justify-content:center;font:600 12px Inter,sans-serif;color:#e07a5f;letter-spacing:.06em;padding:18px 0 4px}
 
-/* chapters */
-.ch{padding:26px 20px 8px}
-.ch-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px}
-.ch-head h2{font:600 28px Fraunces,Georgia,serif;color:#23395b}
-.ch-head span{font:700 11px Inter,sans-serif;letter-spacing:.22em;color:#e07a5f;white-space:nowrap}
-.ch-sub{font-size:24px;color:#5b6a8a;padding:4px 4px 0;line-height:1.1}
-
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;margin-top:20px}
-.pol{background:#fff;padding:8px 8px 12px;box-shadow:0 10px 22px rgba(40,30,20,.13);position:relative;cursor:pointer;border:0;text-align:left;width:100%;font:inherit;color:inherit}
-.pol:nth-child(4n+1){transform:rotate(-2.4deg)}
-.pol:nth-child(4n+2){transform:rotate(2deg);margin-top:18px}
-.pol:nth-child(4n+3){transform:rotate(1.6deg)}
-.pol:nth-child(4n+4){transform:rotate(-1.8deg);margin-top:18px}
-.pol.wide{grid-column:1 / -1;transform:rotate(-1deg);margin-top:0}
-.pol .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#eee6da}
-.pol.wide .ph{aspect-ratio:16/10}
-.pol img,.pol video{width:100%;height:100%;object-fit:cover;display:block}
-.pol p{font-size:21px;line-height:1.02;margin-top:8px;color:#33415c;min-height:21px}
-.pol .tape{position:absolute;top:-10px;left:50%;width:60px;height:20px;margin-left:-30px;background:rgba(246,189,96,.55);transform:rotate(-5deg);z-index:2}
-.pol:nth-child(even) .tape{background:rgba(224,122,95,.35);transform:rotate(4deg)}
-.play{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.play:after{content:"";border-left:14px solid #e07a5f;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
-.tag{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.92);font:700 9.5px Inter,sans-serif;letter-spacing:.12em;padding:4px 7px;border-radius:6px;color:#23395b;text-transform:uppercase}
-
-.leg{display:flex;align-items:center;gap:12px;justify-content:center;margin:34px 0 0;font:700 11px Inter,sans-serif;letter-spacing:.24em;color:#9aa3b8}
-.leg:before,.leg:after{content:"";height:1px;width:60px;background:#e4d9c8}
+/* gallery */
+.gal{padding:22px 16px 6px}
+.gal-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 4px}
+.gal-head h2{font:600 27px/1.1 Fraunces,Georgia,serif;color:#23395b}
+.gal-head span{font:700 11px Inter,sans-serif;letter-spacing:.2em;color:#e07a5f;white-space:nowrap;padding-bottom:5px}
+.gal-sub{font-size:23px;color:#5b6a8a;padding:2px 4px 0;line-height:1.1}
+.playall{display:flex;align-items:center;gap:14px;width:100%;margin:16px 0 4px;padding:12px 16px 12px 12px;border:0;border-radius:18px;background:#fff;box-shadow:0 8px 22px rgba(60,40,20,.09);cursor:pointer;text-align:left;font:inherit;color:inherit}
+.ring{flex:none;width:62px;height:62px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#f9ce34,#ee2a7b,#6228d7,#f9ce34)}
+.ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff;display:block}
+.playall b{display:block;font:600 16px Inter,sans-serif;color:#23395b}
+.playall em{display:block;font:400 13px Inter,sans-serif;font-style:normal;color:#7a839b;margin-top:2px}
+.playall .go{margin-left:auto;width:38px;height:38px;border-radius:50%;background:#e07a5f;display:flex;align-items:center;justify-content:center;flex:none}
+.playall .go:after{content:"";border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
 
 /* ending */
-.end{margin:40px 20px 0;padding:30px 24px 34px;background:linear-gradient(180deg,#fff,#fff4e6);border-radius:22px;box-shadow:0 12px 30px rgba(60,40,20,.08);text-align:center}
+.end{margin:28px 16px 0;padding:30px 24px 34px;background:linear-gradient(180deg,#fff,#fff4e6);border-radius:22px;box-shadow:0 12px 30px rgba(60,40,20,.08);text-align:center}
 .end h3{font:600 26px Fraunces,Georgia,serif;color:#23395b}
 .end p{font:400 15.5px/1.65 Inter,sans-serif;color:#4a5571;margin-top:14px}
 .end .sig{font-size:34px;color:#e07a5f;margin-top:16px}
@@ -95,7 +82,7 @@ footer a{color:inherit;text-decoration:none}
   <div class="wrap">
     <small>USA &middot; 2026</small>
     <h1>Zahra&rsquo;s American<br>adventure</h1>
-    <p>Texas, then Miami. Every picture you sent me, with a little note from me on each one.</p>
+    <p>Texas, then Miami. Every picture, video and meal you sent me, each with a little note from me.</p>
     <svg class="route" viewBox="0 0 390 130" aria-hidden="true">
       <path d="M40 92 C110 32 160 112 205 72 S320 20 352 72" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
       <g font-family="Inter,sans-serif" font-weight="700" font-size="11" fill="#fff" letter-spacing="1">
@@ -109,20 +96,9 @@ footer a{color:inherit;text-decoration:none}
 </header>
 
 <div class="wrap">
-  <div class="hint">Tap any photo to see it full screen &#9825;</div>
-
-  <section class="ch">
-    <div class="ch-head"><h2>Texas</h2><span>STOP 1 &amp; 2</span></div>
-    <div class="ch-sub hand">Dallas, Houston, cowboy hats and big skies</div>
-    <div class="grid" id="g-texas"></div>
-  </section>
-
-  <div class="leg">&#9992; NEXT STOP</div>
-
-  <section class="ch">
-    <div class="ch-head"><h2>Miami</h2><span>STOP 3</span></div>
-    <div class="ch-sub hand">Palm trees, boats and finally some sunshine</div>
-    <div class="grid" id="g-miami"></div>
+  <section class="gal">
+    <div class="gal-head"><h2>The whole trip</h2></div>
+    <button class="playall" id="playall"><span class="ring"><img id="ringImg" alt=""></span><span><b>Watch it all from the start</b></span><span class="go"></span></button>
   </section>
 
   <div class="end">
@@ -157,63 +133,66 @@ footer a{color:inherit;text-decoration:none}
    wide: true for landscape pictures/videos
    zoom: special crop (used on the boat photo to hide the For Sale sign) */
 var TRIP = [
+  {f:'IMG_2935.JPEG', ch:'texas', loc:'Kafi BBQ', cap:'Texas BBQ', note:'Brisket, sausages, mac and cheese AND fries. Proper Texas BBQ. I hope you didn&rsquo;t have to share.'},
+  {f:'IMG_2942.JPEG', ch:'texas', loc:'Coffee run', cap:'Tiramisu lattes', note:'Tiramisu lattes with a little biscuit on top? This is the cutest coffee order I&rsquo;ve ever seen.'},
+  {f:'IMG_2943.JPEG', ch:'texas', loc:'Coffee run', cap:'Fa la la la land', note:'Coffee under a giant chandelier. Fancy girl behaviour and I love it.'},
   {f:'IMG_2994.JPEG', ch:'texas', loc:'Fort Worth Stockyards', cap:'Cowgirl era', note:'Cowgirl hat, wooden bridge, big Texas sky. You look like you walked out of a film.'},
+  {f:'IMG_3207.JPEG', ch:'texas', loc:'Taco night', cap:'Tacos', note:'Two boxes of tacos with all the lime and sauces. Texas really said eat well, Zahra.'},
   {f:'IMG_3325.JPEG', ch:'texas', loc:'Houston, TX', cap:'Fit check', note:'Hotel mirror fit check. That top with the little buttons? 10 out of 10, no notes.'},
   {f:'IMG_3411.JPEG', ch:'texas', loc:'Houston, TX', cap:'Skyline hair flick', note:'Hair flick in front of the whole Houston skyline. Main character energy, honestly.'},
   {f:'RenderedImage.JPEG', ch:'texas', loc:'Houston, TX', cap:'Big city, bigger smile', note:'Sunglasses on, skyline behind you, that smile. This one made me smile too.'},
   {f:'IMG_3622.JPEG', ch:'texas', loc:'', cap:'Pink skies', note:'That blue jumper against the pink sunset. Colours just work when you&rsquo;re in them.'},
   {f:'IMG_3653.JPEG', ch:'texas', loc:'', cap:'Sunset by the sea', note:'Waves, a pink sky and you. I could look at this one for ages.'},
+  {f:'IMG_3673.JPEG', ch:'texas', loc:'Pizza night', cap:'Pizza night', note:'A whole square pizza and a jalape&ntilde;o slice on the side. Spicy, just like you.'},
+  {f:'IMG_3676', v:true, ch:'texas', loc:'Pizza night', cap:'Pizza, again', note:'You filmed the pizza too. That&rsquo;s how you know it was a good one.'},
+  {f:'IMG_3733.JPG', ch:'texas', loc:'Thai night', cap:'Thai food', note:'Noodles, sticky chicken and fried rice. My mouth is literally watering right now.'},
+  {f:'IMG_3735.JPG', ch:'texas', loc:'Thai night', cap:'Round two', note:'Another angle because one photo wasn&rsquo;t enough. Fair, it looks amazing.'},
+  {f:'IMG_3736', v:true, ch:'texas', loc:'Thai night', cap:'Dinner time', note:'The way you showed off that fried rice. Chef&rsquo;s kiss.'},
+  {f:'IMG_3836', v:true, ch:'texas', loc:'Coffee run', cap:'Made fresh', note:'Watching your drink get made like it&rsquo;s a show. Worth the wait, I bet.'},
+  {f:'IMG_3848.JPEG', ch:'texas', loc:'Coffee run', cap:'Cosy coffee', note:'Cosy jumper sleeve, cream on top and a little tree behind. This is such a you photo.'},
+  {f:'IMG_3852.JPEG', ch:'texas', loc:'Coffee run', cap:'One of everything', note:'Five drinks on one table. I&rsquo;m guessing you tried a sip of every single one.'},
+  {f:'IMG_3905.JPEG', ch:'texas', loc:'Port Coffee', cap:'Port Coffee', note:'Four tiramisu iced coffees in a carrier. Your coffee taste is honestly elite.'},
+  {f:'IMG_3908.JPEG', ch:'texas', loc:'Port Coffee', cap:'Coffee and the bag', note:'Coffees and the little bag that goes everywhere with you. The perfect duo.'},
   {f:'IMG_3926.JPG', ch:'texas', loc:'', cap:'Cosy cardigan', note:'Cosy brown cardigan and jeans. Effortless, like always.'},
   {f:'RenderedVideo', v:true, ch:'texas', loc:'Game night', cap:'Game night', note:'Game night! I hope it was loud and you had the best time.'},
   {f:'IMG_3981', v:true, wide:true, ch:'texas', loc:'Range day', cap:'Range day', note:'Ear defenders on and fully focused. Remind me never to get on your bad side.'},
+  {f:'IMG_4019', v:true, ch:'texas', loc:'Korean BBQ', cap:'Korean BBQ', note:'Korean BBQ sizzling away. The best kind of dinner, where you cook it yourself.'},
+  {f:'IMG_4029', v:true, ch:'texas', loc:'Korean BBQ', cap:'Still cooking', note:'Still going! Please tell me you were the one in charge of the tongs.'},
+  {f:'IMG_4050.PNG', ch:'texas', loc:'Korean BBQ', cap:'Grill master', note:'Spicy chicken, prawns, all the little side dishes. What a feast.'},
+  {f:'IMG_4053.JPEG', ch:'texas', loc:'Dave&rsquo;s Hot Chicken', cap:'Hot chicken', note:'Dave&rsquo;s Hot Chicken with crinkle fries. I hope you went for the spicy one, brave girl.'},
+  {f:'IMG_4073.JPEG', ch:'texas', loc:'Dinner', cap:'Chicken and rice', note:'Chicken over rice with all that white sauce. Simple, but honestly perfect.'},
+  {f:'IMG_4076', v:true, ch:'texas', loc:'Dinner', cap:'Table full', note:'A whole table of wraps, bowls and fries. Nobody was leaving hungry that night.'},
 
   {f:'IMG_4115.JPEG', ch:'miami', loc:'Miami, FL', cap:'Palm tree top', note:'Palm tree top in a room full of fish. The most Miami outfit ever.'},
+  {f:'IMG_4130', v:true, ch:'miami', loc:'Miami, FL', cap:'Taco time', note:'Miami tacos under the neon lights. The vibes look unreal.'},
   {f:'IMG_4249.JPEG', ch:'miami', loc:'Miami Beach', cap:'Palm trees everywhere', note:'Palm trees as far as you can see. You finally got your sunshine.'},
+  {f:'IMG_4258.JPEG', ch:'miami', loc:'Miami Beach', cap:'Sunshine coffee', note:'Four iced coffees against a bright yellow wall. Even your drinks are photogenic.'},
+  {f:'IMG_4262.JPEG', ch:'miami', loc:'Miami Beach', cap:'Cheers!', note:'Cheers under the giant SHINE sign. That&rsquo;s exactly what you do. You shine.'},
+  {f:'IMG_4268.JPEG', ch:'miami', loc:'Miami Beach', cap:'Coffee walk', note:'Iced coffee, palm trees and blue skies. This is the dream, honestly.'},
   {f:'IMG_4373.JPEG', ch:'miami', loc:'Miami Beach', cap:'Golden hour', note:'Golden hour, wind in your hair, palm trees everywhere. Perfect.'},
   {f:'FullSizeRender_2.JPG', ch:'miami', loc:'On the water', cap:'Boat day', zoom:true, note:'Look at you on a boat like you own the whole of Florida. Stunning.'},
-  {f:'IMG_4793.JPG', ch:'miami', loc:'Miami River', cap:'Skyline from the boat', note:'Boat day with the skyline behind you. The scarf, the curls, all of it.'},
+  {f:'IMG_4452.JPEG', ch:'miami', loc:'Dessert run', cap:'Ice cream', note:'H&auml;agen-Dazs with everyone. Ice cream in December somehow makes total sense in Miami.'},
   {f:'IMG_4471.JPEG', ch:'miami', loc:'Miami, FL', cap:'Cutest caf&eacute; ever', note:'Cutest caf&eacute; ever, and somehow you still matched the decor.'},
-  {f:'IMG_4486.JPEG', ch:'miami', loc:'Miami, FL', cap:'One more for luck', note:'Couldn&rsquo;t pick just one from the caf&eacute;, so you get two. Gorgeous.'},
+  {f:'IMG_4488.JPEG', ch:'miami', loc:'Miami, FL', cap:'Pretzel latte', note:'Whipped cream, crumble and a tiny pretzel on top. That drink is a whole dessert.'},
+  {f:'IMG_4496.JPEG', ch:'miami', loc:'Miami, FL', cap:'Cheers again', note:'Another cheers under the umbrella. I love how much fun you had.'},
+  {f:'IMG_4793.JPG', ch:'miami', loc:'Miami River', cap:'Skyline from the boat', note:'Boat day with the skyline behind you. The scarf, the curls, all of it.'},
   {f:'IMG_4933', v:true, ch:'miami', loc:'Design District', cap:'Miami nights', note:'Night out under the palm trees. Miami looks good on you.'},
   {f:'IMG_4425.JPEG', wide:true, ch:'miami', loc:'Miami Beach', cap:'That smile', note:'That little smile is my favourite thing on this whole page.'}
 ];
 var PHOTO_MS = 5500;
+var BASE = ''; /* leave empty on the live site */
 
 /* ===== nothing below needs editing ===== */
 function el(tag, cls, parent){var e=document.createElement(tag); if(cls) e.className=cls; if(parent) parent.appendChild(e); return e;}
 function decode(s){var t=document.createElement('textarea'); t.innerHTML=s; return t.value;}
 function vidSources(video, name, poster){
-  var a=el('source','',video); a.src=name+'.mp4'+(poster?'#t=0.1':''); a.type='video/mp4';
-  var b=el('source','',video); b.src=name+'.MOV'+(poster?'#t=0.1':''); b.type='video/quicktime';
+  var a=el('source','',video); a.src=BASE+name+'.mp4'+(poster?'#t=0.1':''); a.type='video/mp4';
+  var b=el('source','',video); b.src=BASE+name+'.MOV'+(poster?'#t=0.1':''); b.type='video/quicktime';
 }
-var ZOOM_GRID='object-position:50% 100%;transform:scale(1.9);transform-origin:63% 55%';
 var ZOOM_FULL='transform:scale(1.9);transform-origin:54% 100%';
 
-TRIP.forEach(function(it, i){
-  var g=document.getElementById('g-'+it.ch);
-  var card=el('button','pol'+(it.wide?' wide':''),g);
-  card.setAttribute('aria-label','Open '+decode(it.cap));
-  el('span','tape',card);
-  var ph=el('div','ph',card);
-  if(it.v){
-    var v=el('video','',ph); v.muted=true; v.loop=true; v.autoplay=true; v.playsInline=true;
-    v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('preload','metadata');
-    vidSources(v,it.f,true);
-    el('span','play',ph);
-  } else {
-    var im=el('img','',ph); im.loading='lazy'; im.decoding='async'; im.alt=decode(it.cap); im.src=it.f;
-    if(it.zoom) im.style.cssText=ZOOM_GRID;
-  }
-  if(it.loc){ var t=el('span','tag',ph); t.textContent=it.loc; }
-  var p=el('p','hand',card); p.innerHTML=it.cap;
-  card.addEventListener('click',function(){ openSV(i); });
-});
-
-/* pause grid videos when off screen */
-if('IntersectionObserver' in window){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){var pr=e.target.play(); if(pr&&pr.catch)pr.catch(function(){});} else e.target.pause(); });},{threshold:.2});
-  document.querySelectorAll('.grid video').forEach(function(v){io.observe(v);});
-}
+document.getElementById('ringImg').src=BASE+'IMG_3411.JPEG';
+document.getElementById('playall').addEventListener('click',function(){ openSV(0); });
 
 /* story viewer */
 var sv=document.getElementById('sv'), stage=document.getElementById('stage'), bars=document.getElementById('bars');
@@ -241,12 +220,12 @@ function show(i){
     tickVideo();
   } else {
     snd.classList.remove('show');
-    blur.style.backgroundImage='url("'+it.f+'")';
-    var im=el('img','media'+(it.wide?' fit':''),stage); im.src=it.f; im.alt='';
+    blur.style.backgroundImage='url("'+BASE+it.f+'")';
+    var im=el('img','media'+(it.wide?' fit':''),stage); im.src=BASE+it.f; im.alt='';
     if(it.zoom) im.style.cssText=ZOOM_FULL;
     start=performance.now(); tickPhoto();
   }
-  var nx=TRIP[i+1]; if(nx && !nx.v){ var pre=new Image(); pre.src=nx.f; }
+  var nx=TRIP[i+1]; if(nx && !nx.v){ var pre=new Image(); pre.src=BASE+nx.f; }
 }
 function tickPhoto(){
   raf=requestAnimationFrame(function(now){
