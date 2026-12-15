@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7b38f">
+<title>So proud of you, Zahra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{background:#fff8f1;color:#2e2a45;font-family:Inter,-apple-system,system-ui,sans-serif;overflow-x:hidden}
+.hand{font-family:Caveat,'Bradley Hand',cursive}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+.kick{display:block;font:700 11px Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#e07a5f}
+
+/* hero: sunrise */
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:calc(env(safe-area-inset-top) + 56px) 0 0;
+  background:linear-gradient(180deg,#2c2f6b 0%,#5a4b8f 22%,#c4729a 48%,#f59d84 66%,#ffd39a 84%,#fff3dc 100%)}
+.stars{position:absolute;inset:0;height:40%;opacity:.8;pointer-events:none;
+  background:radial-gradient(circle at 12% 20%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 30% 8%,#fff 0 1.2px,transparent 1.8px),
+  radial-gradient(circle at 70% 14%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 86% 28%,#fff 0 1.3px,transparent 1.9px),
+  radial-gradient(circle at 52% 26%,#fff 0 .9px,transparent 1.4px),radial-gradient(circle at 92% 6%,#fff 0 1px,transparent 1.5px)}
+.hero .kick{color:#ffe3cf;position:relative}
+.hero h1{position:relative;font:400 clamp(38px,11vw,54px)/1.02 Fraunces,Georgia,serif;margin-top:14px;letter-spacing:-.01em}
+.hero h1 em{display:block;font-style:italic;color:#fff1d6}
+.hero p{position:relative;max-width:330px;margin:16px auto 0;font-size:15.5px;line-height:1.55;color:rgba(255,255,255,.95)}
+.sunrise{position:relative;height:150px;margin-top:26px}
+.sunrise .sun{position:absolute;left:50%;bottom:-70px;width:180px;height:180px;margin-left:-90px;border-radius:50%;
+  background:radial-gradient(circle at 50% 40%,#fffbe8,#ffd98a 55%,#ffb36b 100%);box-shadow:0 0 80px 30px rgba(255,210,140,.55)}
+.sunrise svg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px}
+
+/* sections */
+.sec{padding:46px 0 0}
+.sec:first-child{padding-top:24px}
+.sec h2{font:400 30px/1.1 Fraunces,Georgia,serif;color:#2e2a45;margin-top:8px}
+.sec h2 em{font-style:italic;color:#c4729a}
+.sec .lead{font-size:15px;line-height:1.6;color:#5d5874;margin-top:10px}
+
+/* proud cards */
+.cards{display:grid;gap:12px;margin-top:20px}
+.card{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 10px 26px rgba(80,50,70,.08)}
+.card .n{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;background:#ffe9dc}
+.card b{display:block;font:600 15.5px Inter,sans-serif;color:#2e2a45}
+.card span{display:block;font-size:14px;line-height:1.5;color:#6a6580;margin-top:3px}
+
+/* letter */
+.letter{margin-top:0;background:#fffdf8;border-radius:6px;padding:30px 24px 30px;box-shadow:0 22px 50px rgba(80,50,70,.12);position:relative;
+  background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(196,114,154,.12) 31px 32px)}
+.letter:before{content:"";position:absolute;top:0;bottom:0;left:16px;width:1px;background:rgba(224,122,95,.35)}
+.letter .to{font-size:30px;color:#c4729a}
+.letter p{font:400 16.5px/1.75 Fraunces,Georgia,serif;color:#3a3550;margin-top:14px}
+.letter .big{font-size:20px;color:#2e2a45}
+.letter .sig{font-size:36px;color:#e07a5f;margin-top:18px;text-align:right}
+
+/* pick me up */
+.pick{margin-top:20px;text-align:center;background:#fff;border-radius:26px;padding:26px 22px 24px;box-shadow:0 14px 34px rgba(80,50,70,.1)}
+.pick .msg{min-height:96px;display:flex;align-items:center;justify-content:center;font-size:27px;line-height:1.15;color:#3b3a5c;padding:6px 4px}
+.pick button{margin-top:10px;border:0;cursor:pointer;padding:14px 24px;border-radius:999px;background:linear-gradient(135deg,#f59d84,#c4729a);color:#fff;font:600 15px Inter,sans-serif;box-shadow:0 10px 24px rgba(196,114,154,.35)}
+.pick small{display:block;margin-top:10px;font-size:12px;color:#9a94ad}
+
+/* ending */
+.end{margin-top:52px;text-align:center;color:#fff;padding:54px 20px calc(env(safe-area-inset-bottom) + 40px);
+  background:linear-gradient(180deg,#ffd39a 0%,#f59d84 25%,#c4729a 55%,#5a4b8f 82%,#2c2f6b 100%)}
+.end p{font:italic 400 clamp(26px,7.5vw,34px)/1.2 Fraunces,Georgia,serif;max-width:360px;margin:0 auto}
+.end .sig{font-size:40px;margin-top:18px;color:#fff1d6}
+.end a{display:inline-block;margin-top:30px;font:600 11px Inter,sans-serif;letter-spacing:.2em;color:rgba(255,255,255,.75);text-decoration:none}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="kick">For Zahra &middot; from Adam</span>
+    <h1>I&rsquo;m so proud<em>of you</em></h1>
+    <p>I know today hurts. Before you think anything else about it, read this. Every word is true.</p>
+  </div>
+  <div class="sunrise" aria-hidden="true">
+    <div class="sun"></div>
+    <svg viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M0 40 C 80 20, 160 52, 240 34 S 350 24, 400 36 V70 H0Z" fill="#fff8f1"/></svg>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="sec">
+    <span class="kick">Why I&rsquo;m proud</span>
+    <h2>This is what <em>I</em> saw</h2>
+    <p class="lead">An interview result is one decision on one afternoon. This is everything it didn&rsquo;t measure.</p>
+    <div class="cards">
+      <div class="card"><div class="n">&#128170;</div><div><b>You went for it</b><span>You were scared and you still put your name forward. Most people never even try.</span></div></div>
+      <div class="card"><div class="n">&#128218;</div><div><b>You prepared properly</b><span>Two years since your last interview, and you sat down, did the work and walked into that room ready.</span></div></div>
+      <div class="card"><div class="n">&#127793;</div><div><b>You&rsquo;re carrying a lot</b><span>With everything else going on in your life this year, you still showed up. That takes real strength.</span></div></div>
+    </div>
+  </section>
+
+
+  <section class="sec">
+    <div class="letter">
+      <div class="to hand">My Zahra,</div>
+      <p>I know you&rsquo;re upset tonight, and you&rsquo;re allowed to be. You wanted this, you worked for it, and it hurts when something you really cared about doesn&rsquo;t go your way. I&rsquo;m a little gutted too, honestly. Not because I&rsquo;m disappointed in you, not even for a second, but because I know how much it meant to you and I wanted it for you so badly.</p>
+      <p>So before anything else, I need you to hear this properly: I am so, so proud of you.</p>
+      <p>I&rsquo;m proud that you put yourself forward in the first place. I&rsquo;m proud that you were nervous and scared and convinced you wouldn&rsquo;t get it, and you still went for it. I&rsquo;m proud that after two whole years without an interview, you sat down, prepared, practised your answers, and walked into that room anyway. Do you know how many people never even try, because they&rsquo;re scared of exactly what happened today? You weren&rsquo;t one of them. You chose to be brave, and that is something nobody can take away from you.</p>
+      <p>I keep thinking about you on Monday afternoon. The nerves beforehand, the waiting, sitting in that room trying to remember everything you&rsquo;d practised, then walking out and replaying every answer in your head. That takes so much out of a person. And then waiting again for the result. You went through all of that, and you handled it with so much more grace than you give yourself credit for.</p>
+      <p>An interview is one conversation, on one afternoon, judged by a few people against whatever they happened to be looking for that day. Sometimes it comes down to timing. Sometimes it&rsquo;s someone who had a slightly different bit of experience, or a decision that was half made before anyone walked in. Sometimes it&rsquo;s nothing anyone could have done differently. What it isn&rsquo;t, ever, is a measure of how clever you are, how hard you work, or how far you&rsquo;re going to go.</p>
+      <p>It doesn&rsquo;t know how you handle pressure. It doesn&rsquo;t know how kind you are to the people around you, how much you care about doing things properly, or how you make everyone around you feel looked after. It doesn&rsquo;t know how much you&rsquo;ve been carrying this year, all the stress and worry and uncertainty, and how you still kept going, still got up every day, still showed up for work and for the people you love. I know those things. I&rsquo;ve seen them for years. One panel doesn&rsquo;t get to cancel all of that out.</p>
+      <p>Please don&rsquo;t let your brain twist this into a story about you not being good enough. I know what that little voice can be like at night. It&rsquo;ll tell you that you should have said something different, that you&rsquo;re not ready, that maybe you shouldn&rsquo;t have bothered. That voice is wrong. You are good enough. You were good enough before Monday and you&rsquo;re good enough tonight. This was one door, at one moment, and it just wasn&rsquo;t the right one yet.</p>
+      <p>Almost everyone who ends up somewhere great has a story like this in their past. The job they didn&rsquo;t get. The no that felt like the end of the world at the time and turned out to be the push they needed, or the thing that led them somewhere better. You hear people say it all the time when they look back: &ldquo;I&rsquo;m so glad that one didn&rsquo;t work out.&rdquo; One day this will be a small part of your story too, the bit just before the good part.</p>
+      <p>And here&rsquo;s the thing about what you did this time: none of it is wasted. Every bit of preparation is still in your head. Every answer you practised, every example you thought through, every nerve you pushed past. You&rsquo;ve got back into interview mode after two years, which was honestly the hardest part. The next time, you won&rsquo;t be starting from scratch. You&rsquo;ll walk in knowing you&rsquo;ve done this before, and you&rsquo;ll be calmer and even better for it. And the people who interviewed you have now seen you step up and go for more. That gets remembered.</p>
+      <p>So tonight, please be gentle with yourself. Have something nice to eat, get comfy under a blanket, watch something silly, cry if you need to. You don&rsquo;t have to be strong about it straight away and you don&rsquo;t have to fix anything today. Then, in a few days when it doesn&rsquo;t sting as much, ask them for feedback. Take whatever&rsquo;s useful and leave the rest. Asking shows them how serious you are, and it means the next one is yours to take.</p>
+      <p>I wish I could be there right now to give you the biggest hug and tell you all of this in person. I wish I could make you a cup of tea and sit with you until you smile again. Since I can&rsquo;t do that tonight, I made you this instead, so you can come back and read it whenever you need to hear it.</p>
+      <p class="big">You are going to achieve big things in life, Zahra. I don&rsquo;t say that just to make you feel better tonight. I say it because I know you. I know how determined you are, how hard you work, and how you never really give up, even when you feel like it.</p>
+      <p>I can picture it so clearly. You in that role, or one even better. You leading people, being the one others come to for help, walking into rooms with your head held high because you know you deserve to be there. That future hasn&rsquo;t gone anywhere. It&rsquo;s still waiting for you, and Monday didn&rsquo;t change it one bit.</p>
+      <p>And whatever happens next, the next interview, the next application, the next job, the next big step, I&rsquo;ll always be there to support you. I&rsquo;ll help you prepare and go through practice questions with you as many times as you want. I&rsquo;ll listen when you&rsquo;re stressed and remind you how good you are when you forget. I&rsquo;ll be there on the hard days like today and I&rsquo;ll be the loudest one cheering when you get it. Because you will get it. I have absolutely no doubt about that.</p>
+      <p>I believe in you. I always have, and I always will.</p>
+      <p>Their loss. Your next chapter.</p>
+      <div class="sig hand">Always proud of you,<br>Adam &#9829;</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="pick">
+      <span class="kick">Need a pick-me-up?</span>
+      <div class="msg hand" id="msg">Tap the button whenever you need a little reminder &#9825;</div>
+      <button id="more" type="button">Give me another one</button>
+      <small>There are lots in here. Tap as many times as you like.</small>
+    </div>
+  </section>
+
+</div>
+
+<footer class="end">
+  <p>You will always be my baby girl</p>
+  <div class="sig hand">I love you, Adam &#9829;</div>
+  <a href="./">&larr; BACK HOME</a>
+</footer>
+
+<script>
+var PICKS = [
+  'One no does not cancel out everything you are.',
+  'You walked into that room scared and did it anyway. That&rsquo;s brave.',
+  'Your time is coming. I can feel it.',
+  'You are so much more than one interview.',
+  'Their loss, honestly.',
+  'The right door is still ahead of you.',
+  'You got back in the room after two years. That was the hardest part.',
+  'I believe in you. Always have. Always will.',
+  'Big things are coming for you, Zahra.',
+  'Be proud of yourself tonight. I am.',
+  'You&rsquo;re allowed to be sad. You&rsquo;re not allowed to doubt yourself.',
+  'Every no gets you closer to the yes that&rsquo;s meant for you.',
+  'You are clever, strong and capable. That hasn&rsquo;t changed one bit.',
+  'I&rsquo;m always here. Whatever happens next.',
+  'Rest tonight. Shine again tomorrow.',
+  'You&rsquo;re going to look back on this and smile one day.',
+  'The way you keep going is my favourite thing about you.',
+  'Next time, they&rsquo;ll be lucky to have you.'
+];
+var last = -1;
+document.getElementById('more').addEventListener('click', function () {
+  var i = Math.floor(Math.random() * PICKS.length);
+  if (i === last) i = (i + 1) % PICKS.length;
+  last = i;
+  document.getElementById('msg').innerHTML = PICKS[i];
+});
+</script>
+</body>
+</html>

@@ -59,6 +59,11 @@
 
     /* extra featured cards */
     .feature.more { margin: 0 0 22px }
+    .feature.proud { background: linear-gradient(135deg, #ffd39a, #f59d84 45%, #c4729a); box-shadow: 0 0 0 6px rgba(255, 196, 160, .16), 0 26px 60px rgba(245, 157, 132, .4) }
+    .feature.proud .in { background: linear-gradient(180deg, #2c2f6b 0%, #5a4b8f 30%, #c4729a 60%, #f59d84 82%, #ffd39a 100%) }
+    .feature.proud .in::before { opacity: .7 }
+    .feature.proud h3, .feature.proud p { text-shadow: 0 1px 12px rgba(60, 40, 90, .4) }
+    .feature.proud .btn { color: #c4729a }
     .feature.usa { background: linear-gradient(135deg, #8ec5ff, #ffb3c7 50%, #ffd59a); box-shadow: 0 0 0 6px rgba(160, 200, 255, .14), 0 26px 60px rgba(120, 170, 255, .3) }
     .feature.usa .in { background: linear-gradient(180deg, #5d9fe4 0%, #9fb7ee 32%, #f6b8c8 66%, #ffcf9a 100%) }
     .feature.usa .in::before { opacity: .35 }
@@ -166,9 +171,19 @@
 
     <section class="ocean">
         <div class="wrap">
-            <a class="feature" href="missyou.html">
+            <a class="feature proud" href="proud.html">
                 <div class="in">
                     <span class="tag">New &middot; just for you</span>
+                    <div class="sun" aria-hidden="true"></div>
+                    <h3>I&rsquo;m so proud<em>of you</em></h3>
+                    <p>I know today hurts. I made you something to read whenever you need it.</p>
+                    <span class="btn">Open it &rsaquo;</span>
+                </div>
+            </a>
+
+            <a class="feature more" href="missyou.html">
+                <div class="in">
+                    <span class="tag">Just for you</span>
                     <div class="moon" aria-hidden="true"></div>
                     <h3>I couldn&rsquo;t sleep,<em>so I wrote to you</em></h3>
                     <p>A long letter, written for you through one whole night. About 35 minutes to read.</p>
