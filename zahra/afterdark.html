@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0a0e">
+<meta name="robots" content="noindex, nofollow">
+<title>1508 &middot; Do Not Disturb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#0a080b}
+body{color:#ead6d8;font-family:'Cormorant Garamond','Crimson Text',Georgia,serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden;height:100vh;height:100svh}
+.sans{font-family:Inter,-apple-system,system-ui,sans-serif}
+
+/* ===== the door ===== */
+.gate{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 100%,rgba(255,40,70,.16),transparent 55%),linear-gradient(180deg,#0c0a0e,#17121a 60%,#0c0a0e);
+  perspective:1600px;transition:opacity .9s ease .9s,visibility 0s linear 1.8s}
+.gate.gone{opacity:0;visibility:hidden}
+.frame{position:relative;width:min(78vw,330px);height:min(70svh,600px);margin-bottom:12svh}
+.door{position:absolute;inset:0;border-radius:6px;transform-origin:0 50%;transition:transform 1.4s cubic-bezier(.6,.05,.25,1);
+  background:linear-gradient(90deg,#2a1d1a,#3d2a24 50%,#2a1d1a);box-shadow:inset 0 0 0 10px #22171a,inset 0 0 70px rgba(0,0,0,.65),0 30px 60px rgba(0,0,0,.6)}
+.gate.open .door{transform:rotateY(-104deg)}
+.door .num{position:absolute;top:9%;left:0;right:0;text-align:center;font-size:clamp(38px,11vw,48px);color:#d7b98a;letter-spacing:.08em}
+.door .numl{position:absolute;top:calc(9% + 58px);left:0;right:0;text-align:center;font-size:10px;letter-spacing:.4em;color:#8a7766;font-weight:600}
+.handle{position:absolute;right:16px;top:52%;width:12px;height:64px;border-radius:6px;background:linear-gradient(180deg,#e7cd92,#a98443);box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.reader{position:absolute;right:12px;top:calc(52% - 70px);width:20px;height:44px;border-radius:4px;background:#121014;box-shadow:inset 0 0 0 2px #2d2629}
+.reader i{position:absolute;left:50%;top:7px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#ff2f4f;box-shadow:0 0 8px #ff2f4f;transition:background .3s,box-shadow .3s}
+.gate.unlocked .reader i{background:#3dff8a;box-shadow:0 0 10px #3dff8a}
+.hanger{position:absolute;top:27%;left:50%;width:150px;margin-left:-75px;padding:72px 14px 28px;border-radius:10px;background:#7d0f1c;text-align:center;
+  box-shadow:0 18px 40px rgba(0,0,0,.6);transform:rotate(-4deg);transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
+.hanger:before{content:"";position:absolute;top:16px;left:50%;width:48px;height:48px;margin-left:-24px;border-radius:50%;background:#2e2120;box-shadow:inset 0 0 0 4px #5a1018}
+.hanger b{display:block;font-size:12px;letter-spacing:.3em;color:#f5d6d9;font-weight:700}
+.hanger em{display:block;font-size:34px;color:#fff;margin-top:6px;line-height:1}
+.hanger span{display:block;font-style:italic;font-size:17px;line-height:1.25;color:#f2b3ba;margin-top:12px}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(-1.5deg)}}
+.glow{position:absolute;left:0;right:0;bottom:-4px;height:6px;background:#ff3352;box-shadow:0 0 34px 12px rgba(255,40,70,.5);border-radius:3px}
+.inside{position:absolute;inset:0;border-radius:6px;background:radial-gradient(ellipse at 50% 60%,#5a0f1d,#1a0509 75%);box-shadow:inset 0 0 50px rgba(0,0,0,.8)}
+.key{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 6svh);left:50%;transform:translateX(-50%);border:0;cursor:pointer;
+  padding:16px 34px;border-radius:999px;background:linear-gradient(135deg,#c9a35e,#f3dca3 50%,#b38a45);color:#2a1a10;font-size:13px;font-weight:700;letter-spacing:.22em;
+  box-shadow:0 10px 30px rgba(201,163,94,.3);white-space:nowrap;transition:opacity .4s}
+.gate.unlocked .key{opacity:0;pointer-events:none}
+.hint{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 6svh - 30px);left:0;right:0;text-align:center;font-size:10.5px;letter-spacing:.24em;color:#6e5f66;text-transform:uppercase}
+
+/* ===== the room ===== */
+.room{position:relative;min-height:100vh;
+  background:
+    radial-gradient(ellipse at 15% 0%,rgba(140,16,40,.32),transparent 50%),
+    radial-gradient(ellipse at 100% 45%,rgba(90,18,60,.22),transparent 50%),
+    radial-gradient(ellipse at 0% 85%,rgba(140,16,40,.2),transparent 50%),
+    linear-gradient(115deg,#0a080b 0%,#141015 30%,#0b090c 45%,#161117 62%,#0a080b 80%,#120e13 100%)}
+.bar{position:fixed;top:0;left:0;height:2px;width:0;z-index:5;background:linear-gradient(90deg,#b81d45,#ff5c79);box-shadow:0 0 10px #ff5c79}
+.wrap{max-width:600px;margin:0 auto;padding:0 26px}
+.head{text-align:center;padding:calc(env(safe-area-inset-top) + 80px) 0 30px}
+.head small{font-size:10.5px;letter-spacing:.4em;color:#d9a3a0;font-weight:600}
+.head h1{font-weight:400;font-size:clamp(56px,16vw,84px);line-height:.95;color:#f6e7e1;margin-top:16px}
+.head h1 em{display:block;color:#e2566b}
+.head p{font-style:italic;font-size:20px;color:#b89c9f;margin-top:18px}
+.rule{width:60px;height:1px;margin:34px auto 0;background:linear-gradient(90deg,transparent,#e2566b,transparent)}
+.letter{padding:30px 0 20px}
+.letter p{font-size:clamp(19px,5.1vw,21px);line-height:1.72;color:#e6cfd3;margin-bottom:26px;opacity:0;transform:translateY(14px);transition:opacity 1.1s ease,transform 1.1s ease}
+.letter p.on{opacity:1;transform:none}
+.letter p:first-child:first-letter{float:left;font-size:4.2em;line-height:.8;padding:6px 10px 0 0;color:#e2566b;font-style:italic}
+.sign{text-align:center;padding:30px 0 0}
+.sign .by{font-style:italic;font-size:20px;color:#b89c9f}
+.sign .name{font-family:'Pinyon Script',cursive;font-size:64px;line-height:1.1;color:#e2566b;margin-top:6px}
+.kiss{display:block;width:96px;height:64px;margin:16px auto 0;opacity:.9;transform:rotate(-8deg)}
+.foot{text-align:center;padding:50px 0 calc(env(safe-area-inset-bottom) + 50px)}
+.lockbtn{border:1px solid rgba(226,86,107,.45);background:transparent;color:#e2a3ad;padding:12px 22px;border-radius:999px;font-size:11px;letter-spacing:.25em;font-weight:600;cursor:pointer}
+@media (prefers-reduced-motion: reduce){.door,.hanger,.letter p,.gate{transition:none!important;animation:none!important}.letter p{opacity:1;transform:none}}
+</style>
+</head>
+<body class="locked">
+
+<div class="gate" id="gate">
+  <div class="frame">
+    <div class="inside"></div>
+    <div class="door">
+      <div class="num">1508</div>
+      <div class="numl sans">PRIVATE SUITE</div>
+      <div class="reader"><i></i></div>
+      <div class="handle"></div>
+      <div class="hanger"><b class="sans">DO NOT</b><em>Disturb</em><span>She&rsquo;s busy reading something she shouldn&rsquo;t.</span></div>
+    </div>
+    <div class="glow"></div>
+  </div>
+  <button class="key sans" id="key" type="button">TAP YOUR KEY CARD</button>
+  <div class="hint sans">for your eyes only</div>
+</div>
+
+<main class="room" id="room">
+  <div class="bar" id="bar"></div>
+  <div class="wrap">
+    <header class="head">
+      <small class="sans">ROOM 1508 &middot; FOR ZAHRA</small>
+      <h1>After<em>Dark</em></h1>
+      <p>Read this alone. Late. With the lights low.</p>
+      <div class="rule"></div>
+    </header>
+
+    <article class="letter" id="letter">
+      <p>You walk through the door and I don&rsquo;t even let you put your bag down. The moment I see you, everything I&rsquo;ve been holding in all day breaks loose. That body, those curves, the way your top hugs your chest and your waist like it was painted on, the way your hips move when you walk towards me, completely aware of what you&rsquo;re doing to me. You&rsquo;re irresistible, Zahra, and you&rsquo;ve known it from the start. You&rsquo;ve been teasing me for weeks with those photos and that slow little smile, and tonight I&rsquo;m done being patient. Tonight you&rsquo;re going to find out exactly what you&rsquo;ve been doing to me.</p>
+      <p>I grab you by the waist and pull you into me so hard you lose your breath. My other hand goes straight into your hair, fisting it at the back of your head, tilting your face up to mine, and I kiss you like I&rsquo;ve been starving for it. Deep, rough, and desperate. My tongue pushes into your mouth and finds yours, and you moan straight into me, this low, shaky sound that goes right through my chest and down my spine. I bite your bottom lip and pull it between my teeth until you whimper, and then I do it again, harder, because I want it swollen and tender tomorrow. I want you to touch your lips in the morning and remember who did that to you.</p>
+      <p>I walk you backwards until your back hits the wall, and I pin you there with my whole body. I grab both your wrists in one hand and push them up above your head, holding them there, holding you still, and I feel you arch against me instead of pulling away. That&rsquo;s what gets me. You don&rsquo;t fight it, you lean into it, your chest pushing up against mine, your breathing fast and ragged, your eyes dark and wide and daring me to keep going. So I do. I drag my mouth along your jaw and down your neck, and I&rsquo;m not gentle about it. I kiss you, I bite you, I suck hard on that soft skin under your ear until you&rsquo;re gasping and squirming against the wall. I&rsquo;m leaving marks, and I don&rsquo;t care who sees them. I want everyone to know you&rsquo;ve been taken care of.</p>
+      <p>Your perfume is everywhere. The heat coming off your skin is making my head spin. I let go of your wrists just long enough to get my hands on your top, and I don&rsquo;t bother with the buttons one by one this time. I pull it open. I hear one ping off somewhere across the floor and neither of us even looks. The fabric falls away from your shoulders and I stop dead, because there you are, and God, Zahra, you&rsquo;re perfect. Your chest is rising and falling with every heavy breath, full and soft and absolutely beautiful, and my mouth is watering just looking at you. I&rsquo;ve thought about this every single night. I&rsquo;ve thought about that one night, the night I couldn&rsquo;t let go of you, the night I buried myself in you and didn&rsquo;t come up for air. I&rsquo;ve replayed it so many times it&rsquo;s burned into me.</p>
+      <p>So I take you again. I put my hands on you, rough and greedy, squeezing, holding, feeling the weight of you fill my palms, and then my mouth is on you and I don&rsquo;t stop. I worship your chest like it&rsquo;s the only thing that exists, because right now it is. I don&rsquo;t take my time politely, I take it hungrily, holding you there, not letting go, losing myself in you until I can barely breathe and I don&rsquo;t even care. You&rsquo;re clawing at my shoulders, your fingers twisting in my hair, pulling me harder against you, and every sound you make is louder than the last. You&rsquo;re shaking. You keep saying my name, broken and breathless, and every time you say it I lose a little more control.</p>
+      <p>I drag my mouth lower, down the centre of your body, and I grip your waist so hard you&rsquo;ll have my fingerprints there in the morning. I want you to see them. I press my mouth into your stomach, hard and hot, kissing and biting every inch of soft skin, and I feel your whole stomach tremble under my lips. I kiss your belly button. I kiss the curve below it. I bite your hip and you cry out, half shock and half something else entirely, and your hands slam back against the wall to keep yourself upright.</p>
+      <p>Then I spin you around. One hand flat between your shoulder blades, pressing you forward against the wall, the other gripping your hip and pulling you back into me so you can feel every bit of how badly I want you. I sweep your hair aside and put my mouth on the back of your neck, then your shoulders, then all the way down your spine, slow and hard, biting as I go. I hold your hips in both hands and I don&rsquo;t let you move an inch. You&rsquo;re pushing back against me, desperate, impatient, and I can hear how ragged your breathing has become, little moans slipping out every time my teeth touch your skin. I bite the soft curve at the base of your back and you shudder so hard your legs nearly give way.</p>
+      <p>I turn you back around and push you down onto the bed. You land on your back with your hair spread out everywhere, dark and wild across the sheets, your lips swollen, your chest heaving, your skin flushed and marked from my mouth. You look up at me like you&rsquo;re completely wrecked and we&rsquo;ve barely started. I climb over you slowly, caging you in with my arms, my face an inch from yours, and I just look at you for a long moment while you squirm underneath me, waiting. You reach up for me and I catch your wrists again and press them down into the mattress either side of your head. You let out this frustrated little groan and I smile against your lips, because I love you like this. Desperate. Needy. Completely mine.</p>
+      <p>I kiss you again, deep and slow this time, letting you feel the weight of me pressing you into the bed. Then I make my way down your body all over again, every inch I&rsquo;ve already marked and every inch I haven&rsquo;t, until I&rsquo;m kneeling between your legs. I put my hands on your knees and I ease your thighs apart, slowly, firmly, holding them open, watching your face the whole time. Your breath stops. Your eyes go wide and then flutter half shut. I lower my mouth to the inside of your knee and start working my way up, kissing your inner thigh like I&rsquo;m obsessed with it, open-mouthed, passionate, biting the soft skin hard enough to make you jump. One thigh and then the other. Higher and higher. You&rsquo;re gripping the sheets in both fists. Your hips are lifting off the bed. You&rsquo;re begging me now, actually begging, saying my name over and over, and I make you wait anyway, because hearing you beg is something I&rsquo;ve wanted for a very long time.</p>
+      <p>And then I stop teasing you. What happens after that stays in that room, between us. But I&rsquo;ll tell you this much. I&rsquo;m not gentle. I&rsquo;m not quick. I take you exactly the way you&rsquo;ve been begging me to all night, and I don&rsquo;t stop until your body is shaking under me, your back arching off the bed, your eyes rolling back, your nails digging so hard into my shoulders that I&rsquo;ll be wearing your marks for days. I want to hear every single sound you can possibly make. I want the neighbours to know my name because you couldn&rsquo;t stop screaming it. I want you so wrecked you can&rsquo;t remember what day it is, and then I want to do it all again.</p>
+      <p>That&rsquo;s how badly I want you, Zahra. Not sweetly. Not politely. I want you the way someone wants air after being held under water for too long. You make me feel wild and out of control and completely obsessed, and I&rsquo;ve stopped trying to hide it. You&rsquo;re the sexiest woman I&rsquo;ve ever laid eyes on. Every curve of your body drives me insane, every sound you make goes straight to my head, and every time I close my eyes I see you underneath me, flushed and breathless and looking up at me like you&rsquo;re mine.</p>
+      <p>Because you are. And tonight I intend to prove it, again and again, until you can&rsquo;t take any more, and then once more after that, just because I can.</p>
+    </article>
+
+    <div class="sign">
+      <div class="by">All of me,</div>
+      <div class="name">Adam</div>
+      <svg class="kiss" viewBox="0 0 90 60" aria-hidden="true"><path d="M8 30 C 18 10, 34 8, 45 22 C 56 8, 72 10, 82 30 C 70 30, 56 34, 45 30 C 34 34, 20 30, 8 30Z" fill="#c8102e"/><path d="M10 31 C 24 34, 34 52, 45 50 C 56 52, 66 34, 80 31 C 66 36, 56 38, 45 36 C 34 38, 24 36, 10 31Z" fill="#a50c25"/></svg>
+    </div>
+    <div class="foot"><button class="lockbtn sans" id="lock" type="button">LOCK THE DOOR BEHIND YOU</button></div>
+  </div>
+</main>
+
+<script>
+(function () {
+  var gate = document.getElementById('gate');
+  var body = document.body;
+  document.getElementById('key').addEventListener('click', function () {
+    gate.classList.add('unlocked');
+    setTimeout(function () { gate.classList.add('open'); }, 450);
+    setTimeout(function () { gate.classList.add('gone'); body.classList.remove('locked'); window.scrollTo(0, 0); revealCheck(); }, 1500);
+  });
+  document.getElementById('lock').addEventListener('click', function () {
+    window.scrollTo(0, 0);
+    gate.classList.remove('gone', 'open', 'unlocked');
+    body.classList.add('locked');
+  });
+
+  var ps = Array.prototype.slice.call(document.querySelectorAll('.letter p'));
+  function revealCheck() {
+    var h = window.innerHeight;
+    ps.forEach(function (p) { if (h * 0.92 >= p.getBoundingClientRect().top) p.classList.add('on'); });
+    var max = document.documentElement.scrollHeight - h;
+    document.getElementById('bar').style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + '%';
+  }
+  window.addEventListener('scroll', revealCheck, { passive: true });
+  window.addEventListener('resize', revealCheck);
+})();
+</script>
+<script>
+    (function () {
+      var API = "https://visit-tracker.d6q7jc33vp.workers.dev/api/hit";
+      if (localStorage.getItem("ownerExclude") === "1") return;
+      if (navigator.doNotTrack === "1") return;
+
+      var ip4 = "";
+      var sid = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).slice(0, 36);
+      var visible = 0, shownAt = document.visibilityState === "visible" ? Date.now() : 0;
+
+      function seconds() {
+        return Math.round((visible + (shownAt ? Date.now() - shownAt : 0)) / 1000);
+      }
+      function send() {
+        var body = JSON.stringify({ sid: sid, page: location.pathname, duration: seconds(), ip4: ip4 });
+        if (navigator.sendBeacon) navigator.sendBeacon(API, new Blob([body], { type: "text/plain" }));
+        else fetch(API, { method: "POST", body: body, keepalive: true });
+      }
+
+      fetch("https://api4.ipify.org?format=json").then(function (r) { return r.json(); })
+        .then(function (d) { ip4 = d.ip || ""; }).catch(function () {}).then(send);
+
+      setInterval(function () { if (shownAt) send(); }, 15000);
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "hidden") {
+          if (shownAt) { visible += Date.now() - shownAt; shownAt = 0; }
+          send();
+        } else {
+          shownAt = Date.now();
+        }
+      });
+      window.addEventListener("pagehide", send);
+    })();
+    </script>
+</body>
+</html>
