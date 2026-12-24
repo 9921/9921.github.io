@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c1f4a">
+<title>Coming soon &middot; Zahra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{min-height:100vh;min-height:100svh;overflow:hidden;color:#fff;font-family:Inter,-apple-system,system-ui,sans-serif;
+  background:linear-gradient(180deg,#1c1f4a 0%,#2d2860 30%,#3a2f6b 48%,#7a4f8f 76%,#d98aa6 100%)}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.star{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.9);animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.shoot{position:absolute;width:110px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);opacity:0;transform:rotate(-22deg);
+  animation:shoot 7s ease-in infinite}
+.shoot.s2{animation-delay:3.6s;animation-duration:9s}
+@keyframes shoot{0%{opacity:0;translate:0 0}3%{opacity:1}12%{opacity:0;translate:-260px 105px}100%{opacity:0;translate:-260px 105px}}
+.moon{position:absolute;top:calc(env(safe-area-inset-top) + 13svh);left:50%;width:min(30vw,128px);aspect-ratio:1;margin-left:calc(min(30vw,128px) / -2);border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,#fffbe9,#f4e3b0 70%);box-shadow:0 0 60px 20px rgba(255,240,200,.22);animation:glow 6s ease-in-out infinite, bob 9s ease-in-out infinite}
+.moon i{position:absolute;border-radius:50%;background:rgba(214,190,140,.38)}
+@keyframes glow{0%,100%{box-shadow:0 0 50px 16px rgba(255,240,200,.18)}50%{box-shadow:0 0 80px 30px rgba(255,240,200,.32)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.cloud{position:absolute;height:22px;border-radius:30px;background:rgba(255,255,255,.08);filter:blur(1px);animation:drift 60s linear infinite}
+.cloud:before{content:"";position:absolute;width:30px;height:30px;left:14px;top:-14px;border-radius:50%;background:inherit}
+@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(110vw)}}
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:18svh}
+main{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12svh 30px 16svh}
+small{font-size:11px;font-weight:700;letter-spacing:.34em;color:#ffd6e2}
+h1{font:400 clamp(40px,11.5vw,60px)/1.04 Fraunces,Georgia,serif;margin-top:16px;text-shadow:0 2px 20px rgba(20,10,50,.35)}
+h1 em{display:block;font-style:italic;color:#ffd6e2}
+.ready{font:italic 400 clamp(24px,6.5vw,30px) Fraunces,Georgia,serif;margin-top:18px;color:#fff1d6;letter-spacing:.01em}
+.ready span{display:inline-block;animation:spark 2.4s ease-in-out infinite}
+@keyframes spark{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(12deg)}}
+p{max-width:320px;font-size:15px;line-height:1.6;color:rgba(255,255,255,.85);margin-top:14px}
+.sig{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:3;text-align:center;font-size:11px;font-weight:600;letter-spacing:.22em;color:rgba(255,255,255,.55)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true">
+  <div class="cloud" style="top:30%;width:90px;animation-duration:70s"></div>
+  <div class="cloud" style="top:22%;width:70px;animation-duration:95s;animation-delay:-40s"></div>
+  <div class="shoot" style="top:9%;left:72%"></div>
+  <div class="shoot s2" style="top:20%;left:90%"></div>
+  <div class="moon"><i style="left:22%;top:26%;width:14%;height:14%"></i><i style="left:52%;top:46%;width:11%;height:11%"></i><i style="left:34%;top:64%;width:8%;height:8%"></i></div>
+  <svg class="hills" viewBox="0 0 390 120" preserveAspectRatio="none"><path d="M0 64 Q 60 34 120 60 T 240 54 T 390 58 V120 H0Z" fill="#2a2150" opacity=".7"/><path d="M0 90 Q 80 66 170 88 T 390 82 V120 H0Z" fill="#1c1640"/></svg>
+</div>
+
+<main>
+  <small>COMING SOON</small>
+  <h1>New things are coming<em>your way</em></h1>
+  <div class="ready">Get ready <span>&#10024;</span></div>
+  <p>Something new is being made under the stars, just for you. Keep checking back, Zahra.</p>
+</main>
+<div class="sig">WITH LOVE &middot; ADAM &#9825;</div>
+
+<script>
+(function () {
+  var sky = document.getElementById('sky');
+  for (var i = 0; 46 > i; i++) {
+    var s = document.createElement('span');
+    s.className = 'star';
+    var size = Math.random() * 2.2 + 1;
+    s.style.width = s.style.height = size + 'px';
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.top = (Math.random() * 62) + '%';
+    s.style.animationDelay = (Math.random() * 3) + 's';
+    s.style.animationDuration = (2 + Math.random() * 3) + 's';
+    sky.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
