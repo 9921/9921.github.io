@@ -2,76 +2,482 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1c1f4a">
-<title>For Zahra</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0d1828">
+<meta name="robots" content="noindex, nofollow">
+<title>A window for Zahra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;1,400&family=Reenie+Beanie&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{min-height:100vh;min-height:100svh;overflow:hidden;color:#fff;font-family:Inter,-apple-system,system-ui,sans-serif;
-  background:linear-gradient(180deg,#1c1f4a 0%,#2d2860 30%,#3a2f6b 48%,#7a4f8f 76%,#d98aa6 100%)}
-.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
-.star{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.9);animation:twinkle 3s ease-in-out infinite}
-@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
-.shoot{position:absolute;width:110px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);opacity:0;transform:rotate(-22deg);
-  animation:shoot 7s ease-in infinite}
-.shoot.s2{animation-delay:3.6s;animation-duration:9s}
-@keyframes shoot{0%{opacity:0;translate:0 0}3%{opacity:1}12%{opacity:0;translate:-260px 105px}100%{opacity:0;translate:-260px 105px}}
-.moon{position:absolute;top:calc(env(safe-area-inset-top) + 13svh);left:50%;width:min(30vw,128px);aspect-ratio:1;margin-left:calc(min(30vw,128px) / -2);border-radius:50%;
-  background:radial-gradient(circle at 40% 40%,#fffbe9,#f4e3b0 70%);box-shadow:0 0 60px 20px rgba(255,240,200,.22);animation:glow 6s ease-in-out infinite, bob 9s ease-in-out infinite}
-.moon i{position:absolute;border-radius:50%;background:rgba(214,190,140,.38)}
-@keyframes glow{0%,100%{box-shadow:0 0 50px 16px rgba(255,240,200,.18)}50%{box-shadow:0 0 80px 30px rgba(255,240,200,.32)}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.cloud{position:absolute;height:22px;border-radius:30px;background:rgba(255,255,255,.08);filter:blur(1px);animation:drift 60s linear infinite}
-.cloud:before{content:"";position:absolute;width:30px;height:30px;left:14px;top:-14px;border-radius:50%;background:inherit}
-@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(110vw)}}
-.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:18svh}
-main{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12svh 30px 16svh}
-small{font-size:11px;font-weight:700;letter-spacing:.34em;color:#ffd6e2}
-h1{font:400 clamp(40px,11.5vw,60px)/1.04 Fraunces,Georgia,serif;text-shadow:0 2px 20px rgba(20,10,50,.35)}
-h1 em{display:block;font-style:italic;color:#ffd6e2}
-.ready{font:italic 400 clamp(24px,6.5vw,30px) Fraunces,Georgia,serif;margin-top:18px;color:#fff1d6;letter-spacing:.01em}
-.ready span{display:inline-block;animation:spark 2.4s ease-in-out infinite}
-@keyframes spark{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(12deg)}}
-p{max-width:320px;font-size:15px;line-height:1.6;color:rgba(255,255,255,.85);margin-top:14px}
-.sig{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:3;text-align:center;font-size:11px;font-weight:600;letter-spacing:.22em;color:rgba(255,255,255,.55)}
-@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#0d1828}
+body{font-family:'Crimson Pro','Crimson Text',Georgia,serif;color:#fff7ea;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+.ui{font-family:Inter,-apple-system,system-ui,sans-serif}
+.fill{position:absolute;inset:0}
+#app{position:fixed;inset:0;overflow:hidden}
+
+/* ---------- outside ---------- */
+.sky{background:radial-gradient(ellipse at 50% 115%,rgba(255,170,90,.32),transparent 55%),linear-gradient(180deg,#0b1424 0%,#14233b 45%,#22344f 75%,#2d3d55 100%)}
+.street{position:absolute;left:0;right:0;bottom:0;width:100%;height:56%}
+.reading .moon,.reading .street{opacity:.45}
+.moon,.street{transition:opacity 1s}
+.moon{position:absolute;top:13%;right:14%;width:min(18vw,78px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fffbe9,#f1dfb0 70%);box-shadow:0 0 50px 16px rgba(255,240,200,.16)}
+.flake{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0)}}
+.lamp{animation:hum 4s ease-in-out infinite}
+@keyframes hum{0%,100%{opacity:.16}50%{opacity:.24}}
+
+/* ---------- letter layer (behind the frost) ---------- */
+#reader{position:absolute;left:0;right:0;top:0;bottom:64px;overflow:hidden;padding:calc(env(safe-area-inset-top) + 92px) 34px 0}
+#reader.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:210px}
+#reader .wrap{max-width:560px;margin:0 auto}
+#reader .when{font:500 14px Inter,system-ui,sans-serif;color:#ffd9a6}
+#reader h1{font-weight:400;font-size:clamp(36px,10vw,48px);line-height:1.04;margin-top:6px;text-shadow:0 2px 16px rgba(0,0,0,.35)}
+#reader .body p{font-size:clamp(19px,5.2vw,21px);line-height:1.62;color:#f2e6d6;margin-top:16px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+#reader .sign{margin-top:26px;font-size:22px;color:#ffd9a6}
+#reader .sign b{display:block;font-family:'Reenie Beanie',cursive;font-weight:400;font-size:44px;line-height:1;color:#fff7ea;margin-top:4px}
+#reader.teaser .body p:nth-child(n+2),#reader.teaser .sign{display:none}
+.shade{position:absolute;left:0;right:0;top:0;bottom:64px;background:linear-gradient(180deg,rgba(10,18,32,.55),rgba(10,18,32,.45) 40%,rgba(10,18,32,.78));opacity:0;transition:opacity .9s;pointer-events:none}
+.reading .shade{opacity:1}
+
+/* ---------- frost ---------- */
+#frost{position:absolute;left:0;top:0;width:100%;touch-action:none;transition:opacity 1.1s ease}
+#frost.gone{opacity:0;pointer-events:none}
+.corners{position:absolute;left:0;right:0;top:0;bottom:64px;pointer-events:none;opacity:0;transition:opacity 1.2s;
+  background:radial-gradient(ellipse at 0% 0%,rgba(235,242,248,.7),transparent 30%),radial-gradient(ellipse at 100% 0%,rgba(235,242,248,.55),transparent 26%),radial-gradient(ellipse at 0% 100%,rgba(235,242,248,.5),transparent 28%),radial-gradient(ellipse at 100% 100%,rgba(235,242,248,.6),transparent 30%)}
+.reading .corners{opacity:1}
+#scrawl{position:absolute;left:34px;right:34px;top:calc(var(--bar) + 30px);pointer-events:none;color:rgba(16,30,50,.55);font-family:'Reenie Beanie',cursive;transition:opacity .8s}
+#scrawl .big{font-size:clamp(64px,19vw,92px);line-height:.9}
+#scrawl .small{font-size:clamp(28px,8vw,36px);line-height:1;margin-top:8px}
+.reading #scrawl,.finale-on #scrawl{opacity:0}
+
+/* ---------- window furniture ---------- */
+.frame{position:absolute;inset:0;pointer-events:none;border:14px solid #f1ece4;border-bottom:0;box-shadow:inset 0 0 0 2px #d8d0c4,inset 0 0 50px rgba(255,170,90,.16)}
+.bar{position:absolute;left:0;right:0;top:var(--bar);height:14px;background:#f1ece4;box-shadow:0 2px 0 #d8d0c4,0 -1px 0 #fff;pointer-events:none;transition:opacity .8s}
+.reading .bar,.finale-on .bar{opacity:0}
+.lights{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 0px);width:100%;height:84px;pointer-events:none}
+.lights circle{animation:tw 2.4s ease-in-out infinite}
+.lights circle:nth-child(3n){animation-delay:.8s}.lights circle:nth-child(3n+1){animation-delay:1.6s}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.45}}
+.sill{position:absolute;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#f6f1ea,#ddd4c7);box-shadow:0 -8px 20px rgba(0,0,0,.25);z-index:6}
+.mug{position:absolute;bottom:calc(40px + env(safe-area-inset-bottom));left:30px;width:38px;height:40px;border-radius:4px 4px 10px 10px;background:#b8432f;box-shadow:inset -6px 0 0 rgba(0,0,0,.12);z-index:7}
+.mug:after{content:"";position:absolute;right:-12px;top:9px;width:14px;height:17px;border:5px solid #b8432f;border-left:0;border-radius:0 10px 10px 0}
+.candle{position:absolute;bottom:calc(40px + env(safe-area-inset-bottom));right:40px;width:15px;height:44px;background:#f6efe2;border-radius:3px;z-index:7}
+.candle:before{content:"";position:absolute;left:2px;top:-21px;width:11px;height:21px;border-radius:50% 50% 45% 45%/70% 70% 30% 30%;background:radial-gradient(ellipse at 50% 75%,#fff,#ffd27a 40%,#ff9a4a 70%,transparent 80%);box-shadow:0 0 28px 12px rgba(255,170,80,.32);animation:flick 2.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes flick{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.06,.94) rotate(-2deg)}60%{transform:scale(.96,1.05) rotate(2deg)}}
+
+/* ---------- controls ---------- */
+.chip{position:absolute;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);white-space:nowrap;border:0;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.88);color:#23324a;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:8;cursor:pointer;transition:opacity .5s}
+.reading .chip,.finale-on .chip{opacity:0;pointer-events:none}
+#panes{position:absolute;left:24px;right:24px;bottom:calc(112px + env(safe-area-inset-bottom));display:flex;gap:6px;z-index:8;opacity:0;pointer-events:none;transition:opacity .8s .3s;max-width:560px;margin:0 auto}
+.reading #panes{opacity:1;pointer-events:auto}
+.pn{flex:1;min-width:0;height:54px;border-radius:5px;border:2px solid #f1ece4;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 12px Inter,system-ui,sans-serif;color:#fff7ea;cursor:pointer;background:linear-gradient(180deg,#1a2c48,#2a3d5a);padding:0}
+.pn em{font-style:normal;font-size:9.5px;opacity:.85;margin-top:2px;font-weight:500}
+.pn.now{background:linear-gradient(180deg,#3a3050,#7a5068);box-shadow:0 0 14px rgba(255,190,120,.55)}
+.pn.ice{background:linear-gradient(160deg,rgba(235,242,248,.94),rgba(200,214,226,.88));color:#4a5d72}
+.pn.gold{background:linear-gradient(160deg,#f6dc84,#c99a2e);color:#3a2a08}
+.pn.gold.ice{filter:saturate(.6) brightness(.95)}
+.pn:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.reading #reader::after{content:"";display:block;height:20px}
+.fadebot{position:absolute;left:0;right:0;bottom:64px;height:220px;background:linear-gradient(180deg,rgba(20,35,59,0),rgba(20,35,59,.92) 70%);pointer-events:none;opacity:0;transition:opacity .8s;z-index:5}
+.reading .fadebot{opacity:1}
+#toast{position:absolute;left:50%;bottom:calc(180px + env(safe-area-inset-bottom));transform:translate(-50%,10px);padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.92);color:#23324a;font:600 13px Inter,system-ui,sans-serif;opacity:0;transition:opacity .3s,transform .3s;z-index:9;white-space:nowrap;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- finale ---------- */
+#finale{position:absolute;inset:0;bottom:64px;z-index:4;opacity:0;pointer-events:none;transition:opacity 1.2s}
+.finale-on #finale{opacity:1;pointer-events:auto}
+#fw{position:absolute;inset:0;width:100%;height:100%}
+.sash{position:absolute;top:0;bottom:0;width:46%;background:linear-gradient(90deg,rgba(225,235,244,.75),rgba(200,214,226,.5));border:14px solid #f1ece4;box-shadow:0 0 30px rgba(0,0,0,.4);transition:transform 1.6s cubic-bezier(.6,.05,.25,1)}
+.sash.l{left:0;transform-origin:left}.sash.r{right:0;transform-origin:right}
+.finale-on .sash.l{transform:perspective(700px) rotateY(80deg)}
+.finale-on .sash.r{transform:perspective(700px) rotateY(-80deg)}
+.fin{position:absolute;left:0;right:0;top:34%;text-align:center;padding:0 48px}
+.fin small{display:block;font:500 15px Inter,system-ui,sans-serif;color:#ffd9a6}
+.fin h2{font-weight:400;font-size:clamp(38px,10vw,54px);line-height:1.02;margin-top:8px;text-shadow:0 0 30px rgba(255,200,140,.5)}
+.fin p{font-style:italic;font-size:20px;color:#f2e6d6;margin-top:12px}
+.btn{display:inline-block;margin-top:22px;border:0;cursor:pointer;padding:14px 22px;border-radius:999px;background:#ffd166;color:#3a2a08;font:700 15px Inter,system-ui,sans-serif;box-shadow:0 10px 26px rgba(255,209,102,.3)}
+.btn[hidden]{display:none}
+
+@media (prefers-reduced-motion: reduce){.flake,.lights circle,.candle:before,.lamp{animation:none!important}.sash,#frost,.bar{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="sky" id="sky" aria-hidden="true">
-  <div class="cloud" style="top:30%;width:90px;animation-duration:70s"></div>
-  <div class="cloud" style="top:22%;width:70px;animation-duration:95s;animation-delay:-40s"></div>
-  <div class="shoot" style="top:9%;left:72%"></div>
-  <div class="shoot s2" style="top:20%;left:90%"></div>
-  <div class="moon"><i style="left:22%;top:26%;width:14%;height:14%"></i><i style="left:52%;top:46%;width:11%;height:11%"></i><i style="left:34%;top:64%;width:8%;height:8%"></i></div>
-  <svg class="hills" viewBox="0 0 390 120" preserveAspectRatio="none"><path d="M0 64 Q 60 34 120 60 T 240 54 T 390 58 V120 H0Z" fill="#2a2150" opacity=".7"/><path d="M0 90 Q 80 66 170 88 T 390 82 V120 H0Z" fill="#1c1640"/></svg>
+<div id="app">
+  <div class="fill sky"></div>
+  <div class="moon"></div>
+  <svg class="street" viewBox="0 0 390 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 270 L0 190 L30 190 L30 150 L62 122 L94 150 L94 186 L124 186 L124 142 L158 112 L192 142 L192 182 L222 182 L222 136 L256 106 L290 136 L290 178 L320 178 L320 140 L352 112 L390 140 L390 270 Z" fill="#0a1220"/>
+    <path d="M28 151 L62 121 L96 151 M122 143 L158 111 L194 143 M220 137 L256 105 L292 137 M318 141 L352 111 L390 141" stroke="#e9eef4" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g fill="#ffb347"><rect x="48" y="160" width="12" height="14"/><rect x="70" y="160" width="12" height="14" opacity=".55"/><rect x="146" y="152" width="12" height="14"/><rect x="242" y="148" width="12" height="14" opacity=".8"/><rect x="264" y="148" width="12" height="14"/><rect x="340" y="152" width="12" height="14"/></g>
+    <rect x="200" y="190" width="3" height="80" fill="#2a3446"/><circle cx="201" cy="188" r="5" fill="#ffd28a"/><circle class="lamp" cx="201" cy="188" r="30" fill="#ffc06a"/>
+    <rect x="0" y="268" width="390" height="202" fill="#dfe6ee"/><rect x="0" y="268" width="390" height="10" fill="#c9d3de"/>
+  </svg>
+  <div class="fill" id="snow" aria-hidden="true"></div>
+
+  <div class="shade"></div>
+  <div id="reader" class="teaser" aria-live="polite"><div class="wrap">
+    <div class="when ui" id="when"></div>
+    <h1 id="title"></h1>
+    <div class="body" id="body"></div>
+    <div class="sign" id="sign"></div>
+  </div></div>
+  <div class="fadebot"></div>
+
+  <div id="finale">
+    <canvas id="fw"></canvas>
+    <div class="sash l"></div><div class="sash r"></div>
+    <div class="fin"><small class="ui">Midnight, 1 January 2027</small><h2>Happy New Year, Zahra</h2><p id="finP">The window&rsquo;s open. Your last letter is waiting.</p><button class="btn ui" id="nyBtn" type="button">Read your New Year letter</button></div>
+  </div>
+
+  <canvas id="frost" aria-hidden="true"></canvas>
+  <div class="corners"></div>
+  <div id="scrawl" aria-live="polite"><div class="big" id="scBig"></div><div class="small" id="scSmall"></div></div>
+
+  <div class="bar"></div>
+  <div class="frame"></div>
+  <svg class="lights" viewBox="0 0 390 84" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M16 18 Q 70 66 130 32 T 250 34 T 374 20" fill="none" stroke="#2c3a2a" stroke-width="2"/>
+    <g style="filter:drop-shadow(0 0 6px currentColor)">
+      <circle cx="40" cy="40" r="5" fill="#ff6b6b" color="#ff6b6b"/><circle cx="72" cy="51" r="5" fill="#ffd166" color="#ffd166"/><circle cx="104" cy="45" r="5" fill="#6bd4ff" color="#6bd4ff"/><circle cx="140" cy="30" r="5" fill="#ff9ff3" color="#ff9ff3"/><circle cx="176" cy="28" r="5" fill="#7dff9b" color="#7dff9b"/><circle cx="212" cy="38" r="5" fill="#ffd166" color="#ffd166"/><circle cx="248" cy="35" r="5" fill="#ff6b6b" color="#ff6b6b"/><circle cx="284" cy="26" r="5" fill="#6bd4ff" color="#6bd4ff"/><circle cx="320" cy="24" r="5" fill="#ff9ff3" color="#ff9ff3"/><circle cx="352" cy="22" r="5" fill="#7dff9b" color="#7dff9b"/>
+    </g>
+  </svg>
+
+  <div id="panes" role="tablist" aria-label="Days"></div>
+  <button class="chip" id="chip" type="button">Wipe the glass with your finger</button>
+  <div id="toast" role="status"></div>
+  <div class="sill"></div><div class="mug"></div><div class="candle"></div>
 </div>
 
-<main>
-  <h1>New things are coming<em>your way</em></h1>
-  <div class="ready">Get ready <span>&#10024;</span></div>
-  <p>Something new is being made under the stars, just for you. Keep checking back, Zahra.</p>
-</main>
-<div class="sig">WITH LOVE &middot; ADAM &#9825;</div>
+<!-- ===== Letters. Each one unlocks at midnight UK time on its date. ===== -->
+<div id="letters" hidden>
+<article data-day="2026-12-26" data-title="Day two, Zahra"><div class="text">
+<p>The streets are quiet, the lights are still up, and all I can think about is you on the other side of this glass.</p>
+<p>It&rsquo;s Boxing Day, which has always felt like the strangest day of the year to me. Everything is slower. Nobody really knows what time it is or what day of the week it is. The fridge is full of leftovers that somehow taste better cold than they did hot yesterday. People are half asleep on sofas, half watching films they&rsquo;ve seen ten times already. The whole country feels like it&rsquo;s holding its breath, waiting for the new year to arrive.</p>
+<p>And in all that quiet, the thing that keeps coming back to me is you.</p>
+<p>I hope yesterday was good to you. I hope you ate far too much, laughed at something silly, opened something that made you smile and got to sit still for a while with the people you love. I thought about you all day. Every time something happened, a song came on or someone said something funny, there was a little voice in my head that went, I wish I could tell Zahra about this. That voice never really goes quiet. It&rsquo;s been there for four years now. I don&rsquo;t think it knows how to stop.</p>
+<p>I wanted to make you something different this year. Not one big letter that you read once and close. Something that keeps arriving, a little bit every day, so that every morning between now and New Year, there&rsquo;s something waiting for you that says I&rsquo;m thinking about you. Because I am. Every single day. This is just my way of letting you see it.</p>
+<p>So here&rsquo;s today&rsquo;s.</p>
+<p>I keep picturing you right now, wherever you are. Probably wrapped in a blanket, phone in your hand, half watching something and half scrolling. Maybe with a coffee, because let&rsquo;s be honest, there&rsquo;s always a coffee. I&rsquo;ve never met anyone who loves a coffee run the way you do. You make it into an occasion. The cute café, the perfect drink, the photo of it held up against the window or the sky. I used to tease you about it, but I secretly love it, because it&rsquo;s such a you thing. You find the small beautiful moments in an ordinary day and you stop and actually notice them. Most people rush past those moments. You don&rsquo;t.</p>
+<p>That&rsquo;s one of the things I love most about you, if I&rsquo;m honest. You notice things. You notice how a place feels. You notice what someone&rsquo;s wearing, whether a room has nice light, whether a drink looks as good as it tastes. You notice when people are sad. You have this way of seeing the world that makes it look a little bit softer and prettier than it really is, and when I&rsquo;m around you, I start seeing it that way too.</p>
+<p>I&rsquo;ve been thinking a lot about this year. It&rsquo;s been a big one. It&rsquo;s had some really beautiful moments and it&rsquo;s had some really hard ones, and I won&rsquo;t pretend it&rsquo;s all been easy, because you and I both know it hasn&rsquo;t. There were days this year when things felt heavy, days when we didn&rsquo;t know what was going to happen, days when we were far apart in more ways than one. I&rsquo;m not going to go through all of it here, because this isn&rsquo;t that kind of letter. But I do want to say one thing about it.</p>
+<p>Through all of it, the good parts and the hard parts, I never stopped caring about you. Not for one day. Even when things were quiet between us. Even when I didn&rsquo;t know what to say or whether I should say anything at all. You were still the first person I thought about when something good happened, and the person I wished I could talk to when something went wrong. That never changed. I don&rsquo;t think it ever will.</p>
+<p>There&rsquo;s something about the end of a year that makes you take stock. You look back at the last twelve months and you ask yourself what actually mattered. What you&rsquo;d keep and what you&rsquo;d let go of. And every time I do that, the answer comes back the same. You mattered. You matter. Out of everything this year has been, you&rsquo;re the part I&rsquo;d never want to lose.</p>
+<p>I&rsquo;ve been looking at the pictures you sent me from your trip, again. Texas and Miami. The cowboy hat on that wooden bridge. You flicking your hair in front of the whole Houston skyline like you owned the place. The beach at sunset in that blue jumper. The boat, the palm trees, the little café with all the plants. And all that food. Honestly, Zahra, I don&rsquo;t think I&rsquo;ve ever seen someone eat that well on a holiday.</p>
+<p>But what I noticed most, flicking through them, wasn&rsquo;t the places. It was you. You looked so happy. Relaxed in a way I hadn&rsquo;t seen for a while. Free. And I sat there smiling at my phone like an idiot, because seeing you happy does something to me that I can&rsquo;t really explain. It&rsquo;s like my whole chest gets lighter. Whatever else is going on, if you&rsquo;re okay, I&rsquo;m okay.</p>
+<p>I want more of that for you. More days where you feel like that. More trips, more sunsets, more cute cafés and long walks and moments where you forget about everything else for a while. You deserve so many more of those days than you&rsquo;ve had this year.</p>
+<p>I know the last couple of weeks have been tough. The interview didn&rsquo;t go the way you wanted, and I know how much that stung, even if you tried to brush it off. I meant every word I said about it, and I&rsquo;ll keep saying it until you believe me. That result doesn&rsquo;t say anything about how good you are. You walked into that room after two years, scared and nervous, and you did it anyway. That&rsquo;s who you are. You show up even when it&rsquo;s hard. And one day soon, someone is going to look at you across a table and realise they&rsquo;d be lucky to have you. I can&rsquo;t wait for that day. I&rsquo;ll be the one cheering the loudest.</p>
+<p>I chose a window for this, by the way, and I want to tell you why. A window is the thing you stand at when you&rsquo;re waiting for someone. It&rsquo;s where you look out at the world on a cold night, with a warm drink in your hands, and think about the people you love who aren&rsquo;t in the room. That&rsquo;s what this week feels like to me. Me on one side of the glass, you on the other, and every day a little bit of frost cleared away so I can see you better. By the end of the week, I want the glass to be completely clear.</p>
+<p>Boxing Day always makes me think about what comes next. Christmas is over, the presents are opened, the big day has passed, and suddenly there&rsquo;s this little gap before the year turns over. Seven days of nothing much. And I&rsquo;ve always thought those seven days are a bit magic, actually. Because nobody expects anything from you. You&rsquo;re allowed to just be. To rest. To sleep in. To eat chocolate for breakfast. To sit with your thoughts and work out what you want from the year ahead.</p>
+<p>And when you do sit and think about the year ahead, I hope you think big. I hope you let yourself want things. A new job that finally sees how good you are. More travelling. More time doing the things you love and less time worrying about everything else. I hope 2027 is the year things start going your way, properly, one after another, until you can hardly believe how lucky you are. Whatever you decide you want, I&rsquo;ll be behind you all the way.</p>
+<p>So that&rsquo;s my wish for you this week. Rest. Properly. Be gentle with yourself. Don&rsquo;t spend these days worrying about everything that went wrong this year. Spend them remembering that you made it through. Every hard day, every bad week, every moment where it felt like too much. You made it through all of it, and you&rsquo;re still here, still you, still kind and funny and beautiful. That&rsquo;s something to be proud of.</p>
+<p>And while you&rsquo;re resting, I&rsquo;ll be here, sending you a little bit of this every day.</p>
+<p>I want to tell you something I don&rsquo;t think I say enough. You make me better. You really do. When I&rsquo;m around you, I want to be the best version of myself. I want to work harder, be kinder, be more patient, be more thoughtful. You&rsquo;ve never asked me to change anything about myself, but just by being who you are, you make me want to grow. I don&rsquo;t think people realise how rare that is, to have someone in your life who makes you want to be better without ever saying a word about it.</p>
+<p>I also want you to know that I see how much you carry. You&rsquo;re always looking after other people. Your family, your friends, everyone around you. You worry about everyone else before you worry about yourself. You put on a brave face even when you&rsquo;re tired or upset, because you don&rsquo;t want anyone else to worry. I see it, Zahra. And I want you to know that you don&rsquo;t always have to be the strong one. You&rsquo;re allowed to be looked after too. You&rsquo;re allowed to let someone else carry some of it for a while.</p>
+<p>I&rsquo;ll never be too busy for you. Whatever&rsquo;s going on, if you need me, I&rsquo;m there. That&rsquo;s not something I&rsquo;m saying because it&rsquo;s Christmas and it sounds nice. It&rsquo;s just true. It&rsquo;s been true for four years and it&rsquo;s still true now.</p>
+<p>Four years. When I write that down, it doesn&rsquo;t seem possible. Four years of knowing you, of learning you, of watching you grow into this incredible woman. I&rsquo;ve seen you at your best and at your lowest, and I&rsquo;ve loved every version of you. The silly one who laughs at her own jokes before she&rsquo;s even finished telling them. The serious one who goes quiet when she&rsquo;s thinking something through. The tired one who gets grumpy when she&rsquo;s hungry. The dressed-up one who walks into a room and makes everyone turn around. The sleepy one first thing in the morning. All of them. Every single one.</p>
+<p>People talk about love like it&rsquo;s one big feeling. But I think it&rsquo;s actually made of thousands of tiny ones. The way you say my name. The way you look when you&rsquo;re concentrating. The voice notes. The way you get excited about small things. The way you always have to send me a picture of your food before you eat it. The way you hold your coffee with both hands when it&rsquo;s cold. None of those things are big on their own. But put together, they&rsquo;re everything.</p>
+<p>So this is what I&rsquo;m doing this week. Every day, I&rsquo;m going to remind you of some of those tiny things. Some memories. Some hopes. Some things I&rsquo;ve never told you. Some things I&rsquo;ve told you a hundred times and will keep telling you anyway. And on New Year&rsquo;s Eve, when the clock gets close to midnight, I&rsquo;m going to have one last thing waiting for you. You&rsquo;ll have to wait and see what it is.</p>
+<p>For now, here&rsquo;s what I want you to do today. Put your phone down for a little while after you read this. Go and do something that makes you feel good. Have a long shower, put a face mask on, eat whatever you want, watch a film you love. Treat yourself like someone you love would treat you. Because someone does.</p>
+<p>And tonight, before you go to sleep, look out of your window for a second. Look at the lights, or the stars, or whatever&rsquo;s out there. And know that somewhere, I&rsquo;m doing the same thing, thinking about you.</p>
+<p>Tomorrow, the frost will clear on the next window. I&rsquo;ve got a lot more to tell you.</p>
+<p>Until then, sleep well, eat too much chocolate, and remember that you are so, so loved.</p>
+</div><div class="signoff">Always,<b>Adam &#9825;</b></div></article>
+
+<article data-day="2026-12-27" data-title="Day three, Zahra"><div class="text">
+<p>Good morning, sleepyhead.</p>
+<p>I know you. You&rsquo;re probably reading this in bed, still half asleep, hair everywhere, squinting at your phone with one eye open. That&rsquo;s okay. Stay there. This one&rsquo;s best read under a blanket anyway.</p>
+<p>Today I want to tell you about the little things.</p>
+<p>Yesterday I said that love isn&rsquo;t really one big feeling, that it&rsquo;s actually made of thousands of tiny ones. I meant it. And I realised that I don&rsquo;t think I&rsquo;ve ever actually told you what those tiny things are. I&rsquo;ve told you I love you more times than I can count. But I&rsquo;ve never really told you why, not properly, not in detail. So today, that&rsquo;s what this letter is. A list of small things about you that I love. Some silly, some serious, all true.</p>
+<p>I love the way you laugh. Not your polite laugh, the one you do when someone says something that isn&rsquo;t funny. Your real laugh. The one that sneaks up on you and takes over your whole face, where your eyes close and you can&rsquo;t breathe properly and you have to hold onto something. I&rsquo;d do almost anything to hear that laugh. It&rsquo;s my favourite sound in the world, honestly. I&rsquo;ve been known to say some very stupid things on purpose just to get it.</p>
+<p>I love your smile. Especially that little half smile you do when you&rsquo;re trying not to smile. When you&rsquo;re pretending to be annoyed with me but you can&rsquo;t quite keep a straight face. You think you hide it well. You don&rsquo;t. I always see it.</p>
+<p>I love how you look in red. I&rsquo;ll just say that one and move on, because if I go into detail we&rsquo;ll be here all day.</p>
+<p>I love that you take your outfits seriously. You always look put together, even on a lazy day. The buttons, the gold watch, the little bag that goes everywhere with you, the way you match everything without seeming to try. Every picture you send me, I end up looking at for far too long. You have this effortless style that most people spend years trying to get. You just have it.</p>
+<p>I love how you get excited about food. The way your face changes when something good arrives at the table. The way you have to photograph it from three different angles before anyone&rsquo;s allowed to touch it. The way you&rsquo;ll talk about a meal you had weeks ago like it changed your life. Your trip pictures were about fifty percent you looking beautiful and fifty percent food, and honestly, I loved both halves.</p>
+<p>I love that you&rsquo;re a coffee girl. The cute cafés, the fancy drinks, the tiramisu lattes with the little biscuit on top. I love that you have opinions about it. I love that you&rsquo;ll go out of your way to find the perfect spot. One day I want to go on a proper coffee crawl with you, every café in a city, one after another, until we&rsquo;re both completely buzzing and can&rsquo;t sit still.</p>
+<p>I love how kind you are. Not in a showy way. In a quiet, real way. The way you check on people. The way you remember things that matter to them. The way you&rsquo;d give someone the last of whatever you have without thinking twice. You have a good heart, Zahra. A really good one. And it&rsquo;s rarer than you know.</p>
+<p>I love how hard you work. I&rsquo;ve watched you push through long days and stressful weeks and still come home and look after everyone else. You don&rsquo;t complain nearly as much as you&rsquo;d be entitled to. You just get on with it. I really admire that about you.</p>
+<p>I love your stubbornness, even when it drives me mad. When you&rsquo;ve decided something, that&rsquo;s it. There&rsquo;s no changing your mind. It can be frustrating when we disagree, I won&rsquo;t lie. But it also means that when you care about something, you really care. You commit. You don&rsquo;t give up on things easily. That&rsquo;s a strength, even if it doesn&rsquo;t always feel like one.</p>
+<p>I love the way you say my name when you&rsquo;re being sweet. And the way you say it when you&rsquo;re annoyed with me. They&rsquo;re completely different and I know exactly which one is coming the second you start.</p>
+<p>I love your voice notes. The long ones where you start telling me one thing and somehow end up on a completely different story. The ones where you&rsquo;re laughing so much I can barely understand you. The sleepy ones at night. I&rsquo;ve kept more of them than you&rsquo;d probably think.</p>
+<p>I love that you were born in Lahore, in the middle of August, in the summer heat. It suits you somehow. There&rsquo;s a warmth in you that I think comes from there. A brightness. You carry it everywhere you go.</p>
+<p>I love how you look at the world. I said this yesterday, but I want to say it again because it&rsquo;s one of the biggest things. You notice beauty in places other people walk straight past. A nice wall, a pretty light, a sky at sunset, a little café with plants hanging from the ceiling. You stop and look. You take a picture. You make the moment matter. I&rsquo;ve started doing it too, without even realising. I&rsquo;ll see something beautiful and my first thought is, Zahra would love this.</p>
+<p>I love that you&rsquo;ll try anything once. A shooting range. Korean BBQ where you cook it yourself. A boat across Miami. A cowboy hat in Texas. You don&rsquo;t sit on the sidelines of your own life. You go and do things, even the ones that are a little bit scary, and you come back with the best stories and the best pictures. I love that adventurous side of you so much.</p>
+<p>I love your good morning messages. The ones that arrive before I&rsquo;m properly awake, and the good night ones that make me smile before I fall asleep. They&rsquo;re such small things, a few words on a screen, but they make my whole day start and end better. I don&rsquo;t think you know how much I look forward to them.</p>
+<p>I love the way you light up when you talk about something you care about. Your voice changes. You talk faster. You start using your hands. You could be talking about a café, a film, a dress, a plan, anything, and I&rsquo;ll just sit there watching you, not even really listening to the words, just happy that you&rsquo;re happy.</p>
+<p>I love your sunglasses collection, honestly. The little oval ones on the boat. The big black ones in Miami. Somehow you pull off every single pair. Most people find one style that suits them. You make all of them look like they were made for you.</p>
+<p>I love how brave you are. I don&rsquo;t think you see yourself as brave, but you are. You&rsquo;ve been through a lot this year. Things that would have knocked most people down. And you&rsquo;re still standing. Still going to work, still showing up for people, still applying for things that scare you, still travelling and laughing and trying. That takes so much courage. More than you give yourself credit for.</p>
+<p>I love that you&rsquo;re a bit dramatic sometimes. Okay, more than a bit. The way a small thing can become a whole story. The facial expressions. The sighs. Honestly, it&rsquo;s one of the most entertaining things about you, and I wouldn&rsquo;t change it for anything.</p>
+<p>I love how you look first thing in the morning, before you&rsquo;ve done anything. No makeup, hair a mess, eyes still sleepy. People think you look best when you&rsquo;re dressed up and ready to go out, and you do look stunning then. But there&rsquo;s something about you in the morning that gets me every single time. It&rsquo;s the real you. The soft, unguarded you. That&rsquo;s the version I fell in love with.</p>
+<p>I love the way you hold my hand. I love the way you lean on me when you&rsquo;re tired. I love the way you fall asleep mid-conversation and then deny it completely.</p>
+<p>I love how much you love your family. Even when things are complicated. Even when it&rsquo;s hard. You&rsquo;d do anything for them, and that loyalty is one of the most beautiful things about you.</p>
+<p>I love that you&rsquo;re clever. Really clever. Quick, sharp, good at reading people and situations. You see through nonsense straight away. You&rsquo;d make an incredible leader one day, and I genuinely believe you will be one.</p>
+<p>I love the way you dance when you think nobody&rsquo;s watching. Badly. Very badly. And with total commitment.</p>
+<p>I love that you still get butterflies about things. New places, new experiences, big moments. You haven&rsquo;t lost that sense of wonder that most people lose as they get older. I hope you never do.</p>
+<p>I love that after four years, you still surprise me. I thought I knew everything about you by now, and then you&rsquo;ll say something or do something and I&rsquo;ll realise there&rsquo;s still so much more to learn. I don&rsquo;t think I&rsquo;ll ever get to the end of you. And I don&rsquo;t want to.</p>
+<p>I love how patient you are with me. I know I&rsquo;m not always easy. I overthink, I get things wrong, I say the wrong thing at the wrong time. And somehow you still give me another chance, still hear me out, still see the best in me even when I&rsquo;m not showing it. That patience means more to me than I&rsquo;ve ever managed to say.</p>
+<p>I love your strength and I love your softness. I love that you can be both at the same time. Tough when you need to be, gentle when it counts.</p>
+<p>I love how you make ordinary days feel special. A walk, a drive, a cheap meal, a coffee, a film on the sofa. With you, none of those things ever feel ordinary. Everything feels a little bit brighter.</p>
+<p>And I love who I am when I&rsquo;m with you. I&rsquo;m calmer. Happier. More patient. More myself. You bring out a side of me that I don&rsquo;t think anyone else has ever seen.</p>
+<p>That&rsquo;s quite a long list, and honestly, I could keep going. I could write a whole letter like this every day for a year and I still wouldn&rsquo;t run out. But I&rsquo;ll stop here for today, because I want you to actually read it rather than scroll to the bottom.</p>
+<p>The reason I wanted to write all of this down is because I think, sometimes, when life gets hard, we forget the good things about ourselves. We get so caught up in what&rsquo;s going wrong that we stop seeing what&rsquo;s going right. And I know this year has had a lot of hard days for you. Days when you probably didn&rsquo;t feel very special or very loved. Days when you were tired or sad or disappointed or stressed.</p>
+<p>So I want this letter to be something you can come back to on those days. When you&rsquo;re feeling low, or doubting yourself, or wondering if you&rsquo;re good enough, I want you to open this window, wipe away the frost, and read this list. And remember that someone sees all of these things in you. Every single one. And loves you for all of them.</p>
+<p>Because you are so much more than your hardest days, Zahra. You&rsquo;re all of this. The laugh, the kindness, the style, the stubbornness, the bravery, the softness, the coffee obsession, the terrible dancing. All of it. And all of it is wonderful.</p>
+<p>Today, I want you to do something small that makes you happy. Something from this list, maybe. Go and get a really good coffee. Wear something red. Dance badly in your room. Take a picture of something beautiful. Laugh at something stupid until you can&rsquo;t breathe. Whatever it is, do it for you.</p>
+<p>And tonight, the frost will start to form on tomorrow&rsquo;s window. There&rsquo;s another letter waiting behind it, and tomorrow&rsquo;s is about something I&rsquo;ve been wanting to tell you for a long time.</p>
+<p>Until then, know that you&rsquo;re loved. Not in a vague, general way. In a very specific, very detailed, &ldquo;I know exactly how you take your coffee and which laugh is your real one&rdquo; kind of way.</p>
+<p>That&rsquo;s the kind of love you deserve. And it&rsquo;s the kind I have for you.</p>
+</div><div class="signoff">Always yours,<b>Adam &#9825;</b></div></article>
+</div>
 
 <script>
 (function () {
-  var sky = document.getElementById('sky');
-  for (var i = 0; 46 > i; i++) {
-    var s = document.createElement('span');
-    s.className = 'star';
-    var size = Math.random() * 2.2 + 1;
-    s.style.width = s.style.height = size + 'px';
-    s.style.left = (Math.random() * 100) + '%';
-    s.style.top = (Math.random() * 62) + '%';
-    s.style.animationDelay = (Math.random() * 3) + 's';
-    s.style.animationDuration = (2 + Math.random() * 3) + 's';
-    sky.appendChild(s);
+  /* ---------- days ---------- */
+  var DAYS = [
+    { key: '2026-12-25', pane: '25', name: 'Christmas Day', when: 'Friday, Christmas Day' },
+    { key: '2026-12-26', pane: '26', name: 'Boxing Day', when: 'Saturday, Boxing Day' },
+    { key: '2026-12-27', pane: '27', name: '27 Dec', when: 'Sunday, 27 December' },
+    { key: '2026-12-28', pane: '28', name: '28 Dec', when: 'Monday, 28 December' },
+    { key: '2026-12-29', pane: '29', name: '29 Dec', when: 'Tuesday, 29 December' },
+    { key: '2026-12-30', pane: '30', name: '30 Dec', when: 'Wednesday, 30 December' },
+    { key: '2026-12-31', pane: '31', name: 'New Year\u2019s Eve', when: 'Thursday, New Year\u2019s Eve' },
+    { key: '2027-01-01', pane: '1 Jan', name: '2027', when: 'Friday, 1 January 2027', gold: true }
+  ];
+  DAYS.forEach(function (d) {
+    var p = d.key.split('-');
+    d.at = Date.UTC(+p[0], +p[1] - 1, +p[2], 0, 0, 0);   /* UK midnight (GMT in winter) */
+    d.el = document.querySelector('#letters article[data-day="' + d.key + '"]');
+  });
+  var NEW_YEAR = DAYS[DAYS.length - 1].at;
+
+  /* time, with ?t=2026-12-31T23:59:50Z for testing */
+  var offset = 0;
+  try { var q = new URLSearchParams(location.search).get('t'); if (q) offset = Date.parse(q) - Date.now(); } catch (e) {}
+  function now() { return Date.now() + offset; }
+  function unlocked(d) { return now() >= d.at; }
+  function hasLetter(d) { return !!d.el; }
+
+  var app = document.getElementById('app');
+  var reader = document.getElementById('reader');
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- snow ---------- */
+  var snow = $('snow');
+  for (var i = 0; 38 > i; i++) {
+    var f = document.createElement('i');
+    f.className = 'flake';
+    var s = 1.5 + Math.random() * 2.5;
+    f.style.width = f.style.height = s + 'px';
+    f.style.left = (Math.random() * 100) + '%';
+    f.style.setProperty('--dx', ((Math.random() - .5) * 60) + 'px');
+    f.style.animationDuration = (9 + Math.random() * 10) + 's';
+    f.style.animationDelay = (-Math.random() * 18) + 's';
+    f.style.opacity = (.4 + Math.random() * .5).toFixed(2);
+    snow.appendChild(f);
   }
+
+  /* ---------- letter rendering ---------- */
+  var current = null;
+  function show(d, teaser) {
+    current = d;
+    $('when').textContent = d.when;
+    $('title').textContent = d.el ? d.el.getAttribute('data-title') : d.name;
+    $('body').innerHTML = d.el ? d.el.querySelector('.text').innerHTML : '';
+    $('sign').innerHTML = d.el ? d.el.querySelector('.signoff').innerHTML : '';
+    reader.classList.toggle('teaser', !!teaser);
+    reader.scrollTop = 0;
+    paintPanes();
+  }
+
+  /* ---------- panes ---------- */
+  var panes = $('panes');
+  function fmt(ms, full) {
+    var t = Math.max(0, Math.floor(ms / 1000));
+    var h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+    if (full) return (h > 9 ? h : '0' + h) + ':' + (m > 9 ? m : '0' + m) + ':' + (s > 9 ? s : '0' + s);
+    if (h >= 24) return Math.floor(h / 24) + 'd ' + (h % 24) + 'h';
+    if (h >= 1) return h + 'h ' + m + 'm';
+    return m + 'm ' + s + 's';
+  }
+  function paintPanes() {
+    panes.innerHTML = '';
+    var next = DAYS.filter(function (d) { return !unlocked(d); })[0];
+    DAYS.forEach(function (d) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pn' + (d.gold ? ' gold' : '') + (!unlocked(d) ? ' ice' : '') + (current === d ? ' now' : '');
+      var label = unlocked(d) ? (current === d ? 'reading' : (hasLetter(d) ? 'open' : 'soon')) : (d === next ? fmt(d.at - now()).split(' ')[0] : '');
+      b.textContent = d.pane.replace('1 Jan', '1\u00a0Jan');
+      if (label) { var em = document.createElement('em'); em.textContent = label; b.appendChild(em); }
+      b.setAttribute('aria-label', d.name + (unlocked(d) ? '' : ', locked'));
+      b.addEventListener('click', function () { pick(d); });
+      panes.appendChild(b);
+    });
+  }
+  function pick(d) {
+    if (!unlocked(d)) { toast(d.name + ' opens in ' + fmt(d.at - now())); return; }
+    if (d.gold && now() >= NEW_YEAR && !hasLetter(d)) { toast('Your New Year letter is on its way \u2661'); return; }
+    if (!hasLetter(d)) { toast(d.name + '\u2019s letter is on its way \u2661'); return; }
+    show(d, false);
+  }
+  var tt;
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('on'); }, 2400); }
+
+  /* ---------- frost ---------- */
+  var cv = $('frost'), cx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W, H, wiped = false;
+  function sizeFrost() {
+    W = app.clientWidth; H = app.clientHeight - 64;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.height = H + 'px';
+    document.documentElement.style.setProperty('--bar', Math.round(H * 0.6) + 'px');
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    paintFrost();
+  }
+  function paintFrost() {
+    cx.globalCompositeOperation = 'source-over';
+    cx.clearRect(0, 0, W, H);
+    cx.fillStyle = 'rgba(205,219,232,0.74)';
+    cx.fillRect(0, 0, W, H);
+    [[0, 0], [W, 0], [0, H], [W, H]].forEach(function (c) {
+      var g = cx.createRadialGradient(c[0], c[1], 0, c[0], c[1], Math.max(W, H) * .55);
+      g.addColorStop(0, 'rgba(255,255,255,.5)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    });
+    var n = Math.floor(W * H / 22);
+    for (var k = 0; n > k; k++) {
+      cx.fillStyle = Math.random() > .3 ? 'rgba(255,255,255,' + (Math.random() * .35).toFixed(2) + ')' : 'rgba(60,80,100,' + (Math.random() * .08).toFixed(2) + ')';
+      var r = Math.random() * 1.8;
+      cx.fillRect(Math.random() * W, Math.random() * H, r, r);
+    }
+    /* ferns from the edges */
+    cx.strokeStyle = 'rgba(255,255,255,.28)'; cx.lineWidth = 1;
+    for (var j = 0; 26 > j; j++) {
+      var edge = Math.floor(Math.random() * 4), x = edge === 1 ? W : (edge === 0 ? 0 : Math.random() * W), y = edge === 2 ? H : (edge === 3 ? 0 : Math.random() * H);
+      fern(x, y, Math.atan2(H / 2 - y, W / 2 - x) + (Math.random() - .5), 60 + Math.random() * 90, 3);
+    }
+    cx.globalCompositeOperation = 'destination-out';
+  }
+  function fern(x, y, a, len, depth) {
+    if (depth === 0 || 6 > len) return;
+    var x2 = x + Math.cos(a) * len, y2 = y + Math.sin(a) * len;
+    cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x2, y2); cx.stroke();
+    for (var t = .3; 1 > t; t += .22) {
+      var px = x + (x2 - x) * t, py = y + (y2 - y) * t;
+      fern(px, py, a + .7, len * .35, depth - 1);
+      fern(px, py, a - .7, len * .35, depth - 1);
+    }
+  }
+  function dab(x, y) {
+    var r = 32;
+    var g = cx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.6, 'rgba(0,0,0,.85)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill();
+  }
+  var last = null, down = false;
+  function pos(e) { var b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
+  cv.addEventListener('pointerdown', function (e) { if (wiped) return; down = true; last = pos(e); dab(last[0], last[1]); cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', function (e) {
+    if (!down) return;
+    var p = pos(e), dx = p[0] - last[0], dy = p[1] - last[1], dist = Math.sqrt(dx * dx + dy * dy), steps = Math.ceil(dist / 6);
+    for (var k = 1; steps >= k; k++) dab(last[0] + dx * k / steps, last[1] + dy * k / steps);
+    last = p;
+  });
+  function up() { if (!down) return; down = false; check(); }
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  function check() {
+    var bar = Math.round(H * 0.6);
+    var img = cx.getImageData(0, 0, cv.width, Math.round(bar * dpr)).data, step = 24 * 4, clear = 0, total = 0;
+    for (var k = 3; img.length > k; k += step) { total++; if (90 > img[k]) clear++; }
+    if (clear / total > .4) reveal();
+  }
+  function reveal() {
+    if (wiped) return; wiped = true;
+    cv.classList.add('gone');
+    app.classList.add('reading');
+    reader.classList.remove('teaser');
+    reader.classList.add('scroll');
+    paintPanes();
+    try { localStorage.setItem('zw-wiped', current ? current.key : ''); } catch (e) {}
+  }
+  $('chip').addEventListener('click', reveal);
+
+  /* ---------- scrawl in the lower pane ---------- */
+  function scrawl() {
+    var t = now(), next = DAYS.filter(function (d) { return !unlocked(d); })[0];
+    if (!next) { $('scBig').textContent = ''; $('scSmall').textContent = ''; return; }
+    if (next.gold) {
+      var left = next.at - t;
+      $('scBig').textContent = 86400000 > left ? fmt(left, true) : '2027';
+      $('scSmall').textContent = 86400000 > left ? 'until 2027 \u2661' : 'in ' + fmt(left) + ' \u2661';
+    } else {
+      $('scBig').textContent = next.pane + ' Dec';
+      $('scSmall').textContent = 'opens in ' + fmt(next.at - t) + ' \u2661';
+    }
+  }
+
+  /* ---------- finale ---------- */
+  var fwOn = false;
+  function finale() {
+    if (app.classList.contains('finale-on')) return;
+    app.classList.add('finale-on');
+    cv.classList.add('gone');
+    var ny = DAYS[DAYS.length - 1];
+    if (!hasLetter(ny)) { $('nyBtn').hidden = true; $('finP').textContent = 'Your New Year letter is on its way. Happy 2027, my love.'; }
+    startFireworks();
+  }
+  $('nyBtn').addEventListener('click', function () {
+    app.classList.remove('finale-on');
+    show(DAYS[DAYS.length - 1], false);
+    wiped = true; app.classList.add('reading'); reader.classList.add('scroll');
+  });
+  function startFireworks() {
+    if (fwOn) return; fwOn = true;
+    var c = $('fw'), g = c.getContext('2d'), parts = [], w, h;
+    function rs() { w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    rs(); window.addEventListener('resize', rs);
+    var cols = ['#ffd166', '#ff7aa2', '#7fd8ff', '#b388ff', '#7dff9b', '#ffffff'];
+    function burst() {
+      var x = w * (.15 + Math.random() * .7), y = h * (.12 + Math.random() * .35), col = cols[Math.floor(Math.random() * cols.length)];
+      for (var k = 0; 70 > k; k++) { var a = Math.PI * 2 * k / 70, sp = 1.5 + Math.random() * 3.2; parts.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, col: col }); }
+    }
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var tick = 0;
+    (function loop() {
+      g.globalCompositeOperation = 'source-over';
+      g.fillStyle = 'rgba(7,13,26,.22)'; g.fillRect(0, 0, w, h);
+      g.globalCompositeOperation = 'lighter';
+      if (tick % (reduce ? 120 : 34) === 0) burst();
+      tick++;
+      for (var k = parts.length - 1; k >= 0; k--) {
+        var p = parts[k]; p.x += p.vx; p.y += p.vy; p.vy += .04; p.vx *= .985; p.vy *= .985; p.life -= .012;
+        if (0 >= p.life) { parts.splice(k, 1); continue; }
+        g.globalAlpha = p.life; g.fillStyle = p.col; g.beginPath(); g.arc(p.x, p.y, 2.2, 0, Math.PI * 2); g.fill();
+      }
+      g.globalAlpha = 1;
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ---------- start ---------- */
+  function today() {
+    var open = DAYS.filter(function (d) { return unlocked(d) && hasLetter(d); });
+    return open[open.length - 1] || DAYS[1];
+  }
+  sizeFrost();
+  window.addEventListener('resize', function () { if (!wiped) sizeFrost(); });
+  if (now() >= NEW_YEAR) { show(today(), true); finale(); }
+  else { show(today(), true); }
+  scrawl();
+
+  var lastDayCount = DAYS.filter(unlocked).length;
+  setInterval(function () {
+    scrawl();
+    if (now() >= NEW_YEAR) { finale(); return; }
+    var count = DAYS.filter(unlocked).length;
+    if (count !== lastDayCount) { lastDayCount = count; paintPanes(); toast('A new window just cleared \u2661'); }
+    else if (app.classList.contains('reading') && new Date(now()).getSeconds() === 0) paintPanes();
+  }, 1000);
 })();
 </script>
 </body>
