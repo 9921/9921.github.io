@@ -2,157 +2,88 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#0d1828">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a3348">
 <meta name="robots" content="noindex, nofollow">
-<title>A window for Zahra</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;1,400&family=Reenie+Beanie&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<title>For Zahra</title>
 <style>
+@font-face{font-family:Outfit;font-weight:400;font-display:swap;src:url(outfit-400.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url(outfit-500.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-weight:600;font-display:swap;src:url(outfit-600.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fredoka-500.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fredoka-600.woff2) format('woff2')}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#0d1828}
-body{font-family:'Crimson Pro','Crimson Text',Georgia,serif;color:#fff7ea;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
-.ui{font-family:Inter,-apple-system,system-ui,sans-serif}
-.fill{position:absolute;inset:0}
-#app{position:fixed;inset:0;overflow:hidden}
+html,body{height:100%;overflow:hidden;background:#3d2a3f;overscroll-behavior:none}
+body{font-family:Outfit,-apple-system,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:left}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#wall{position:fixed;inset:0;background-size:cover;background-position:50% 100%;transform:scale(1.001);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.open #wall{transform:scale(1.07)}
+#tint{position:fixed;inset:0;background:linear-gradient(180deg,rgba(70,35,80,.5),rgba(110,55,95,.16) 45%,rgba(55,22,62,.5));transition:background 1s}
+.ny #tint{background:linear-gradient(180deg,rgba(22,12,48,.82),rgba(40,18,66,.6) 50%,rgba(35,14,52,.78))}
+#fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.glass{background:rgba(255,255,255,.24);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 28px rgba(40,18,52,.2)}
 
-/* ---------- outside ---------- */
-.sky{background:radial-gradient(ellipse at 50% 115%,rgba(255,170,90,.32),transparent 55%),linear-gradient(180deg,#0b1424 0%,#14233b 45%,#22344f 75%,#2d3d55 100%)}
-.street{position:absolute;left:0;right:0;bottom:0;width:100%;height:56%}
-.reading .moon,.reading .street{opacity:.45}
-.moon,.street{transition:opacity 1s}
-.moon{position:absolute;top:13%;right:14%;width:min(18vw,78px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fffbe9,#f1dfb0 70%);box-shadow:0 0 50px 16px rgba(255,240,200,.16)}
-.flake{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}
-@keyframes fall{to{transform:translate3d(var(--dx),110vh,0)}}
-.lamp{animation:hum 4s ease-in-out infinite}
-@keyframes hum{0%,100%{opacity:.16}50%{opacity:.24}}
+/* lock screen */
+#lock{position:fixed;inset:0;max-width:480px;margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;padding:calc(env(safe-area-inset-top) + clamp(26px,6.5vh,64px)) 16px calc(env(safe-area-inset-bottom) + 14px);transition:opacity .35s,transform .5s}
+.open #lock{opacity:0;transform:scale(.95);pointer-events:none;visibility:hidden;transition:opacity .35s,transform .5s,visibility 0s .35s}
+#top{text-align:center;text-shadow:0 2px 18px rgba(70,25,70,.5)}
+#date{font-weight:500;font-size:19px}
+#clock{font:600 min(27vw,112px)/1.08 Fredoka,Outfit,sans-serif;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.88);letter-spacing:-.01em}
+#clock.long{font-size:min(21.5vw,96px);line-height:1.35}
+#units{font-weight:500;font-size:18px;line-height:1.4}
+#stack{display:flex;flex-direction:column;gap:9px}
+.note{display:flex;gap:13px;align-items:center;width:100%;border-radius:26px;padding:13px 15px}
+.note.first{align-items:flex-start;padding:15px;background:rgba(255,255,255,.34)}
+.note.locked{background:rgba(255,255,255,.17)}
+.ico{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#ffa3bc,#f95c8c)}
+.ico svg{width:22px;height:22px}
+.locked .ico{background:rgba(255,255,255,.28)}
+.txt{flex:1;min-width:0;font-size:16px;line-height:1.35;text-shadow:0 1px 8px rgba(60,25,65,.4)}
+.txt b{font-weight:600;display:flex;justify-content:space-between;gap:10px}
+.txt b i{font-style:normal;font-weight:400;opacity:.9}
+.first .ico{width:48px;height:48px;border-radius:15px}
+.first .txt{font-size:16.5px}
+.drop{animation:drop .75s cubic-bezier(.2,1.25,.35,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-34px) scale(.94)}}
+#all{align-self:center;padding:13px 24px 6px;font-weight:500;font-size:16px;text-shadow:0 1px 8px rgba(60,25,65,.5)}
 
-/* ---------- letter layer (behind the frost) ---------- */
-#reader{position:absolute;left:0;right:0;top:0;bottom:64px;overflow:hidden;padding:calc(env(safe-area-inset-top) + 92px) 34px 0}
-#reader.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:210px}
-#reader .wrap{max-width:560px;margin:0 auto}
-#reader .when{font:500 14px Inter,system-ui,sans-serif;color:#ffd9a6}
-#reader h1{font-weight:400;font-size:clamp(36px,10vw,48px);line-height:1.04;margin-top:6px;text-shadow:0 2px 16px rgba(0,0,0,.35)}
-#reader .body p{font-size:clamp(19px,5.2vw,21px);line-height:1.62;color:#f2e6d6;margin-top:16px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
-#reader .sign{margin-top:26px;font-size:22px;color:#ffd9a6}
-#reader .sign b{display:block;font-family:'Reenie Beanie',cursive;font-weight:400;font-size:44px;line-height:1;color:#fff7ea;margin-top:4px}
-#reader.teaser .body p:nth-child(n+3),#reader.teaser .sign{display:none}
-.shade{position:absolute;left:0;right:0;top:0;bottom:64px;background:linear-gradient(180deg,rgba(10,18,32,.55),rgba(10,18,32,.45) 40%,rgba(10,18,32,.78));opacity:0;transition:opacity .9s;pointer-events:none}
-.reading .shade{opacity:1}
-
-/* ---------- frost ---------- */
-#frost{position:absolute;left:0;top:0;width:100%;touch-action:none;transition:opacity 1.1s ease}
-#frost.gone{opacity:0;pointer-events:none}
-.corners{position:absolute;left:0;right:0;top:0;bottom:64px;pointer-events:none;opacity:0;transition:opacity 1.2s;
-  background:radial-gradient(ellipse at 0% 0%,rgba(235,242,248,.7),transparent 30%),radial-gradient(ellipse at 100% 0%,rgba(235,242,248,.55),transparent 26%),radial-gradient(ellipse at 0% 100%,rgba(235,242,248,.5),transparent 28%),radial-gradient(ellipse at 100% 100%,rgba(235,242,248,.6),transparent 30%)}
-.reading .corners{opacity:1}
-#scrawl{position:absolute;left:34px;right:34px;top:calc(var(--bar) + 30px);pointer-events:none;color:rgba(16,30,50,.55);font-family:'Reenie Beanie',cursive;transition:opacity .8s}
-#scrawl .big{font-size:clamp(64px,19vw,92px);line-height:.9}
-#scrawl .small{font-size:clamp(28px,8vw,36px);line-height:1;margin-top:8px}
-.reading #scrawl,.finale-on #scrawl{opacity:0}
-
-/* ---------- window furniture ---------- */
-.frame{position:absolute;inset:0;pointer-events:none;border:14px solid #f1ece4;border-bottom:0;box-shadow:inset 0 0 0 2px #d8d0c4,inset 0 0 50px rgba(255,170,90,.16)}
-.bar{position:absolute;left:0;right:0;top:var(--bar);height:14px;background:#f1ece4;box-shadow:0 2px 0 #d8d0c4,0 -1px 0 #fff;pointer-events:none;transition:opacity .8s}
-.reading .bar,.finale-on .bar{opacity:0}
-.lights{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 0px);width:100%;height:84px;pointer-events:none}
-.lights circle{animation:tw 2.4s ease-in-out infinite}
-.lights circle:nth-child(3n){animation-delay:.8s}.lights circle:nth-child(3n+1){animation-delay:1.6s}
-@keyframes tw{0%,100%{opacity:1}50%{opacity:.45}}
-.sill{position:absolute;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#f6f1ea,#ddd4c7);box-shadow:0 -8px 20px rgba(0,0,0,.25);z-index:6}
-.mug{position:absolute;bottom:calc(40px + env(safe-area-inset-bottom));left:30px;width:38px;height:40px;border-radius:4px 4px 10px 10px;background:#b8432f;box-shadow:inset -6px 0 0 rgba(0,0,0,.12);z-index:7}
-.mug:after{content:"";position:absolute;right:-12px;top:9px;width:14px;height:17px;border:5px solid #b8432f;border-left:0;border-radius:0 10px 10px 0}
-.candle{position:absolute;bottom:calc(40px + env(safe-area-inset-bottom));right:40px;width:15px;height:44px;background:#f6efe2;border-radius:3px;z-index:7}
-.candle:before{content:"";position:absolute;left:2px;top:-21px;width:11px;height:21px;border-radius:50% 50% 45% 45%/70% 70% 30% 30%;background:radial-gradient(ellipse at 50% 75%,#fff,#ffd27a 40%,#ff9a4a 70%,transparent 80%);box-shadow:0 0 28px 12px rgba(255,170,80,.32);animation:flick 2.6s ease-in-out infinite;transform-origin:50% 100%}
-@keyframes flick{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.06,.94) rotate(-2deg)}60%{transform:scale(.96,1.05) rotate(2deg)}}
-
-/* ---------- controls ---------- */
-.chip{position:absolute;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);white-space:nowrap;border:0;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.88);color:#23324a;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:8;cursor:pointer;transition:opacity .5s}
-.reading .chip,.finale-on .chip{opacity:0;pointer-events:none}
-#panes{position:absolute;left:24px;right:24px;bottom:calc(112px + env(safe-area-inset-bottom));display:flex;gap:6px;z-index:8;opacity:0;pointer-events:none;transition:opacity .8s .3s;max-width:560px;margin:0 auto}
-.reading #panes{opacity:1;pointer-events:auto}
-.pn{flex:1;min-width:0;height:54px;border-radius:5px;border:2px solid #f1ece4;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 12px Inter,system-ui,sans-serif;color:#fff7ea;cursor:pointer;background:linear-gradient(180deg,#1a2c48,#2a3d5a);padding:0}
-.pn em{font-style:normal;font-size:9.5px;opacity:.85;margin-top:2px;font-weight:500}
-.pn.now{background:linear-gradient(180deg,#3a3050,#7a5068);box-shadow:0 0 14px rgba(255,190,120,.55)}
-.pn.ice{background:linear-gradient(160deg,rgba(235,242,248,.94),rgba(200,214,226,.88));color:#4a5d72}
-.pn.gold{background:linear-gradient(160deg,#f6dc84,#c99a2e);color:#3a2a08}
-.pn.gold.ice{filter:saturate(.6) brightness(.95)}
-.pn:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
-.reading #reader::after{content:"";display:block;height:20px}
-.fadebot{position:absolute;left:0;right:0;bottom:64px;height:220px;background:linear-gradient(180deg,rgba(20,35,59,0),rgba(20,35,59,.92) 70%);pointer-events:none;opacity:0;transition:opacity .8s;z-index:5}
-.reading .fadebot{opacity:1}
-#toast{position:absolute;left:50%;bottom:calc(180px + env(safe-area-inset-bottom));transform:translate(-50%,10px);padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.92);color:#23324a;font:600 13px Inter,system-ui,sans-serif;opacity:0;transition:opacity .3s,transform .3s;z-index:9;white-space:nowrap;pointer-events:none}
+/* sheets */
+.sheet{position:fixed;inset:0;visibility:hidden;opacity:0;transform:translateY(46px);background:rgba(64,32,70,.6);-webkit-backdrop-filter:blur(30px) saturate(1.4);backdrop-filter:blur(30px) saturate(1.4);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;transition:opacity .3s,transform .5s cubic-bezier(.2,.9,.25,1),visibility 0s .4s}
+.sheet.on{visibility:visible;opacity:1;transform:none;transition:opacity .3s,transform .5s cubic-bezier(.2,.9,.25,1)}
+.in{max-width:600px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 86px) 26px calc(env(safe-area-inset-bottom) + 48px)}
+.done{position:fixed;z-index:3;right:16px;top:calc(env(safe-area-inset-top) + 16px);padding:11px 20px;border-radius:99px;font-weight:600;font-size:16px;opacity:0;visibility:hidden;transition:opacity .3s}
+.done.glass{background:rgba(120,78,130,.82)}
+.open .done{opacity:1;visibility:visible}
+.when{font-weight:500;font-size:16px;color:#ffd3de}
+.in h1{font:600 clamp(38px,10.5vw,52px)/1.06 Fredoka,Outfit,sans-serif;margin:6px 0 26px;text-wrap:balance}
+#body p{font-size:18.5px;line-height:1.66;margin-bottom:19px;color:#fff6f8;overflow-wrap:break-word}
+#body blockquote{margin:28px 0;padding:22px 22px 20px;border-radius:24px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);font:500 23px/1.38 Fredoka,Outfit,sans-serif}
+#body cite{display:block;font:400 16px Outfit,sans-serif;color:#ffd3de;margin-top:12px}
+#sign{font-size:18.5px;margin-top:30px}
+#sign b{display:block;font:600 36px Fredoka,Outfit,sans-serif;margin-top:2px}
+#nextup{margin-top:36px;border-radius:24px;padding:18px 20px;font-size:17px;line-height:1.45;background:rgba(255,255,255,.14)}
+#list{display:flex;flex-direction:column;gap:10px}
+#toast{position:fixed;z-index:5;left:50%;bottom:calc(env(safe-area-inset-bottom) + 34px);transform:translate(-50%,12px);width:max-content;max-width:88vw;text-align:center;background:#fff;color:#6b2f57;font-weight:500;font-size:16px;padding:13px 20px;border-radius:22px;box-shadow:0 10px 30px rgba(50,20,60,.35);opacity:0;pointer-events:none;transition:.3s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-
-/* ---------- finale ---------- */
-#finale{position:absolute;inset:0;bottom:64px;z-index:4;opacity:0;pointer-events:none;transition:opacity 1.2s}
-.finale-on #finale{opacity:1;pointer-events:auto}
-#fw{position:absolute;inset:0;width:100%;height:100%}
-.sash{position:absolute;top:0;bottom:0;width:46%;background:linear-gradient(90deg,rgba(225,235,244,.75),rgba(200,214,226,.5));border:14px solid #f1ece4;box-shadow:0 0 30px rgba(0,0,0,.4);transition:transform 1.6s cubic-bezier(.6,.05,.25,1)}
-.sash.l{left:0;transform-origin:left}.sash.r{right:0;transform-origin:right}
-.finale-on .sash.l{transform:perspective(700px) rotateY(80deg)}
-.finale-on .sash.r{transform:perspective(700px) rotateY(-80deg)}
-.fin{position:absolute;left:0;right:0;top:34%;text-align:center;padding:0 48px}
-.fin small{display:block;font:500 15px Inter,system-ui,sans-serif;color:#ffd9a6}
-.fin h2{font-weight:400;font-size:clamp(38px,10vw,54px);line-height:1.02;margin-top:8px;text-shadow:0 0 30px rgba(255,200,140,.5)}
-.fin p{font-style:italic;font-size:20px;color:#f2e6d6;margin-top:12px}
-.btn{display:inline-block;margin-top:22px;border:0;cursor:pointer;padding:14px 22px;border-radius:999px;background:#ffd166;color:#3a2a08;font:700 15px Inter,system-ui,sans-serif;box-shadow:0 10px 26px rgba(255,209,102,.3)}
-.btn[hidden]{display:none}
-
-@media (prefers-reduced-motion: reduce){.flake,.lights circle,.candle:before,.lamp{animation:none!important}.sash,#frost,.bar{transition:none!important}}
+@media (max-height:620px){.note.extra{display:none}#clock{font-size:76px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="app">
-  <div class="fill sky"></div>
-  <div class="moon"></div>
-  <svg class="street" viewBox="0 0 390 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path d="M0 270 L0 190 L30 190 L30 150 L62 122 L94 150 L94 186 L124 186 L124 142 L158 112 L192 142 L192 182 L222 182 L222 136 L256 106 L290 136 L290 178 L320 178 L320 140 L352 112 L390 140 L390 270 Z" fill="#0a1220"/>
-    <path d="M28 151 L62 121 L96 151 M122 143 L158 111 L194 143 M220 137 L256 105 L292 137 M318 141 L352 111 L390 141" stroke="#e9eef4" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <g fill="#ffb347"><rect x="48" y="160" width="12" height="14"/><rect x="70" y="160" width="12" height="14" opacity=".55"/><rect x="146" y="152" width="12" height="14"/><rect x="242" y="148" width="12" height="14" opacity=".8"/><rect x="264" y="148" width="12" height="14"/><rect x="340" y="152" width="12" height="14"/></g>
-    <rect x="200" y="190" width="3" height="80" fill="#2a3446"/><circle cx="201" cy="188" r="5" fill="#ffd28a"/><circle class="lamp" cx="201" cy="188" r="30" fill="#ffc06a"/>
-    <rect x="0" y="268" width="390" height="202" fill="#dfe6ee"/><rect x="0" y="268" width="390" height="10" fill="#c9d3de"/>
-  </svg>
-  <div class="fill" id="snow" aria-hidden="true"></div>
-
-  <div class="shade"></div>
-  <div id="reader" class="teaser" aria-live="polite"><div class="wrap">
-    <div class="when ui" id="when"></div>
-    <h1 id="title"></h1>
-    <div class="body" id="body"></div>
-    <div class="sign" id="sign"></div>
-  </div></div>
-  <div class="fadebot"></div>
-
-  <div id="finale">
-    <canvas id="fw"></canvas>
-    <div class="sash l"></div><div class="sash r"></div>
-    <div class="fin"><small class="ui">Midnight, 1 January 2027</small><h2>Happy New Year, Zahra</h2><p id="finP">The window&rsquo;s open. Your last letter is waiting.</p><button class="btn ui" id="nyBtn" type="button">Read your New Year letter</button></div>
-  </div>
-
-  <canvas id="frost" aria-hidden="true"></canvas>
-  <div class="corners"></div>
-  <div id="scrawl" aria-live="polite"><div class="big" id="scBig"></div><div class="small" id="scSmall"></div></div>
-
-  <div class="bar"></div>
-  <div class="frame"></div>
-  <svg class="lights" viewBox="0 0 390 84" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M16 18 Q 70 66 130 32 T 250 34 T 374 20" fill="none" stroke="#2c3a2a" stroke-width="2"/>
-    <g style="filter:drop-shadow(0 0 6px currentColor)">
-      <circle cx="40" cy="40" r="5" fill="#ff6b6b" color="#ff6b6b"/><circle cx="72" cy="51" r="5" fill="#ffd166" color="#ffd166"/><circle cx="104" cy="45" r="5" fill="#6bd4ff" color="#6bd4ff"/><circle cx="140" cy="30" r="5" fill="#ff9ff3" color="#ff9ff3"/><circle cx="176" cy="28" r="5" fill="#7dff9b" color="#7dff9b"/><circle cx="212" cy="38" r="5" fill="#ffd166" color="#ffd166"/><circle cx="248" cy="35" r="5" fill="#ff6b6b" color="#ff6b6b"/><circle cx="284" cy="26" r="5" fill="#6bd4ff" color="#6bd4ff"/><circle cx="320" cy="24" r="5" fill="#ff9ff3" color="#ff9ff3"/><circle cx="352" cy="22" r="5" fill="#7dff9b" color="#7dff9b"/>
-    </g>
-  </svg>
-
-  <div id="panes" role="tablist" aria-label="Days"></div>
-  <button class="chip" id="chip" type="button">Wipe the glass with your finger</button>
-  <div id="toast" role="status"></div>
-  <div class="sill"></div><div class="mug"></div><div class="candle"></div>
-</div>
+<div id="wall"></div><div id="tint"></div><canvas id="fw"></canvas>
+<main id="lock">
+  <div id="top"><div id="date"></div><div id="clock" role="timer"></div><div id="units"></div></div>
+  <div><div id="stack"></div><div style="text-align:center"><button id="all" type="button">See all your messages</button></div></div>
+</main>
+<section class="sheet" id="reader" aria-label="Message"><div class="in"><div class="when" id="when"></div><h1 id="title"></h1><div id="body"></div><div id="sign"></div><div id="nextup"></div></div></section>
+<section class="sheet" id="index" aria-label="All messages"><div class="in"><h1>All your messages</h1><div id="list"></div></div></section>
+<button class="done glass" id="done" type="button">Done</button>
+<div id="toast" role="status"></div>
 
 <!-- ===== Letters. Each one unlocks at midnight UK time on its date. ===== -->
 <div id="letters" hidden>
-<article data-day="2026-12-26" data-title="Day two, Zahra"><div class="text">
+<article data-day="2026-12-26" data-title="Boxing Day" data-preview="Hey you. So it’s Boxing Day, and I’m sat here thinking about you." data-sign="Always,">
 <p>Hey you.</p>
 <p>So it&rsquo;s Boxing Day. The streets are dead quiet, the lights are still up on every house, and I&rsquo;m sat here thinking about you. To be fair that&rsquo;s nothing new, but today it&rsquo;s louder than usual.</p>
 <p>I&rsquo;ve always found Boxing Day a bit of a weird one. Nobody knows what day of the week it is. Everyone&rsquo;s still in the clothes they slept in. The fridge is rammed with leftovers that somehow taste better cold the next day than they did hot on Christmas, and there&rsquo;s always one film on telly that you&rsquo;ve seen about fifteen times but you watch anyway because you can&rsquo;t be bothered finding the remote. It&rsquo;s like the whole country has pressed pause for a bit.</p>
@@ -170,7 +101,7 @@ body{font-family:'Crimson Pro','Crimson Text',Georgia,serif;color:#fff7ea;-webki
 <p>What got me most though wasn&rsquo;t the places. It was you. You looked so happy in them. Properly relaxed, in a way I hadn&rsquo;t seen in a while. I was sat there grinning at my phone like an idiot. I can&rsquo;t really explain what it does to me when I see you happy, it just makes everything feel lighter. Whatever else is going on in my life, if you&rsquo;re okay then I&rsquo;m okay.</p>
 <p>I want you to have way more days like that. More trips, more sunsets, more nice cafés and long walks and days where you forget about everything for a bit. You deserve so many more of those than you&rsquo;ve had this year.</p>
 <p>I know the last couple of weeks have been rough as well. The interview didn&rsquo;t go how you wanted, and I know it stung more than you let on. I meant everything I said about it and I&rsquo;ll keep saying it until it sinks in. That result doesn&rsquo;t say anything about how good you are. You walked into that room after two years, nervous and convinced you wouldn&rsquo;t get it, and you did it anyway. That&rsquo;s just who you are. You turn up even when it&rsquo;s hard. One day soon someone&rsquo;s going to sit across a table from you and realise they&rsquo;d be mad not to have you. I can&rsquo;t wait for that. I&rsquo;ll be the one shouting the loudest.</p>
-<p>I chose a window for this, by the way, and I&rsquo;ll tell you why. A window&rsquo;s where you stand when you&rsquo;re waiting for someone. It&rsquo;s where you look out on a cold night with a hot drink and think about whoever isn&rsquo;t there with you. That&rsquo;s kind of how this week feels for me. Me on one side of the glass and you on the other, and every day a bit more of the frost gets wiped away. By the end of the week I want it completely clear.</p>
+<p>I made it look like your phone, by the way, and I&rsquo;ll tell you why. It&rsquo;s because that&rsquo;s where I am most of the time, isn&rsquo;t it. A message on your screen. Yours is the name I look for on mine, every morning before I&rsquo;ve even sat up. So I thought, if I&rsquo;m going to turn up every day this week, that&rsquo;s how I&rsquo;ll do it. Just a little message from me, sat there waiting for you when you wake up.</p>
 <p>Boxing Day always makes me think about what&rsquo;s next. Christmas is done, presents are opened, and there&rsquo;s this odd little gap before the new year where nothing really happens. I&rsquo;ve always liked that week, though. Nobody expects anything from you. You&rsquo;re allowed to just exist. Sleep in, eat chocolate for breakfast, stay in your pyjamas until four in the afternoon, and have a proper think about what you want from next year.</p>
 <p>And when you do have that think, I hope you think big. I hope you let yourself want things. A job that actually sees how good you are. More travelling. More time doing stuff you love and less time stressing about everything else. I really hope 2027 is the year things start going your way, one thing after another, until you can&rsquo;t quite believe it. Whatever you decide you want, I&rsquo;m behind you.</p>
 <p>So that&rsquo;s what I want for you this week. Rest. Properly rest. Go easy on yourself. Try not to spend these days going over everything that went wrong this year, and maybe remember instead that you got through it. Every rubbish day, every bad week, every time it felt like too much, you got through all of it and you&rsquo;re still here, still you, still kind and funny and gorgeous. That&rsquo;s not nothing.</p>
@@ -182,11 +113,11 @@ body{font-family:'Crimson Pro','Crimson Text',Georgia,serif;color:#fff7ea;-webki
 <p>So that&rsquo;s the plan for the rest of the week. Every day you&rsquo;ll get some of those little things from me. A few memories, a few hopes, a few things I&rsquo;ve never actually said out loud and a few I&rsquo;ve said a hundred times and will keep saying anyway. And on New Year&rsquo;s Eve, close to midnight, there&rsquo;s going to be one last thing waiting for you. You&rsquo;ll have to wait and see.</p>
 <p>For today though, do me a favour. Once you&rsquo;ve read this, put your phone down for a bit and do something nice for yourself. Long shower, face mask, whatever food you fancy, a film you love. Look after yourself the way someone who loves you would. Because someone does.</p>
 <p>And tonight before you go to sleep, have a quick look out of your window. At the lights, or the sky, or whatever&rsquo;s out there. Somewhere, I&rsquo;ll be doing the same and thinking about you.</p>
-<p>Tomorrow the frost clears on the next window. I&rsquo;ve got loads more to tell you.</p>
+<p>Tomorrow&rsquo;s message lands at midnight. I&rsquo;ve got loads more to tell you.</p>
 <p>Sleep well, and don&rsquo;t forget how loved you are.</p>
-</div><div class="signoff">Always,<b>Adam &#9825;</b></div></article>
+</article>
 
-<article data-day="2026-12-27" data-title="Day three, Zahra"><div class="text">
+<article data-day="2026-12-27" data-title="All the little things" data-preview="Morning, sleepyhead. Don’t get up. This one’s better under the covers." data-sign="Always yours,">
 <p>Morning, sleepyhead.</p>
 <p>I know exactly what you&rsquo;re doing right now. You&rsquo;re in bed, hair everywhere, one eye open, squinting at your phone. Don&rsquo;t get up. This one&rsquo;s better read under the covers anyway.</p>
 <p>Today&rsquo;s all about the little things.</p>
@@ -226,266 +157,176 @@ body{font-family:'Crimson Pro','Crimson Text',Georgia,serif;color:#fff7ea;-webki
 <p>And how I am when I&rsquo;m with you. Calmer. Happier. More patient. More me. You bring out a side of me I don&rsquo;t think anybody else has really seen.</p>
 <p>That&rsquo;s a long list and I could honestly keep going. I could write one of these every day for a year and still not run out. But I&rsquo;ll stop here, because I want you to actually read it and not just scroll to the end.</p>
 <p>The reason I wanted to write all this down is because I think when life gets hard, we forget the good stuff about ourselves. We get so wrapped up in what&rsquo;s going wrong that we can&rsquo;t see what&rsquo;s going right. And I know you&rsquo;ve had a lot of hard days this year. Days when you probably didn&rsquo;t feel very special or very loved. Days when you were tired or fed up or disappointed or stressed out of your head.</p>
-<p>So I want this one to be something you can come back to on those days. When you&rsquo;re feeling low, or doubting yourself, or wondering if you&rsquo;re good enough, come back to this window, wipe the frost off and read this list again. And remember that someone sees all of this in you. Every bit of it. And loves you for all of it.</p>
+<p>So I want this one to be something you can come back to on those days. When you&rsquo;re feeling low, or doubting yourself, or wondering if you&rsquo;re good enough, come back to this message and read this list again. And remember that someone sees all of this in you. Every bit of it. And loves you for all of it.</p>
 <p>You&rsquo;re so much more than your worst days, Zahra. You&rsquo;re all of this. The laugh, the kindness, the style, the stubbornness, the bravery, the coffee obsession and the terrible dancing. All of it, and all of it&rsquo;s lovely.</p>
 <p>So today, do something small that makes you happy. Something off this list, maybe. Go and get a really good coffee. Wear something red. Dance badly in your room. Take a picture of something pretty. Laugh at something stupid until it hurts. Whatever it is, do it for you.</p>
-<p>Tonight the frost starts forming on tomorrow&rsquo;s window. There&rsquo;s another letter behind it, and tomorrow&rsquo;s is about something I&rsquo;ve wanted to tell you for a long time.</p>
+<p>There&rsquo;s another message landing at midnight, and tomorrow&rsquo;s is about something I&rsquo;ve wanted to tell you for a long time.</p>
 <p>Until then, just know you&rsquo;re loved. Not in a vague way. In a very specific, &ldquo;I know how you take your coffee and which laugh is your real one&rdquo; kind of way.</p>
 <p>That&rsquo;s the kind of love you deserve, and it&rsquo;s the kind I&rsquo;ve got for you.</p>
-</div><div class="signoff">Always yours,<b>Adam &#9825;</b></div></article>
+</article>
 </div>
 
 <script>
 (function () {
-  /* ---------- days ---------- */
-  var DAYS = [
-    { key: '2026-12-25', pane: '25', name: 'Christmas Day', when: 'Friday, Christmas Day' },
-    { key: '2026-12-26', pane: '26', name: 'Boxing Day', when: 'Saturday, Boxing Day' },
-    { key: '2026-12-27', pane: '27', name: '27 Dec', when: 'Sunday, 27 December' },
-    { key: '2026-12-28', pane: '28', name: '28 Dec', when: 'Monday, 28 December' },
-    { key: '2026-12-29', pane: '29', name: '29 Dec', when: 'Tuesday, 29 December' },
-    { key: '2026-12-30', pane: '30', name: '30 Dec', when: 'Wednesday, 30 December' },
-    { key: '2026-12-31', pane: '31', name: 'New Year\u2019s Eve', when: 'Thursday, New Year\u2019s Eve' },
-    { key: '2027-01-01', pane: '1 Jan', name: '2027', when: 'Friday, 1 January 2027', gold: true }
-  ];
-  DAYS.forEach(function (d) {
-    var p = d.key.split('-');
-    d.at = Date.UTC(+p[0], +p[1] - 1, +p[2], 0, 0, 0);   /* UK midnight (GMT in winter) */
-    d.el = document.querySelector('#letters article[data-day="' + d.key + '"]');
+  var D = [
+    ['2026-12-26', 'Saturday 26 December', 'wall-26.jpg'],
+    ['2026-12-27', 'Sunday 27 December', 'wall-27.jpg'],
+    ['2026-12-28', 'Monday 28 December', 'wall-28.jpg'],
+    ['2026-12-29', 'Tuesday 29 December', 'wall-29.jpg'],
+    ['2026-12-30', 'Wednesday 30 December', 'wall-30.jpg'],
+    ['2026-12-31', 'New Year\u2019s Eve', 'wall-31.jpg'],
+    ['2027-01-01', 'New Year\u2019s Day', 'wall-26.jpg']
+  ].map(function (d) {
+    return { key: d[0], name: d[1], wall: d[2], at: Date.parse(d[0] + 'T00:00:00Z'), el: document.querySelector('[data-day="' + d[0] + '"]') };
   });
-  var NEW_YEAR = DAYS[DAYS.length - 1].at;
+  var NY = D[D.length - 1], root = document.documentElement, $ = function (i) { return document.getElementById(i); };
 
-  /* time, with ?t=2026-12-31T23:59:50Z for testing */
-  var offset = 0;
-  try { var q = new URLSearchParams(location.search).get('t'); if (q) offset = Date.parse(q) - Date.now(); } catch (e) {}
-  function now() { return Date.now() + offset; }
-  function unlocked(d) { return now() >= d.at; }
-  function hasLetter(d) { return !!d.el; }
+  /* add ?t=2026-12-31T23:59:50Z to the address to preview another moment */
+  var off = 0, q = new URLSearchParams(location.search).get('t');
+  if (q) off = (Date.parse(q) || Date.now()) - Date.now();
+  function now() { return Date.now() + off; }
+  function isOpen(d) { return now() >= d.at; }
+  function ready() { return D.filter(function (d) { return d.el && isOpen(d); }).reverse(); }
+  function next() { return D.filter(function (d) { return !isOpen(d); })[0]; }
+  function two(n) { return n > 9 ? '' + n : '0' + n; }
+  function parts(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); return { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 }; }
+  function words(ms) {
+    var p = parts(ms), w = function (n, u) { return n + ' ' + u + (n === 1 ? '' : 's'); };
+    if (p.d) return w(p.d, 'day') + (p.h ? ' and ' + w(p.h, 'hour') : '');
+    if (p.h) return w(p.h, 'hour') + (p.m ? ' and ' + w(p.m, 'minute') : '');
+    return p.m ? w(p.m, 'minute') : w(p.s, 'second');
+  }
+  function seen(d, set) { try { if (set) localStorage.setItem('seen-' + d.key, '1'); return localStorage.getItem('seen-' + d.key); } catch (e) { return null; } }
+  function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 
-  var app = document.getElementById('app');
-  var reader = document.getElementById('reader');
-  var $ = function (id) { return document.getElementById(id); };
-
-  /* ---------- snow ---------- */
-  var snow = $('snow');
-  for (var i = 0; 38 > i; i++) {
-    var f = document.createElement('i');
-    f.className = 'flake';
-    var s = 1.5 + Math.random() * 2.5;
-    f.style.width = f.style.height = s + 'px';
-    f.style.left = (Math.random() * 100) + '%';
-    f.style.setProperty('--dx', ((Math.random() - .5) * 60) + 'px');
-    f.style.animationDuration = (9 + Math.random() * 10) + 's';
-    f.style.animationDelay = (-Math.random() * 18) + 's';
-    f.style.opacity = (.4 + Math.random() * .5).toFixed(2);
-    snow.appendChild(f);
+  function icon(kind) {
+    var N = 'http://www.w3.org/2000/svg', s = document.createElementNS(N, 'svg'), p = document.createElementNS(N, 'path');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('fill', '#fff');
+    p.setAttribute('d', kind === 'lock' ? 'M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zm2.200 0h5.600V7a2.800 2.800 0 0 0-5.600 0z' : 'M12 21C5 15.800 2 12.200 2 8.300 2 5.300 4.300 3 7.200 3c1.900 0 3.700 1 4.800 2.600C13.100 4 14.900 3 16.800 3 19.700 3 22 5.300 22 8.300c0 3.900-3 7.500-10 12.700z');
+    s.appendChild(p); return s;
+  }
+  function note(head, side, text, cls, kind, fn) {
+    var b = make('button', 'note glass ' + cls), i = make('span', 'ico'), t = make('span', 'txt'), h = make('b');
+    b.type = 'button'; i.appendChild(icon(kind));
+    h.appendChild(make('span', '', head)); if (side) h.appendChild(make('i', '', side));
+    t.appendChild(h); t.appendChild(make('span', '', text));
+    b.appendChild(i); b.appendChild(t); b.addEventListener('click', fn); return b;
+  }
+  function lockedNote(d) {
+    var left = d.at - now(), n = note(left > 86400000 ? d.name : (d === NY ? 'New Year\u2019s Day' : 'Tomorrow'), '', 'Too frosty to read for ' + words(left), 'locked', 'lock', function () { toast('This one thaws in ' + words(d.at - now())); });
+    n.dataset.at = d.at; return n;
+  }
+  function openedNote(d, extra) {
+    return note(d.name, '', seen(d) ? 'You\u2019ve read this one. Read it again?' : d.el.dataset.preview, extra || '', 'heart', function () { read(d); });
   }
 
-  /* ---------- letter rendering ---------- */
+  function paint(animate) {
+    var r = ready(), n = next(), st = $('stack'), first = r[0];
+    root.classList.toggle('ny', isOpen(NY));
+    $('wall').style.backgroundImage = 'url(' + (D.filter(isOpen).pop() || D[0]).wall + ')';
+    st.replaceChildren();
+    if (isOpen(NY) && !NY.el) st.appendChild(note('Adam', 'now', 'Happy New Year, my love. Your last message is on its way.', 'first', 'heart', function () { toast('Nearly there. Check back in a bit.'); }));
+    else if (first) st.appendChild(note('Adam', seen(first) ? '' : 'now', first.el.dataset.preview, 'first', 'heart', function () { read(first); }));
+    if (animate && st.firstChild) st.firstChild.classList.add('drop');
+    if (r[1]) st.appendChild(openedNote(r[1], 'extra'));
+    var today = D.filter(isOpen).pop();
+    if (today && !today.el && today !== NY) st.appendChild(note('Today', '', 'Your message is on its way. It\u2019ll pop up here.', 'extra', 'heart', function () { toast('Nearly there. Check back in a bit.'); }));
+    if (n) st.appendChild(lockedNote(n));
+    var l = $('list'); l.replaceChildren();
+    D.forEach(function (d) { if (!isOpen(d)) l.appendChild(lockedNote(d)); else if (d.el) l.appendChild(openedNote(d)); });
+  }
+
+  function tick() {
+    var left = NY.at - now(), c = $('clock'), p = parts(left);
+    $('date').textContent = new Date(now()).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' });
+    if (0 >= left) { c.className = ''; c.textContent = '2027'; $('units').textContent = 'Happy New Year, Zahra'; }
+    else if (p.d) { c.className = ''; c.textContent = p.d + ':' + two(p.h) + ':' + two(p.m); $('units').textContent = 'days, hours and minutes until 2027'; }
+    else { c.className = 'long'; c.textContent = two(p.h) + ':' + two(p.m) + ':' + two(p.s); $('units').textContent = 'until 2027. Stay up with me?'; }
+    document.querySelectorAll('.locked').forEach(function (n) { n.querySelector('.txt').lastChild.textContent = 'Too frosty to read for ' + words(n.dataset.at - now()); });
+    if ($('reader').classList.contains('on')) nextUp();
+  }
+  function nextUp() { var n = next(); $('nextup').textContent = n ? 'My next message lands in ' + words(n.at - now()) + '.' : 'That\u2019s all of them. Happy New Year, Zahra.'; }
+
   var current = null;
-  function show(d, teaser) {
-    current = d;
-    $('when').textContent = d.when;
-    $('title').textContent = d.el ? d.el.getAttribute('data-title') : d.name;
-    $('body').innerHTML = d.el ? d.el.querySelector('.text').innerHTML : '';
-    $('sign').innerHTML = d.el ? d.el.querySelector('.signoff').innerHTML : '';
-    reader.classList.toggle('teaser', !!teaser);
-    reader.scrollTop = 0;
-    paintPanes();
+  function openSheet(id) {
+    var was = root.classList.contains('open');
+    document.querySelectorAll('.sheet').forEach(function (s) { s.classList.toggle('on', s.id === id); });
+    $(id).scrollTop = 0; root.classList.add('open');
+    if (!was) history.pushState({ sheet: 1 }, '');
+    $('done').focus({ preventScroll: true });
   }
+  function closeSheet() { document.querySelectorAll('.sheet').forEach(function (s) { s.classList.remove('on'); }); root.classList.remove('open'); current = null; paint(); }
+  function read(d) {
+    current = d; seen(d, true);
+    $('wall').style.backgroundImage = 'url(' + d.wall + ')';
+    $('when').textContent = d.name; $('title').textContent = d.el.dataset.title;
+    $('body').replaceChildren.apply($('body'), Array.prototype.map.call(d.el.children, function (n) { return n.cloneNode(true); }));
+    $('sign').replaceChildren(document.createTextNode(d.el.dataset.sign), make('b', '', 'Adam \u2665\uFE0E'));
+    nextUp(); openSheet('reader');
+  }
+  $('all').addEventListener('click', function () { openSheet('index'); });
+  $('done').addEventListener('click', function () { history.back(); });
+  window.addEventListener('popstate', closeSheet);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('open')) history.back(); });
+  var y0 = null;
+  $('lock').addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; }, { passive: true });
+  $('lock').addEventListener('touchend', function (e) { if (y0 !== null && y0 - e.changedTouches[0].clientY > 70) openSheet('index'); y0 = null; });
+  var tt; function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('on'); }, 2600); }
 
-  /* ---------- panes ---------- */
-  var panes = $('panes');
-  function fmt(ms, full) {
-    var t = Math.max(0, Math.floor(ms / 1000));
-    var h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
-    if (full) return (h > 9 ? h : '0' + h) + ':' + (m > 9 ? m : '0' + m) + ':' + (s > 9 ? s : '0' + s);
-    if (h >= 24) return Math.floor(h / 24) + 'd ' + (h % 24) + 'h';
-    if (h >= 1) return h + 'h ' + m + 'm';
-    return m + 'm ' + s + 's';
-  }
-  function paintPanes() {
-    panes.innerHTML = '';
-    var next = DAYS.filter(function (d) { return !unlocked(d); })[0];
-    DAYS.forEach(function (d) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'pn' + (d.gold ? ' gold' : '') + (!unlocked(d) ? ' ice' : '') + (current === d ? ' now' : '');
-      var label = unlocked(d) ? (current === d ? 'reading' : (hasLetter(d) ? 'open' : 'soon')) : (d === next ? fmt(d.at - now()).split(' ')[0] : '');
-      b.textContent = d.pane.replace('1 Jan', '1\u00a0Jan');
-      if (label) { var em = document.createElement('em'); em.textContent = label; b.appendChild(em); }
-      b.setAttribute('aria-label', d.name + (unlocked(d) ? '' : ', locked'));
-      b.addEventListener('click', function () { pick(d); });
-      panes.appendChild(b);
-    });
-  }
-  function pick(d) {
-    if (!unlocked(d)) { toast(d.name + ' opens in ' + fmt(d.at - now())); return; }
-    if (d.gold && now() >= NEW_YEAR && !hasLetter(d)) { toast('Your New Year letter is on its way \u2661'); return; }
-    if (!hasLetter(d)) { toast(d.name + '\u2019s letter is on its way \u2661'); return; }
-    show(d, false);
-  }
-  var tt;
-  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('on'); }, 2400); }
-
-  /* ---------- frost ---------- */
-  var cv = $('frost'), cx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W, H, wiped = false;
-  function sizeFrost() {
-    W = app.clientWidth; H = app.clientHeight - 64;
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    cv.style.height = H + 'px';
-    document.documentElement.style.setProperty('--bar', Math.round(H * 0.6) + 'px');
-    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    paintFrost();
-  }
-  function paintFrost() {
-    cx.globalCompositeOperation = 'source-over';
-    cx.clearRect(0, 0, W, H);
-    cx.fillStyle = 'rgba(205,219,232,0.74)';
-    cx.fillRect(0, 0, W, H);
-    [[0, 0], [W, 0], [0, H], [W, H]].forEach(function (c) {
-      var g = cx.createRadialGradient(c[0], c[1], 0, c[0], c[1], Math.max(W, H) * .55);
-      g.addColorStop(0, 'rgba(255,255,255,.5)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-      cx.fillStyle = g; cx.fillRect(0, 0, W, H);
-    });
-    var n = Math.floor(W * H / 22);
-    for (var k = 0; n > k; k++) {
-      cx.fillStyle = Math.random() > .3 ? 'rgba(255,255,255,' + (Math.random() * .35).toFixed(2) + ')' : 'rgba(60,80,100,' + (Math.random() * .08).toFixed(2) + ')';
-      var r = Math.random() * 1.8;
-      cx.fillRect(Math.random() * W, Math.random() * H, r, r);
-    }
-    /* ferns from the edges */
-    cx.strokeStyle = 'rgba(255,255,255,.28)'; cx.lineWidth = 1;
-    for (var j = 0; 26 > j; j++) {
-      var edge = Math.floor(Math.random() * 4), x = edge === 1 ? W : (edge === 0 ? 0 : Math.random() * W), y = edge === 2 ? H : (edge === 3 ? 0 : Math.random() * H);
-      fern(x, y, Math.atan2(H / 2 - y, W / 2 - x) + (Math.random() - .5), 60 + Math.random() * 90, 3);
-    }
-    cx.globalCompositeOperation = 'destination-out';
-  }
-  function fern(x, y, a, len, depth) {
-    if (depth === 0 || 6 > len) return;
-    var x2 = x + Math.cos(a) * len, y2 = y + Math.sin(a) * len;
-    cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x2, y2); cx.stroke();
-    for (var t = .3; 1 > t; t += .22) {
-      var px = x + (x2 - x) * t, py = y + (y2 - y) * t;
-      fern(px, py, a + .7, len * .35, depth - 1);
-      fern(px, py, a - .7, len * .35, depth - 1);
-    }
-  }
-  function dab(x, y) {
-    var r = 32;
-    var g = cx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.6, 'rgba(0,0,0,.85)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-    cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill();
-  }
-  var last = null, down = false;
-  function pos(e) { var b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
-  cv.addEventListener('pointerdown', function (e) { if (wiped) return; down = true; last = pos(e); dab(last[0], last[1]); cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', function (e) {
-    if (!down) return;
-    var p = pos(e), dx = p[0] - last[0], dy = p[1] - last[1], dist = Math.sqrt(dx * dx + dy * dy), steps = Math.ceil(dist / 6);
-    for (var k = 1; steps >= k; k++) dab(last[0] + dx * k / steps, last[1] + dy * k / steps);
-    last = p;
-  });
-  function up() { if (!down) return; down = false; check(); }
-  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-  function check() {
-    var bar = Math.round(H * 0.6);
-    var img = cx.getImageData(0, 0, cv.width, Math.round(bar * dpr)).data, step = 24 * 4, clear = 0, total = 0;
-    for (var k = 3; img.length > k; k += step) { total++; if (90 > img[k]) clear++; }
-    if (clear / total > .4) reveal();
-  }
-  function reveal() {
-    if (wiped) return; wiped = true;
-    cv.classList.add('gone');
-    app.classList.add('reading');
-    reader.classList.remove('teaser');
-    reader.classList.add('scroll');
-    paintPanes();
-    try { localStorage.setItem('zw-wiped', current ? current.key : ''); } catch (e) {}
-  }
-  $('chip').addEventListener('click', reveal);
-
-  /* ---------- scrawl in the lower pane ---------- */
-  function scrawl() {
-    var t = now(), next = DAYS.filter(function (d) { return !unlocked(d); })[0];
-    if (!next) { $('scBig').textContent = ''; $('scSmall').textContent = ''; return; }
-    if (next.gold) {
-      var left = next.at - t;
-      $('scBig').textContent = 86400000 > left ? fmt(left, true) : '2027';
-      $('scSmall').textContent = 86400000 > left ? 'until 2027 \u2661' : 'in ' + fmt(left) + ' \u2661';
-    } else {
-      $('scBig').textContent = next.pane + ' Dec';
-      $('scSmall').textContent = 'opens in ' + fmt(next.at - t) + ' \u2661';
-    }
-  }
-
-  /* ---------- finale ---------- */
-  var fwOn = false;
-  function finale() {
-    if (app.classList.contains('finale-on')) return;
-    app.classList.add('finale-on');
-    cv.classList.add('gone');
-    var ny = DAYS[DAYS.length - 1];
-    if (!hasLetter(ny)) { $('nyBtn').hidden = true; $('finP').textContent = 'Your New Year letter is on its way. Happy 2027, my love.'; }
-    startFireworks();
-  }
-  $('nyBtn').addEventListener('click', function () {
-    app.classList.remove('finale-on');
-    show(DAYS[DAYS.length - 1], false);
-    wiped = true; app.classList.add('reading'); reader.classList.add('scroll');
-  });
-  function startFireworks() {
-    if (fwOn) return; fwOn = true;
-    var c = $('fw'), g = c.getContext('2d'), parts = [], w, h;
-    function rs() { w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    rs(); window.addEventListener('resize', rs);
-    var cols = ['#ffd166', '#ff7aa2', '#7fd8ff', '#b388ff', '#7dff9b', '#ffffff'];
+  /* fireworks at midnight on New Year */
+  var going = false;
+  function fireworks() {
+    if (going || matchMedia('(prefers-reduced-motion:reduce)').matches) return; going = true;
+    var c = $('fw'), g = c.getContext('2d'), W, H, P = [], k = 0, col = ['#ffd27a', '#ff8fb1', '#a8d8ff', '#d7b0ff', '#ffffff'];
+    function size() { var r = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * r; c.height = H * r; g.setTransform(r, 0, 0, r, 0, 0); }
+    size(); addEventListener('resize', size);
     function burst() {
-      var x = w * (.15 + Math.random() * .7), y = h * (.12 + Math.random() * .35), col = cols[Math.floor(Math.random() * cols.length)];
-      for (var k = 0; 70 > k; k++) { var a = Math.PI * 2 * k / 70, sp = 1.5 + Math.random() * 3.2; parts.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, col: col }); }
-    }
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var tick = 0;
-    (function loop() {
-      g.globalCompositeOperation = 'source-over';
-      g.fillStyle = 'rgba(7,13,26,.22)'; g.fillRect(0, 0, w, h);
-      g.globalCompositeOperation = 'lighter';
-      if (tick % (reduce ? 120 : 34) === 0) burst();
-      tick++;
-      for (var k = parts.length - 1; k >= 0; k--) {
-        var p = parts[k]; p.x += p.vx; p.y += p.vy; p.vy += .04; p.vx *= .985; p.vy *= .985; p.life -= .012;
-        if (0 >= p.life) { parts.splice(k, 1); continue; }
-        g.globalAlpha = p.life; g.fillStyle = p.col; g.beginPath(); g.arc(p.x, p.y, 2.2, 0, Math.PI * 2); g.fill();
+      var x = W * (.12 + Math.random() * .76), y = H * (.08 + Math.random() * .42), f = col[Math.floor(Math.random() * 5)], heart = Math.random() > .5;
+      for (var i = 0; 64 > i; i++) {
+        var a = i / 64 * Math.PI * 2, v = 1.6 + Math.random() * 2.4, vx = Math.cos(a) * v, vy = Math.sin(a) * v;
+        if (heart) { vx = 16 * Math.pow(Math.sin(a), 3) * .19; vy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) * .19; }
+        P.push([x, y, vx, vy, 1, f]);
       }
-      g.globalAlpha = 1;
+    }
+    (function loop() {
+      g.clearRect(0, 0, W, H);
+      if (!root.classList.contains('open') && k++ % 42 === 0) burst();
+      P = P.filter(function (p) { return p[4] > 0; });
+      P.forEach(function (p) {
+        p[0] += p[2]; p[1] += p[3]; p[2] *= .975; p[3] = p[3] * .975 + .022; p[4] -= .0115;
+        g.globalAlpha = Math.max(0, p[4]); g.strokeStyle = p[5]; g.lineWidth = 2.6; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(p[0] - p[2] * 4, p[1] - p[3] * 4); g.stroke();
+      });
       requestAnimationFrame(loop);
     })();
   }
 
-  /* ---------- start ---------- */
-  function today() {
-    var open = DAYS.filter(function (d) { return unlocked(d) && hasLetter(d); });
-    return open[open.length - 1] || DAYS[1];
+  /* later letters live in their own files, which are only uploaded when it is time */
+  var busy = {};
+  function collect() {
+    D.forEach(function (d) {
+      if (d.el || busy[d.key] || !isOpen(d)) return; busy[d.key] = 1;
+      fetch('letters/' + d.key + '.html?' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) {
+        var a = h && new DOMParser().parseFromString(h, 'text/html').querySelector('article');
+        if (!a) return;
+        d.el = document.adoptNode(a);
+        if (root.classList.contains('open')) { toast('A new message from Adam just landed'); if (!current) paint(); } else paint(true);
+      }).catch(function () {}).then(function () { busy[d.key] = 0; });
+    });
   }
-  sizeFrost();
-  window.addEventListener('resize', function () { if (!wiped) sizeFrost(); });
-  if (now() >= NEW_YEAR) { show(today(), true); finale(); }
-  else { show(today(), true); }
-  scrawl();
+  collect(); setInterval(collect, 15000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) collect(); });
 
-  var lastDayCount = DAYS.filter(unlocked).length;
+  var count = D.filter(isOpen).length;
+  paint(true); tick(); if (isOpen(NY)) fireworks();
   setInterval(function () {
-    scrawl();
-    if (now() >= NEW_YEAR) { finale(); return; }
-    var count = DAYS.filter(unlocked).length;
-    if (count !== lastDayCount) {
-      lastDayCount = count;
-      if (!app.classList.contains('reading')) { wiped = false; cv.classList.remove('gone'); sizeFrost(); show(today(), true); }
-      else paintPanes();
-      toast('A new window just cleared \u2661');
+    var c = D.filter(isOpen).length;
+    if (c !== count) {
+      count = c;
+      collect(); if (!root.classList.contains('open')) paint();
+      if (isOpen(NY)) { root.classList.add('ny'); fireworks(); }
     }
-    else if (app.classList.contains('reading') && new Date(now()).getSeconds() === 0) paintPanes();
+    tick();
   }, 1000);
 })();
 </script>
