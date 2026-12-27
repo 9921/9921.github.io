@@ -13,9 +13,10 @@
 @font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fredoka-500.woff2) format('woff2')}
 @font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fredoka-600.woff2) format('woff2')}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{height:100%;overflow:hidden;background:#3d2a3f;overscroll-behavior:none}
 body{font-family:Outfit,-apple-system,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:left}
+button{-webkit-appearance:none;appearance:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:left}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #wall{position:fixed;inset:0;background-size:cover;background-position:50% 100%;transform:scale(1.001);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .open #wall{transform:scale(1.07)}
@@ -42,6 +43,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .txt{flex:1;min-width:0;font-size:16px;line-height:1.35;text-shadow:0 1px 8px rgba(60,25,65,.4)}
 .txt b{font-weight:600;display:flex;justify-content:space-between;gap:10px}
 .txt b i{font-style:normal;font-weight:400;opacity:.9}
+.txt>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .first .ico{width:48px;height:48px;border-radius:15px}
 .first .txt{font-size:16.5px}
 .drop{animation:drop .75s cubic-bezier(.2,1.25,.35,1) both}
@@ -49,11 +51,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #all{align-self:center;padding:13px 24px 6px;font-weight:500;font-size:16px;text-shadow:0 1px 8px rgba(60,25,65,.5)}
 
 /* sheets */
-.sheet{position:fixed;inset:0;visibility:hidden;opacity:0;transform:translateY(46px);background:rgba(64,32,70,.6);-webkit-backdrop-filter:blur(30px) saturate(1.4);backdrop-filter:blur(30px) saturate(1.4);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;transition:opacity .3s,transform .5s cubic-bezier(.2,.9,.25,1),visibility 0s .4s}
+#veil:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(66,32,76,.66),rgba(62,28,64,.68))}
+#veil{position:fixed;inset:0;opacity:0;visibility:hidden;background:#4a2c50 50% 100%/cover;transition:opacity .3s,visibility 0s .3s}
+.open #veil{opacity:1;visibility:visible;transition:opacity .3s}
+.sheet .note{-webkit-backdrop-filter:none;backdrop-filter:none}
+.sheet{position:fixed;inset:0;visibility:hidden;opacity:0;transform:translateY(46px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;transition:opacity .3s,transform .5s cubic-bezier(.2,.9,.25,1),visibility 0s .4s}
+.sheet:focus{outline:none}
 .sheet.on{visibility:visible;opacity:1;transform:none;transition:opacity .3s,transform .5s cubic-bezier(.2,.9,.25,1)}
 .in{max-width:600px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 86px) 26px calc(env(safe-area-inset-bottom) + 48px)}
 .done{position:fixed;z-index:3;right:16px;top:calc(env(safe-area-inset-top) + 16px);padding:11px 20px;border-radius:99px;font-weight:600;font-size:16px;opacity:0;visibility:hidden;transition:opacity .3s}
-.done.glass{background:rgba(120,78,130,.82)}
+.done.glass{background:rgba(120,78,130,.94);-webkit-backdrop-filter:none;backdrop-filter:none}
 .open .done{opacity:1;visibility:visible}
 .when{font-weight:500;font-size:16px;color:#ffd3de}
 .in h1{font:600 clamp(38px,10.5vw,52px)/1.06 Fredoka,Outfit,sans-serif;margin:6px 0 26px;text-wrap:balance}
@@ -66,7 +73,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #list{display:flex;flex-direction:column;gap:10px}
 #toast{position:fixed;z-index:5;left:50%;bottom:calc(env(safe-area-inset-bottom) + 34px);transform:translate(-50%,12px);width:max-content;max-width:88vw;text-align:center;background:#fff;color:#6b2f57;font-weight:500;font-size:16px;padding:13px 20px;border-radius:22px;box-shadow:0 10px 30px rgba(50,20,60,.35);opacity:0;pointer-events:none;transition:.3s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-@media (max-height:620px){.note.extra{display:none}#clock{font-size:76px}}
+@media (max-height:640px){.note.extra{display:none}#clock{font-size:78px}#clock.long{font-size:68px}}
+@media (max-height:460px) and (orientation:landscape){#lock{max-width:860px;flex-direction:row;align-items:center;gap:26px;padding:14px calc(env(safe-area-inset-right) + 20px) 14px calc(env(safe-area-inset-left) + 20px)}#lock>div{flex:1;min-width:0}#clock,#clock.long{font-size:62px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -76,8 +84,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   <div id="top"><div id="date"></div><div id="clock" role="timer"></div><div id="units"></div></div>
   <div><div id="stack"></div><div style="text-align:center"><button id="all" type="button">See all your messages</button></div></div>
 </main>
-<section class="sheet" id="reader" aria-label="Message"><div class="in"><div class="when" id="when"></div><h1 id="title"></h1><div id="body"></div><div id="sign"></div><div id="nextup"></div></div></section>
-<section class="sheet" id="index" aria-label="All messages"><div class="in"><h1>All your messages</h1><div id="list"></div></div></section>
+<div id="veil"></div>
+<section class="sheet" tabindex="-1" id="reader" aria-label="Message"><div class="in"><div class="when" id="when"></div><h1 id="title"></h1><div id="body"></div><div id="sign"></div><div id="nextup"></div></div></section>
+<section class="sheet" tabindex="-1" id="index" aria-label="All messages"><div class="in"><h1>All your messages</h1><div id="list"></div></div></section>
 <button class="done glass" id="done" type="button">Done</button>
 <div id="toast" role="status"></div>
 
@@ -206,6 +215,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   function seen(d, set) { try { if (set) localStorage.setItem('seen-' + d.key, '1'); return localStorage.getItem('seen-' + d.key); } catch (e) { return null; } }
   function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 
+  function fill(e) { while (e.firstChild) e.removeChild(e.firstChild); Array.prototype.slice.call(arguments, 1).forEach(function (c) { e.appendChild(c); }); }
+
   function icon(kind) {
     var N = 'http://www.w3.org/2000/svg', s = document.createElementNS(N, 'svg'), p = document.createElementNS(N, 'path');
     s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('fill', '#fff');
@@ -227,11 +238,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     return note(d.name, '', seen(d) ? 'You\u2019ve read this one. Read it again?' : d.el.dataset.preview, extra || '', 'heart', function () { read(d); });
   }
 
+  function scene(d) { $('wall').style.backgroundImage = 'url(' + d.wall + ')'; $('veil').style.backgroundImage = 'url(' + d.wall.replace('wall', 'blur') + ')'; }
   function paint(animate) {
     var r = ready(), n = next(), st = $('stack'), first = r[0];
     root.classList.toggle('ny', isOpen(NY));
-    $('wall').style.backgroundImage = 'url(' + (D.filter(isOpen).pop() || D[0]).wall + ')';
-    st.replaceChildren();
+    scene(D.filter(isOpen).pop() || D[0]);
+    fill(st);
     if (isOpen(NY) && !NY.el) st.appendChild(note('Adam', 'now', 'Happy New Year, my love. Your last message is on its way.', 'first', 'heart', function () { toast('Nearly there. Check back in a bit.'); }));
     else if (first) st.appendChild(note('Adam', seen(first) ? '' : 'now', first.el.dataset.preview, 'first', 'heart', function () { read(first); }));
     if (animate && st.firstChild) st.firstChild.classList.add('drop');
@@ -239,17 +251,18 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     var today = D.filter(isOpen).pop();
     if (today && !today.el && today !== NY) st.appendChild(note('Today', '', 'Your message is on its way. It\u2019ll pop up here.', 'extra', 'heart', function () { toast('Nearly there. Check back in a bit.'); }));
     if (n) st.appendChild(lockedNote(n));
-    var l = $('list'); l.replaceChildren();
+    var l = $('list'); fill(l);
     D.forEach(function (d) { if (!isOpen(d)) l.appendChild(lockedNote(d)); else if (d.el) l.appendChild(openedNote(d)); });
   }
 
+  function put(e, s) { if (e.textContent !== s) e.textContent = s; }
   function tick() {
     var left = NY.at - now(), c = $('clock'), p = parts(left);
     $('date').textContent = new Date(now()).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' });
     if (0 >= left) { c.className = ''; c.textContent = '2027'; $('units').textContent = 'Happy New Year, Zahra'; }
     else if (p.d) { c.className = ''; c.textContent = p.d + ':' + two(p.h) + ':' + two(p.m); $('units').textContent = 'days, hours and minutes until 2027'; }
     else { c.className = 'long'; c.textContent = two(p.h) + ':' + two(p.m) + ':' + two(p.s); $('units').textContent = 'until 2027. Stay up with me?'; }
-    document.querySelectorAll('.locked').forEach(function (n) { n.querySelector('.txt').lastChild.textContent = 'Too frosty to read for ' + words(n.dataset.at - now()); });
+    document.querySelectorAll('.locked').forEach(function (n) { put(n.querySelector('.txt').lastChild, 'Too frosty to read for ' + words(n.dataset.at - now())); });
     if ($('reader').classList.contains('on')) nextUp();
   }
   function nextUp() { var n = next(); $('nextup').textContent = n ? 'My next message lands in ' + words(n.at - now()) + '.' : 'That\u2019s all of them. Happy New Year, Zahra.'; }
@@ -260,16 +273,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     document.querySelectorAll('.sheet').forEach(function (s) { s.classList.toggle('on', s.id === id); });
     $(id).scrollTop = 0; root.classList.add('open');
     if (!was) history.pushState({ sheet: 1 }, '');
-    $('done').focus({ preventScroll: true });
+    $(id).focus({ preventScroll: true });
   }
   function closeSheet() { document.querySelectorAll('.sheet').forEach(function (s) { s.classList.remove('on'); }); root.classList.remove('open'); current = null; paint(); }
   function read(d) {
     if (!isOpen(d) || !d.el) return;
     current = d; seen(d, true);
-    $('wall').style.backgroundImage = 'url(' + d.wall + ')';
+    scene(d);
     $('when').textContent = d.name; $('title').textContent = d.el.dataset.title;
-    $('body').replaceChildren.apply($('body'), Array.prototype.map.call(d.el.children, function (n) { return n.cloneNode(true); }));
-    $('sign').replaceChildren(document.createTextNode(d.el.dataset.sign), make('b', '', 'Adam \u2665\uFE0E'));
+    fill.apply(null, [$('body')].concat(Array.prototype.map.call(d.el.children, function (n) { return n.cloneNode(true); })));
+    fill($('sign'), document.createTextNode(d.el.dataset.sign), make('b', '', 'Adam \u2665\uFE0E'));
     nextUp(); openSheet('reader');
   }
   $('all').addEventListener('click', function () { openSheet('index'); });
@@ -277,7 +290,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   window.addEventListener('popstate', closeSheet);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('open')) history.back(); });
   var y0 = null;
-  $('lock').addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; }, { passive: true });
+  $('lock').addEventListener('touchstart', function (e) { y0 = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
   $('lock').addEventListener('touchend', function (e) { if (y0 !== null && y0 - e.changedTouches[0].clientY > 70) openSheet('index'); y0 = null; });
   var tt; function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('on'); }, 2600); }
 
@@ -286,7 +299,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   function fireworks() {
     if (going || matchMedia('(prefers-reduced-motion:reduce)').matches) return; going = true;
     var c = $('fw'), g = c.getContext('2d'), W, H, P = [], k = 0, col = ['#ffd27a', '#ff8fb1', '#a8d8ff', '#d7b0ff', '#ffffff'];
-    function size() { var r = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * r; c.height = H * r; g.setTransform(r, 0, 0, r, 0, 0); }
+    function size() { var r = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; c.width = W * r; c.height = H * r; g.setTransform(r, 0, 0, r, 0, 0); }
     size(); addEventListener('resize', size);
     function burst() {
       var x = W * (.12 + Math.random() * .76), y = H * (.08 + Math.random() * .42), f = col[Math.floor(Math.random() * 5)], heart = Math.random() > .5;
@@ -333,7 +346,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     }
     tick();
   }, 1000);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) sync().then(tick); });
+  function wake() { if (!document.hidden) sync().then(tick); }
+  document.addEventListener('visibilitychange', wake);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) wake(); });
   });
 })();
 </script>
