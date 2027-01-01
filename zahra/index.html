@@ -1609,14 +1609,11 @@ main:has(.month:target) .home{display:none}
   </section>
 </main>
 
-<!-- The pages all open without this. It marks the month it is now, fills the bar as she reads, and remembers her place. -->
+<!-- The pages all open without this. It fills the bar as she reads, and remembers her place. -->
 <script data-cfasync="false">
 (function () {
   var $ = function (s, el) { return (el || document).querySelector(s) };
   function saved(id, v) { try { return v === undefined ? localStorage.getItem('book-' + id) : localStorage.setItem('book-' + id, v) } catch (e) {} }
-
-  var now = new Date();
-  if (now.getFullYear() === 2027) $('.months li:nth-child(' + (now.getMonth() + 2) + ') a').insertAdjacentHTML('beforeend', '<span class="ui">Now</span>');
 
   $('.open').addEventListener('click', function (e) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1625,9 +1622,11 @@ main:has(.month:target) .home{display:none}
     $('#months').scrollIntoView({ behavior: 'smooth' });
   });
 
+  function current() { var m = document.getElementById(location.hash.slice(1)); return m && m.className === 'month' ? m : null }
+
   // The bar at the top of each page, and the time left at an ordinary reading speed.
   function progress() {
-    var month = $('.month:target'); if (!month) return;
+    var month = current(); if (!month) return;
     var end = $('article', month).lastElementChild.getBoundingClientRect().bottom + scrollY - innerHeight;
     var read = Math.max(0, Math.min(1, scrollY / end)), minutes = +month.getAttribute('data-minutes');
     $('.bar b', month).style.transform = 'scaleX(' + read + ')';
@@ -1642,7 +1641,7 @@ main:has(.month:target) .home{display:none}
   // Her place is the paragraph at the top of the screen when she stops scrolling.
   var timer;
   function keep() {
-    var month = $('.month:target'); if (!month || scrollY < innerHeight) return;
+    var month = current(); if (!month || scrollY < innerHeight) return;
     var lines = $('article', month).children, i = 0;
     while (i < lines.length && lines[i].getBoundingClientRect().bottom < 90) i++;
     saved(month.id, i < lines.length - 1 ? i : 0);
@@ -1651,9 +1650,9 @@ main:has(.month:target) .home{display:none}
   addEventListener('pagehide', keep);
 
   function arrive() {
-    var month = $('.month:target'); if (!month) return;
+    var month = current(); if (!month) return;
     var button = $('.resume', month), line = $('article', month).children[+saved(month.id) || 0];
-    button.hidden = !(+saved(month.id) > 1);
+    button.hidden = scrollY > 100 || !(+saved(month.id) > 1);
     button.onclick = function () { button.hidden = true; line.scrollIntoView() };
     progress();
   }
@@ -1669,6 +1668,7 @@ main:has(.month:target) .home{display:none}
     arrive();
     if (y !== undefined) { scrollTo(0, y); requestAnimationFrame(function () { scrollTo(0, y) }) }
   });
+  addEventListener('pageshow', arrive);
   arrive();
 })();
 </script>
