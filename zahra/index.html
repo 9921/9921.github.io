@@ -40,7 +40,7 @@ main:has(.month:target) .home{display:none}
 
 /* opening page */
 .cover{position:relative;height:100vh;height:100svh;min-height:460px;overflow:hidden;isolation:isolate;background:#cbc8c4}
-.cover img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:49% 50%}
+.cover img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:49% 41%}
 .cover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(rgba(42,22,16,0),rgba(42,22,16,.76))}
 .cover h1{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:calc(57.4% - .16*var(--size));--size:calc((100vw - 2*var(--pad))/3.248);font-weight:400;mix-blend-mode:multiply}
 .cover h1 .big{font-size:var(--size)}
@@ -58,8 +58,14 @@ main:has(.month:target) .home{display:none}
 .months li a{display:flex;justify-content:space-between;align-items:baseline;font:400 27px/1 Caslon,Georgia,serif;padding:8px 0 7px}
 
 /* a month */
-.month nav{position:-webkit-sticky;position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;background:linear-gradient(var(--stone) 76%,rgba(239,236,232,0));padding-bottom:10px}
-.month nav a{padding:17px var(--pad) 13px}
+.month nav{position:-webkit-sticky;position:sticky;top:0;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;padding:0 var(--pad);background:var(--stone);white-space:nowrap}
+.month nav a{padding:17px 10px 16px 0}
+.month nav a:nth-of-type(2){justify-self:end;padding:17px 0 16px 10px}
+/* how much she has read, and how long is left */
+.left{font-size:13px;color:var(--cocoa);font-variant-numeric:tabular-nums}
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--line)}
+.bar b{display:block;height:100%;background:var(--cocoa);transform:scaleX(0);transform-origin:0 0}
+@media (max-width:374px){.left span{display:none}}
 .month header{max-width:calc(var(--wide) + 2*var(--pad));margin:0 auto;padding:34px var(--pad) 0}
 .month h2{font-weight:400}
 .month h2 small{margin:0 0 15px 2px}
@@ -79,7 +85,7 @@ main:has(.month:target) .home{display:none}
 .next small{margin-bottom:15px}
 
 /* computers and phones on their side: her photo on the right, her name across the whole page */
-@media (min-aspect-ratio:9/10){
+@media (min-aspect-ratio:13/10){
   .cover{background:var(--stone);min-height:340px}
   .cover img{left:auto;right:0;width:auto;aspect-ratio:3/4;object-fit:fill}
   .cover::after{display:none}
@@ -141,8 +147,8 @@ main:has(.month:target) .home{display:none}
   </div>
 
   <!-- The first pages -->
-  <section class="month" id="first-pages">
-    <nav><a class="ui" href="#months">All months</a><a class="ui" href="#january">January</a></nav>
+  <section class="month" id="first-pages" data-minutes="65">
+    <nav><a class="ui" href="#months">All months</a><span class="ui left"></span><a class="ui" href="#january">January</a><i class="bar"><b></b></i></nav>
     <header><h2><small>The first</small><span class="big" style="--w:3.008">Pages</span></h2><button class="ui resume" hidden>Carry on where you left off</button></header>
     <article>
 <h3>Happy New Year, Zahra</h3>
@@ -303,8 +309,8 @@ main:has(.month:target) .home{display:none}
   </section>
 
   <!-- January -->
-  <section class="month" id="january">
-    <nav><a class="ui" href="#months">All months</a><a class="ui" href="#february">February</a></nav>
+  <section class="month" id="january" data-minutes="27">
+    <nav><a class="ui" href="#months">All months</a><span class="ui left"></span><a class="ui" href="#february">February</a><i class="bar"><b></b></i></nav>
     <header><h2><span class="big" style="--w:4.202">January</span></h2><button class="ui resume" hidden>Carry on where you left off</button></header>
     <article>
 <h3>The First Friday</h3>
@@ -385,8 +391,8 @@ main:has(.month:target) .home{display:none}
   </section>
 
   <!-- February -->
-  <section class="month" id="february">
-    <nav><a class="ui" href="#months">All months</a><a class="ui" href="#march">March</a></nav>
+  <section class="month" id="february" data-minutes="33">
+    <nav><a class="ui" href="#months">All months</a><span class="ui left"></span><a class="ui" href="#march">March</a><i class="bar"><b></b></i></nav>
     <header><h2><span class="big" style="--w:4.879">February</span></h2><button class="ui resume" hidden>Carry on where you left off</button></header>
     <article>
 <h3>Four Perfect Weeks</h3>
@@ -477,8 +483,8 @@ main:has(.month:target) .home{display:none}
   </section>
 
   <!-- March -->
-  <section class="month" id="march">
-    <nav><a class="ui" href="#months">All months</a><a class="ui" href="#april">April</a></nav>
+  <section class="month" id="march" data-minutes="32">
+    <nav><a class="ui" href="#months">All months</a><span class="ui left"></span><a class="ui" href="#april">April</a><i class="bar"><b></b></i></nav>
     <header><h2><span class="big" style="--w:3.55">March</span></h2><button class="ui resume" hidden>Carry on where you left off</button></header>
     <article>
 <h3>The Second New Year</h3>
@@ -589,8 +595,8 @@ main:has(.month:target) .home{display:none}
   </section>
 
   <!-- April -->
-  <section class="month" id="april">
-    <nav><a class="ui" href="#months">All months</a><a class="ui" href="#may">May</a></nav>
+  <section class="month" id="april" data-minutes="41">
+    <nav><a class="ui" href="#months">All months</a><span class="ui left"></span><a class="ui" href="#may">May</a><i class="bar"><b></b></i></nav>
     <header><h2><span class="big" style="--w:2.744">April</span></h2><button class="ui resume" hidden>Carry on where you left off</button></header>
     <article>
 <h3>The Month You Go Out Into the World</h3>
@@ -719,8 +725,8 @@ main:has(.month:target) .home{display:none}
   </section>
 
   <!-- May -->
-  <section class="month" id="may">
-    <nav><a class="ui" href="#months">All months</a><a class="ui" href="#june">June</a></nav>
+  <section class="month" id="may" data-minutes="37">
+    <nav><a class="ui" href="#months">All months</a><span class="ui left"></span><a class="ui" href="#june">June</a><i class="bar"><b></b></i></nav>
     <header><h2><span class="big" style="--w:2.069">May</span></h2><button class="ui resume" hidden>Carry on where you left off</button></header>
     <article>
 <h3>The Long Evenings</h3>
@@ -869,8 +875,8 @@ main:has(.month:target) .home{display:none}
   </section>
 
   <!-- June -->
-  <section class="month" id="june">
-    <nav><a class="ui" href="#months">All months</a><a class="ui" href="#july">July</a></nav>
+  <section class="month" id="june" data-minutes="15">
+    <nav><a class="ui" href="#months">All months</a><span class="ui left"></span><a class="ui" href="#july">July</a><i class="bar"><b></b></i></nav>
     <header><h2><span class="big" style="--w:2.343">June</span></h2><button class="ui resume" hidden>Carry on where you left off</button></header>
     <article>
 <h3>Two Days in Every One</h3>
@@ -946,8 +952,8 @@ main:has(.month:target) .home{display:none}
   </section>
 
   <!-- July -->
-  <section class="month" id="july">
-    <nav><a class="ui" href="#months">All months</a><a class="ui" href="#august">August</a></nav>
+  <section class="month" id="july" data-minutes="15">
+    <nav><a class="ui" href="#months">All months</a><span class="ui left"></span><a class="ui" href="#august">August</a><i class="bar"><b></b></i></nav>
     <header><h2><span class="big" style="--w:2.113">July</span></h2><button class="ui resume" hidden>Carry on where you left off</button></header>
     <article>
 <h3>Out of Office</h3>
@@ -1027,8 +1033,8 @@ main:has(.month:target) .home{display:none}
   </section>
 
   <!-- August -->
-  <section class="month" id="august">
-    <nav><a class="ui" href="#months">All months</a><a class="ui" href="#september">September</a></nav>
+  <section class="month" id="august" data-minutes="43">
+    <nav><a class="ui" href="#months">All months</a><span class="ui left"></span><a class="ui" href="#september">September</a><i class="bar"><b></b></i></nav>
     <header><h2><span class="big" style="--w:3.868">August</span></h2><button class="ui resume" hidden>Carry on where you left off</button></header>
     <article>
 <h3>Your Month</h3>
@@ -1223,8 +1229,8 @@ main:has(.month:target) .home{display:none}
   </section>
 
   <!-- September -->
-  <section class="month" id="september">
-    <nav><a class="ui" href="#months">All months</a><a class="ui" href="#october">October</a></nav>
+  <section class="month" id="september" data-minutes="10">
+    <nav><a class="ui" href="#months">All months</a><span class="ui left"></span><a class="ui" href="#october">October</a><i class="bar"><b></b></i></nav>
     <header><h2><span class="big" style="--w:5.726">September</span></h2><button class="ui resume" hidden>Carry on where you left off</button></header>
     <article>
 <h3>Everybody Starts Again</h3>
@@ -1284,8 +1290,8 @@ main:has(.month:target) .home{display:none}
   </section>
 
   <!-- October -->
-  <section class="month" id="october">
-    <nav><a class="ui" href="#months">All months</a><a class="ui" href="#november">November</a></nav>
+  <section class="month" id="october" data-minutes="16">
+    <nav><a class="ui" href="#months">All months</a><span class="ui left"></span><a class="ui" href="#november">November</a><i class="bar"><b></b></i></nav>
     <header><h2><span class="big" style="--w:4.646">October</span></h2><button class="ui resume" hidden>Carry on where you left off</button></header>
     <article>
 <h3>The List You Gave Me</h3>
@@ -1377,8 +1383,8 @@ main:has(.month:target) .home{display:none}
   </section>
 
   <!-- November -->
-  <section class="month" id="november">
-    <nav><a class="ui" href="#months">All months</a><a class="ui" href="#december">December</a></nav>
+  <section class="month" id="november" data-minutes="16">
+    <nav><a class="ui" href="#months">All months</a><span class="ui left"></span><a class="ui" href="#december">December</a><i class="bar"><b></b></i></nav>
     <header><h2><span class="big" style="--w:5.412">November</span></h2><button class="ui resume" hidden>Carry on where you left off</button></header>
     <article>
 <h3>So Early in the Day</h3>
@@ -1460,8 +1466,8 @@ main:has(.month:target) .home{display:none}
   </section>
 
   <!-- December -->
-  <section class="month" id="december">
-    <nav><a class="ui" href="#months">All months</a><a class="ui" href="#last-pages">The last pages</a></nav>
+  <section class="month" id="december" data-minutes="24">
+    <nav><a class="ui" href="#months">All months</a><span class="ui left"></span><a class="ui" href="#last-pages">The last pages</a><i class="bar"><b></b></i></nav>
     <header><h2><span class="big" style="--w:5.315">December</span></h2><button class="ui resume" hidden>Carry on where you left off</button></header>
     <article>
 <h3>The Last Month</h3>
@@ -1574,8 +1580,8 @@ main:has(.month:target) .home{display:none}
   </section>
 
   <!-- The last pages -->
-  <section class="month" id="last-pages">
-    <nav><a class="ui" href="#months">All months</a></nav>
+  <section class="month" id="last-pages" data-minutes="5">
+    <nav><a class="ui" href="#months">All months</a><span class="ui left"></span><i class="bar"><b></b></i></nav>
     <header><h2><small>The last</small><span class="big" style="--w:3.008">Pages</span></h2><button class="ui resume" hidden>Carry on where you left off</button></header>
     <article>
 <h3>From Me, to You</h3>
@@ -1603,7 +1609,7 @@ main:has(.month:target) .home{display:none}
   </section>
 </main>
 
-<!-- The whole site works without this. It marks the month it is now, and remembers her place on the long pages. -->
+<!-- The pages all open without this. It marks the month it is now, fills the bar as she reads, and remembers her place. -->
 <script data-cfasync="false">
 (function () {
   var $ = function (s, el) { return (el || document).querySelector(s) };
@@ -1618,6 +1624,20 @@ main:has(.month:target) .home{display:none}
     tapped = false;
     $('#months').scrollIntoView({ behavior: 'smooth' });
   });
+
+  // The bar at the top of each page, and the time left at an ordinary reading speed.
+  function progress() {
+    var month = $('.month:target'); if (!month) return;
+    var end = $('article', month).lastElementChild.getBoundingClientRect().bottom + scrollY - innerHeight;
+    var read = Math.max(0, Math.min(1, scrollY / end)), minutes = +month.getAttribute('data-minutes');
+    $('.bar b', month).style.transform = 'scaleX(' + read + ')';
+    $('.left', month).innerHTML = read < .01 ? minutes + ' min to read' : read > .995 ? 'All read' :
+      '<span>' + Math.round(read * 100) + '% read, </span>' + Math.max(1, Math.round(minutes * (1 - read))) + ' min left';
+  }
+  var waiting;
+  function moved() { if (!waiting) waiting = requestAnimationFrame(function () { waiting = 0; progress() }) }
+  addEventListener('scroll', moved, { passive: true });
+  addEventListener('resize', moved);
 
   // Her place is the paragraph at the top of the screen when she stops scrolling.
   var timer;
@@ -1635,6 +1655,7 @@ main:has(.month:target) .home{display:none}
     var button = $('.resume', month), line = $('article', month).children[+saved(month.id) || 0];
     button.hidden = !(+saved(month.id) > 1);
     button.onclick = function () { button.hidden = true; line.scrollIntoView() };
+    progress();
   }
 
   // The browser's own back button takes her to where she was on the page before.
