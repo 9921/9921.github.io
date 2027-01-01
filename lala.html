@@ -31,7 +31,7 @@
 </div>
 <div id="msg"></div>
 <div class="stats" id="stats"></div>
-<div class="scroll">
+<div class="scroll" id="results" hidden>
 <table>
   <thead><tr><th>When</th><th>IP</th><th>Location</th><th>Network</th><th>Page</th><th>Time on page</th><th>Device</th></tr></thead>
   <tbody id="body"></tbody>
@@ -48,14 +48,19 @@ function device(ua) {
   var br = /Edg\//.test(ua) ? "Edge" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : /Firefox\//.test(ua) ? "Firefox" : "Browser";
   return os + " / " + br;
 }
+function clearResults() {
+  $("results").hidden = true;
+  $("stats").innerHTML = "";
+  $("body").innerHTML = "";
+}
 function load() {
-  var t = $("tok").value || sessionStorage.getItem("dt");
+  var t = $("tok").value;
+  clearResults();
   if (!t) { $("msg").textContent = "Enter your dashboard token first."; return; }
-  sessionStorage.setItem("dt", t);
   $("msg").textContent = "Loading...";
   fetch(API + "/api/visits", { headers: { Authorization: "Bearer " + t } })
     .then(function (r) {
-      if (r.status === 401) { sessionStorage.removeItem("dt"); throw new Error("Wrong token"); }
+      if (r.status === 401) throw new Error("Wrong token");
       if (!r.ok) throw new Error("Server error (" + r.status + ")");
       return r.json();
     })
@@ -74,13 +79,11 @@ function load() {
         return "<tr><td>" + esc(new Date(r.ts).toLocaleString("en-GB")) + "</td><td>" + esc(r.ip) + "</td><td>" + esc(loc) + map +
           "</td><td>" + esc(r.isp) + "</td><td>" + esc(r.page) + "</td><td>" + fmt(r.duration) + "</td><td>" + esc(device(r.ua)) + "</td></tr>";
       }).join("");
+      $("results").hidden = false;
     })
-    .catch(function (e) { $("msg").textContent = e.message; });
+    .catch(function (e) { clearResults(); $("msg").textContent = e.message; });
 }
 $("load").onclick = load;
-$("excl").onclick = function () { localStorage.setItem("ownerExclude", "1"); $("msg").textContent = "This device is now excluded from tracking."; };
-$("incl").onclick = function () { localStorage.removeItem("ownerExclude"); $("msg").textContent = "This device will be tracked again."; };
-if (sessionStorage.getItem("dt")) load();
 </script>
 </body>
 </html>
