@@ -25,6 +25,9 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--stone);color:var(--cocoa)}
 body{font:400 20px/1.68 Garamond,Georgia,serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+/* nothing on the site can be selected, copied or saved */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-user-drag:none;pointer-events:none}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 small{display:block;font:400 34px/1 Caslon,Georgia,serif}
@@ -1612,6 +1615,8 @@ main:has(.month:target) .home{display:none}
 <!-- The pages all open without this. It fills the bar as she reads, and remembers her place. -->
 <script data-cfasync="false">
 (function () {
+  ['copy', 'cut', 'contextmenu', 'selectstart', 'dragstart'].forEach(function (name) { document.addEventListener(name, function (e) { e.preventDefault() }) });
+
   var $ = function (s, el) { return (el || document).querySelector(s) };
   function saved(id, v) { try { return v === undefined ? localStorage.getItem('book-' + id) : localStorage.setItem('book-' + id, v) } catch (e) {} }
 
